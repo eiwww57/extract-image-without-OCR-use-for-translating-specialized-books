@@ -1,0 +1,1243 @@
+{
+  "book": "stewart-calculus-metric",
+  "max_chars": 20000,
+  "chunk_count": 206,
+  "chunks": [
+    {
+      "source": "00_Contents.md",
+      "part": 1,
+      "chunk_file": "00_Contents__p01.md",
+      "chars": 7071
+    },
+    {
+      "source": "01_Preface.md",
+      "part": 1,
+      "chunk_file": "01_Preface__p01.md",
+      "chars": 19539
+    },
+    {
+      "source": "01_Preface.md",
+      "part": 2,
+      "chunk_file": "01_Preface__p02.md",
+      "chars": 23393
+    },
+    {
+      "source": "02_A_Tribute_to_James_Stewart.md",
+      "part": 1,
+      "chunk_file": "02_A_Tribute_to_James_Stewart__p01.md",
+      "chars": 2608
+    },
+    {
+      "source": "03_About_the_Authors.md",
+      "part": 1,
+      "chunk_file": "03_About_the_Authors__p01.md",
+      "chars": 2892
+    },
+    {
+      "source": "04_Technology_in_the_Ninth_Edition.md",
+      "part": 1,
+      "chunk_file": "04_Technology_in_the_Ninth_Edition__p01.md",
+      "chars": 2948
+    },
+    {
+      "source": "05_To_the_Student.md",
+      "part": 1,
+      "chunk_file": "05_To_the_Student__p01.md",
+      "chars": 3245
+    },
+    {
+      "source": "06_Diagnostic_Tests.md",
+      "part": 1,
+      "chunk_file": "06_Diagnostic_Tests__p01.md",
+      "chars": 6895
+    },
+    {
+      "source": "07_A_Preview_of_Calculus.md",
+      "part": 1,
+      "chunk_file": "07_A_Preview_of_Calculus__p01.md",
+      "chars": 10598
+    },
+    {
+      "source": "08_Chapter_1_Functions_and_Models.md",
+      "part": 1,
+      "chunk_file": "08_Chapter_1_Functions_and_Models__p01.md",
+      "chars": 854
+    },
+    {
+      "source": "09_11_Four_Ways_to_Represent_a_Function.md",
+      "part": 1,
+      "chunk_file": "09_11_Four_Ways_to_Represent_a_Function__p01.md",
+      "chars": 20036
+    },
+    {
+      "source": "09_11_Four_Ways_to_Represent_a_Function.md",
+      "part": 2,
+      "chunk_file": "09_11_Four_Ways_to_Represent_a_Function__p02.md",
+      "chars": 11821
+    },
+    {
+      "source": "100_122_Vectors.md",
+      "part": 1,
+      "chunk_file": "100_122_Vectors__p01.md",
+      "chars": 18668
+    },
+    {
+      "source": "100_122_Vectors.md",
+      "part": 2,
+      "chunk_file": "100_122_Vectors__p02.md",
+      "chars": 7336
+    },
+    {
+      "source": "101_123_The_Dot_Product.md",
+      "part": 1,
+      "chunk_file": "101_123_The_Dot_Product__p01.md",
+      "chars": 17352
+    },
+    {
+      "source": "102_124_The_Cross_Product.md",
+      "part": 1,
+      "chunk_file": "102_124_The_Cross_Product__p01.md",
+      "chars": 18624
+    },
+    {
+      "source": "103_125_Equations_of_Lines_and_Planes.md",
+      "part": 1,
+      "chunk_file": "103_125_Equations_of_Lines_and_Planes__p01.md",
+      "chars": 19947
+    },
+    {
+      "source": "103_125_Equations_of_Lines_and_Planes.md",
+      "part": 2,
+      "chunk_file": "103_125_Equations_of_Lines_and_Planes__p02.md",
+      "chars": 8677
+    },
+    {
+      "source": "104_126_Cylinders_and_Quadric_Surfaces.md",
+      "part": 1,
+      "chunk_file": "104_126_Cylinders_and_Quadric_Surfaces__p01.md",
+      "chars": 19603
+    },
+    {
+      "source": "104_126_Cylinders_and_Quadric_Surfaces.md",
+      "part": 2,
+      "chunk_file": "104_126_Cylinders_and_Quadric_Surfaces__p02.md",
+      "chars": 9518
+    },
+    {
+      "source": "105_Chapter_13_Vector_Functions.md",
+      "part": 1,
+      "chunk_file": "105_Chapter_13_Vector_Functions__p01.md",
+      "chars": 688
+    },
+    {
+      "source": "106_131_Vector_Functions_and_Space_Curves.md",
+      "part": 1,
+      "chunk_file": "106_131_Vector_Functions_and_Space_Curves__p01.md",
+      "chars": 18769
+    },
+    {
+      "source": "107_132_Derivatives_and_Integrals_of_Vector_Function.md",
+      "part": 1,
+      "chunk_file": "107_132_Derivatives_and_Integrals_of_Vector_Function__p01.md",
+      "chars": 12512
+    },
+    {
+      "source": "108_133_Arc_Length_and_Curvature.md",
+      "part": 1,
+      "chunk_file": "108_133_Arc_Length_and_Curvature__p01.md",
+      "chars": 17471
+    },
+    {
+      "source": "108_133_Arc_Length_and_Curvature.md",
+      "part": 2,
+      "chunk_file": "108_133_Arc_Length_and_Curvature__p02.md",
+      "chars": 9914
+    },
+    {
+      "source": "109_134_Motion_in_Space_Velocity_and_Acceleration.md",
+      "part": 1,
+      "chunk_file": "109_134_Motion_in_Space_Velocity_and_Acceleration__p01.md",
+      "chars": 16683
+    },
+    {
+      "source": "109_134_Motion_in_Space_Velocity_and_Acceleration.md",
+      "part": 2,
+      "chunk_file": "109_134_Motion_in_Space_Velocity_and_Acceleration__p02.md",
+      "chars": 19597
+    },
+    {
+      "source": "109_134_Motion_in_Space_Velocity_and_Acceleration.md",
+      "part": 3,
+      "chunk_file": "109_134_Motion_in_Space_Velocity_and_Acceleration__p03.md",
+      "chars": 5436
+    },
+    {
+      "source": "10_12_Mathematical_Models_A_Catalog_of_Essential_Fu.md",
+      "part": 1,
+      "chunk_file": "10_12_Mathematical_Models_A_Catalog_of_Essential_Fu__p01.md",
+      "chars": 20052
+    },
+    {
+      "source": "10_12_Mathematical_Models_A_Catalog_of_Essential_Fu.md",
+      "part": 2,
+      "chunk_file": "10_12_Mathematical_Models_A_Catalog_of_Essential_Fu__p02.md",
+      "chars": 13822
+    },
+    {
+      "source": "110_Chapter_14_Partial_Derivatives.md",
+      "part": 1,
+      "chunk_file": "110_Chapter_14_Partial_Derivatives__p01.md",
+      "chars": 643
+    },
+    {
+      "source": "111_141_Functions_of_Several_Variables.md",
+      "part": 1,
+      "chunk_file": "111_141_Functions_of_Several_Variables__p01.md",
+      "chars": 19120
+    },
+    {
+      "source": "111_141_Functions_of_Several_Variables.md",
+      "part": 2,
+      "chunk_file": "111_141_Functions_of_Several_Variables__p02.md",
+      "chars": 10072
+    },
+    {
+      "source": "112_142_Limits_and_Continuity.md",
+      "part": 1,
+      "chunk_file": "112_142_Limits_and_Continuity__p01.md",
+      "chars": 21428
+    },
+    {
+      "source": "113_143_Partial_Derivatives.md",
+      "part": 1,
+      "chunk_file": "113_143_Partial_Derivatives__p01.md",
+      "chars": 19717
+    },
+    {
+      "source": "113_143_Partial_Derivatives.md",
+      "part": 2,
+      "chunk_file": "113_143_Partial_Derivatives__p02.md",
+      "chars": 11134
+    },
+    {
+      "source": "114_144_Tangent_Planes_and_Linear_Approximations.md",
+      "part": 1,
+      "chunk_file": "114_144_Tangent_Planes_and_Linear_Approximations__p01.md",
+      "chars": 20013
+    },
+    {
+      "source": "114_144_Tangent_Planes_and_Linear_Approximations.md",
+      "part": 2,
+      "chunk_file": "114_144_Tangent_Planes_and_Linear_Approximations__p02.md",
+      "chars": 6820
+    },
+    {
+      "source": "115_145_The_Chain_Rule.md",
+      "part": 1,
+      "chunk_file": "115_145_The_Chain_Rule__p01.md",
+      "chars": 21475
+    },
+    {
+      "source": "116_146_Directional_Derivatives_and_the_Gradient_Vec.md",
+      "part": 1,
+      "chunk_file": "116_146_Directional_Derivatives_and_the_Gradient_Vec__p01.md",
+      "chars": 19686
+    },
+    {
+      "source": "116_146_Directional_Derivatives_and_the_Gradient_Vec.md",
+      "part": 2,
+      "chunk_file": "116_146_Directional_Derivatives_and_the_Gradient_Vec__p02.md",
+      "chars": 9753
+    },
+    {
+      "source": "117_147_Maximum_and_Minimum_Values.md",
+      "part": 1,
+      "chunk_file": "117_147_Maximum_and_Minimum_Values__p01.md",
+      "chars": 19997
+    },
+    {
+      "source": "117_147_Maximum_and_Minimum_Values.md",
+      "part": 2,
+      "chunk_file": "117_147_Maximum_and_Minimum_Values__p02.md",
+      "chars": 12824
+    },
+    {
+      "source": "118_148_Lagrange_Multipliers.md",
+      "part": 1,
+      "chunk_file": "118_148_Lagrange_Multipliers__p01.md",
+      "chars": 19288
+    },
+    {
+      "source": "118_148_Lagrange_Multipliers.md",
+      "part": 2,
+      "chunk_file": "118_148_Lagrange_Multipliers__p02.md",
+      "chars": 19025
+    },
+    {
+      "source": "118_148_Lagrange_Multipliers.md",
+      "part": 3,
+      "chunk_file": "118_148_Lagrange_Multipliers__p03.md",
+      "chars": 6475
+    },
+    {
+      "source": "119_Chapter_15_Multiple_Integrals.md",
+      "part": 1,
+      "chunk_file": "119_Chapter_15_Multiple_Integrals__p01.md",
+      "chars": 973
+    },
+    {
+      "source": "11_13_New_Functions_from_Old_Functions.md",
+      "part": 1,
+      "chunk_file": "11_13_New_Functions_from_Old_Functions__p01.md",
+      "chars": 20779
+    },
+    {
+      "source": "120_151_Double_Integrals_over_Rectangles.md",
+      "part": 1,
+      "chunk_file": "120_151_Double_Integrals_over_Rectangles__p01.md",
+      "chars": 19753
+    },
+    {
+      "source": "120_151_Double_Integrals_over_Rectangles.md",
+      "part": 2,
+      "chunk_file": "120_151_Double_Integrals_over_Rectangles__p02.md",
+      "chars": 5306
+    },
+    {
+      "source": "121_152_Double_Integrals_over_General_Regions.md",
+      "part": 1,
+      "chunk_file": "121_152_Double_Integrals_over_General_Regions__p01.md",
+      "chars": 21743
+    },
+    {
+      "source": "122_153_Double_Integrals_in_Polar_Coordinates.md",
+      "part": 1,
+      "chunk_file": "122_153_Double_Integrals_in_Polar_Coordinates__p01.md",
+      "chars": 14153
+    },
+    {
+      "source": "123_154_Applications_of_Double_Integrals.md",
+      "part": 1,
+      "chunk_file": "123_154_Applications_of_Double_Integrals__p01.md",
+      "chars": 21359
+    },
+    {
+      "source": "124_155_Surface_Area.md",
+      "part": 1,
+      "chunk_file": "124_155_Surface_Area__p01.md",
+      "chars": 8066
+    },
+    {
+      "source": "125_156_Triple_Integrals.md",
+      "part": 1,
+      "chunk_file": "125_156_Triple_Integrals__p01.md",
+      "chars": 18998
+    },
+    {
+      "source": "125_156_Triple_Integrals.md",
+      "part": 2,
+      "chunk_file": "125_156_Triple_Integrals__p02.md",
+      "chars": 8623
+    },
+    {
+      "source": "126_157_Triple_Integrals_in_Cylindrical_Coordinates.md",
+      "part": 1,
+      "chunk_file": "126_157_Triple_Integrals_in_Cylindrical_Coordinates__p01.md",
+      "chars": 15182
+    },
+    {
+      "source": "127_158_Triple_Integrals_in_Spherical_Coordinates.md",
+      "part": 1,
+      "chunk_file": "127_158_Triple_Integrals_in_Spherical_Coordinates__p01.md",
+      "chars": 16343
+    },
+    {
+      "source": "128_159_Change_of_Variables_in_Multiple_Integrals.md",
+      "part": 1,
+      "chunk_file": "128_159_Change_of_Variables_in_Multiple_Integrals__p01.md",
+      "chars": 19308
+    },
+    {
+      "source": "128_159_Change_of_Variables_in_Multiple_Integrals.md",
+      "part": 2,
+      "chunk_file": "128_159_Change_of_Variables_in_Multiple_Integrals__p02.md",
+      "chars": 11251
+    },
+    {
+      "source": "129_Chapter_16_Vector_Calculus.md",
+      "part": 1,
+      "chunk_file": "129_Chapter_16_Vector_Calculus__p01.md",
+      "chars": 1153
+    },
+    {
+      "source": "12_14_Exponential_Functions.md",
+      "part": 1,
+      "chunk_file": "12_14_Exponential_Functions__p01.md",
+      "chars": 21846
+    },
+    {
+      "source": "130_161_Vector_Fields.md",
+      "part": 1,
+      "chunk_file": "130_161_Vector_Fields__p01.md",
+      "chars": 12657
+    },
+    {
+      "source": "131_162_Line_Integrals.md",
+      "part": 1,
+      "chunk_file": "131_162_Line_Integrals__p01.md",
+      "chars": 19284
+    },
+    {
+      "source": "131_162_Line_Integrals.md",
+      "part": 2,
+      "chunk_file": "131_162_Line_Integrals__p02.md",
+      "chars": 8833
+    },
+    {
+      "source": "132_163_The_Fundamental_Theorem_for_Line_Integrals.md",
+      "part": 1,
+      "chunk_file": "132_163_The_Fundamental_Theorem_for_Line_Integrals__p01.md",
+      "chars": 22190
+    },
+    {
+      "source": "133_164_Greens_Theorem.md",
+      "part": 1,
+      "chunk_file": "133_164_Greens_Theorem__p01.md",
+      "chars": 16772
+    },
+    {
+      "source": "134_165_Curl_and_Divergence.md",
+      "part": 1,
+      "chunk_file": "134_165_Curl_and_Divergence__p01.md",
+      "chars": 18060
+    },
+    {
+      "source": "135_166_Parametric_Surfaces_and_Their_Areas.md",
+      "part": 1,
+      "chunk_file": "135_166_Parametric_Surfaces_and_Their_Areas__p01.md",
+      "chars": 18841
+    },
+    {
+      "source": "135_166_Parametric_Surfaces_and_Their_Areas.md",
+      "part": 2,
+      "chunk_file": "135_166_Parametric_Surfaces_and_Their_Areas__p02.md",
+      "chars": 5189
+    },
+    {
+      "source": "136_167_Surface_Integrals.md",
+      "part": 1,
+      "chunk_file": "136_167_Surface_Integrals__p01.md",
+      "chars": 18660
+    },
+    {
+      "source": "136_167_Surface_Integrals.md",
+      "part": 2,
+      "chunk_file": "136_167_Surface_Integrals__p02.md",
+      "chars": 9310
+    },
+    {
+      "source": "137_168_Stokes_Theorem.md",
+      "part": 1,
+      "chunk_file": "137_168_Stokes_Theorem__p01.md",
+      "chars": 13487
+    },
+    {
+      "source": "138_169_The_Divergence_Theorem.md",
+      "part": 1,
+      "chunk_file": "138_169_The_Divergence_Theorem__p01.md",
+      "chars": 16645
+    },
+    {
+      "source": "139_1610_Summary.md",
+      "part": 1,
+      "chunk_file": "139_1610_Summary__p01.md",
+      "chars": 16254
+    },
+    {
+      "source": "13_15_Inverse_Functions_and_Logarithms.md",
+      "part": 1,
+      "chunk_file": "13_15_Inverse_Functions_and_Logarithms__p01.md",
+      "chars": 19940
+    },
+    {
+      "source": "13_15_Inverse_Functions_and_Logarithms.md",
+      "part": 2,
+      "chunk_file": "13_15_Inverse_Functions_and_Logarithms__p02.md",
+      "chars": 17292
+    },
+    {
+      "source": "13_15_Inverse_Functions_and_Logarithms.md",
+      "part": 3,
+      "chunk_file": "13_15_Inverse_Functions_and_Logarithms__p03.md",
+      "chars": 9400
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 1,
+      "chunk_file": "140_Appendixes__p01.md",
+      "chars": 18627
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 2,
+      "chunk_file": "140_Appendixes__p02.md",
+      "chars": 19329
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 3,
+      "chunk_file": "140_Appendixes__p03.md",
+      "chars": 19440
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 4,
+      "chunk_file": "140_Appendixes__p04.md",
+      "chars": 19460
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 5,
+      "chunk_file": "140_Appendixes__p05.md",
+      "chars": 19687
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 6,
+      "chunk_file": "140_Appendixes__p06.md",
+      "chars": 19357
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 7,
+      "chunk_file": "140_Appendixes__p07.md",
+      "chars": 19989
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 8,
+      "chunk_file": "140_Appendixes__p08.md",
+      "chars": 19918
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 9,
+      "chunk_file": "140_Appendixes__p09.md",
+      "chars": 19844
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 10,
+      "chunk_file": "140_Appendixes__p10.md",
+      "chars": 19649
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 11,
+      "chunk_file": "140_Appendixes__p11.md",
+      "chars": 19277
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 12,
+      "chunk_file": "140_Appendixes__p12.md",
+      "chars": 19971
+    },
+    {
+      "source": "140_Appendixes.md",
+      "part": 13,
+      "chunk_file": "140_Appendixes__p13.md",
+      "chars": 17363
+    },
+    {
+      "source": "14_Chapter_2_Limits_and_Derivatives.md",
+      "part": 1,
+      "chunk_file": "14_Chapter_2_Limits_and_Derivatives__p01.md",
+      "chars": 841
+    },
+    {
+      "source": "15_21_The_Tangent_and_Velocity_Problems.md",
+      "part": 1,
+      "chunk_file": "15_21_The_Tangent_and_Velocity_Problems__p01.md",
+      "chars": 12542
+    },
+    {
+      "source": "16_22_The_Limit_of_a_Function.md",
+      "part": 1,
+      "chunk_file": "16_22_The_Limit_of_a_Function__p01.md",
+      "chars": 20862
+    },
+    {
+      "source": "17_23_Calculating_Limits_Using_the_Limit_Laws.md",
+      "part": 1,
+      "chunk_file": "17_23_Calculating_Limits_Using_the_Limit_Laws__p01.md",
+      "chars": 24372
+    },
+    {
+      "source": "18_24_The_Precise_Definition_of_a_Limit.md",
+      "part": 1,
+      "chunk_file": "18_24_The_Precise_Definition_of_a_Limit__p01.md",
+      "chars": 22784
+    },
+    {
+      "source": "19_25_Continuity.md",
+      "part": 1,
+      "chunk_file": "19_25_Continuity__p01.md",
+      "chars": 19982
+    },
+    {
+      "source": "19_25_Continuity.md",
+      "part": 2,
+      "chunk_file": "19_25_Continuity__p02.md",
+      "chars": 6692
+    },
+    {
+      "source": "20_26_Limits_at_Infinity_Horizontal_Asymptotes.md",
+      "part": 1,
+      "chunk_file": "20_26_Limits_at_Infinity_Horizontal_Asymptotes__p01.md",
+      "chars": 24069
+    },
+    {
+      "source": "21_27_Derivatives_and_Rates_of_Change.md",
+      "part": 1,
+      "chunk_file": "21_27_Derivatives_and_Rates_of_Change__p01.md",
+      "chars": 20000
+    },
+    {
+      "source": "21_27_Derivatives_and_Rates_of_Change.md",
+      "part": 2,
+      "chunk_file": "21_27_Derivatives_and_Rates_of_Change__p02.md",
+      "chars": 12124
+    },
+    {
+      "source": "22_28_The_Derivative_as_a_Function.md",
+      "part": 1,
+      "chunk_file": "22_28_The_Derivative_as_a_Function__p01.md",
+      "chars": 19346
+    },
+    {
+      "source": "22_28_The_Derivative_as_a_Function.md",
+      "part": 2,
+      "chunk_file": "22_28_The_Derivative_as_a_Function__p02.md",
+      "chars": 24309
+    },
+    {
+      "source": "23_Chapter_3_Differentiation_Rules.md",
+      "part": 1,
+      "chunk_file": "23_Chapter_3_Differentiation_Rules__p01.md",
+      "chars": 933
+    },
+    {
+      "source": "24_31_Derivatives_of_Polynomials_and_Exponential_Fu.md",
+      "part": 1,
+      "chunk_file": "24_31_Derivatives_of_Polynomials_and_Exponential_Fu__p01.md",
+      "chars": 24623
+    },
+    {
+      "source": "25_32_The_Product_and_Quotient_Rules.md",
+      "part": 1,
+      "chunk_file": "25_32_The_Product_and_Quotient_Rules__p01.md",
+      "chars": 12055
+    },
+    {
+      "source": "26_33_Derivatives_of_Trigonometric_Functions.md",
+      "part": 1,
+      "chunk_file": "26_33_Derivatives_of_Trigonometric_Functions__p01.md",
+      "chars": 15238
+    },
+    {
+      "source": "27_34_The_Chain_Rule.md",
+      "part": 1,
+      "chunk_file": "27_34_The_Chain_Rule__p01.md",
+      "chars": 22384
+    },
+    {
+      "source": "28_35_Implicit_Differentiation.md",
+      "part": 1,
+      "chunk_file": "28_35_Implicit_Differentiation__p01.md",
+      "chars": 17762
+    },
+    {
+      "source": "29_36_Derivatives_of_Logarithmic_and_Inverse_Trigon.md",
+      "part": 1,
+      "chunk_file": "29_36_Derivatives_of_Logarithmic_and_Inverse_Trigon__p01.md",
+      "chars": 14398
+    },
+    {
+      "source": "30_37_Rates_of_Change_in_the_Natural_and_Social_Sci.md",
+      "part": 1,
+      "chunk_file": "30_37_Rates_of_Change_in_the_Natural_and_Social_Sci__p01.md",
+      "chars": 17904
+    },
+    {
+      "source": "30_37_Rates_of_Change_in_the_Natural_and_Social_Sci.md",
+      "part": 2,
+      "chunk_file": "30_37_Rates_of_Change_in_the_Natural_and_Social_Sci__p02.md",
+      "chars": 20020
+    },
+    {
+      "source": "31_38_Exponential_Growth_and_Decay.md",
+      "part": 1,
+      "chunk_file": "31_38_Exponential_Growth_and_Decay__p01.md",
+      "chars": 20349
+    },
+    {
+      "source": "32_39_Related_Rates.md",
+      "part": 1,
+      "chunk_file": "32_39_Related_Rates__p01.md",
+      "chars": 22520
+    },
+    {
+      "source": "33_310_Linear_Approximations_and_Differentials.md",
+      "part": 1,
+      "chunk_file": "33_310_Linear_Approximations_and_Differentials__p01.md",
+      "chars": 18438
+    },
+    {
+      "source": "34_311_Hyperbolic_Functions.md",
+      "part": 1,
+      "chunk_file": "34_311_Hyperbolic_Functions__p01.md",
+      "chars": 19890
+    },
+    {
+      "source": "34_311_Hyperbolic_Functions.md",
+      "part": 2,
+      "chunk_file": "34_311_Hyperbolic_Functions__p02.md",
+      "chars": 20028
+    },
+    {
+      "source": "35_Chapter_4_Applications_of_Differentiation.md",
+      "part": 1,
+      "chunk_file": "35_Chapter_4_Applications_of_Differentiation__p01.md",
+      "chars": 1035
+    },
+    {
+      "source": "36_41_Maximum_and_Minimum_Values.md",
+      "part": 1,
+      "chunk_file": "36_41_Maximum_and_Minimum_Values__p01.md",
+      "chars": 17530
+    },
+    {
+      "source": "36_41_Maximum_and_Minimum_Values.md",
+      "part": 2,
+      "chunk_file": "36_41_Maximum_and_Minimum_Values__p02.md",
+      "chars": 11043
+    },
+    {
+      "source": "37_42_The_Mean_Value_Theorem.md",
+      "part": 1,
+      "chunk_file": "37_42_The_Mean_Value_Theorem__p01.md",
+      "chars": 13864
+    },
+    {
+      "source": "38_43_What_Derivatives_Tell_Us_about_the_Shape_of_a.md",
+      "part": 1,
+      "chunk_file": "38_43_What_Derivatives_Tell_Us_about_the_Shape_of_a__p01.md",
+      "chars": 19038
+    },
+    {
+      "source": "38_43_What_Derivatives_Tell_Us_about_the_Shape_of_a.md",
+      "part": 2,
+      "chunk_file": "38_43_What_Derivatives_Tell_Us_about_the_Shape_of_a__p02.md",
+      "chars": 14588
+    },
+    {
+      "source": "39_44_Indeterminate_Forms_and_lHospitals_Rule.md",
+      "part": 1,
+      "chunk_file": "39_44_Indeterminate_Forms_and_lHospitals_Rule__p01.md",
+      "chars": 19867
+    },
+    {
+      "source": "39_44_Indeterminate_Forms_and_lHospitals_Rule.md",
+      "part": 2,
+      "chunk_file": "39_44_Indeterminate_Forms_and_lHospitals_Rule__p02.md",
+      "chars": 7309
+    },
+    {
+      "source": "40_45_Summary_of_Curve_Sketching.md",
+      "part": 1,
+      "chunk_file": "40_45_Summary_of_Curve_Sketching__p01.md",
+      "chars": 21197
+    },
+    {
+      "source": "41_46_Graphing_with_Calculus_and_Technology.md",
+      "part": 1,
+      "chunk_file": "41_46_Graphing_with_Calculus_and_Technology__p01.md",
+      "chars": 18743
+    },
+    {
+      "source": "42_47_Optimization_Problems.md",
+      "part": 1,
+      "chunk_file": "42_47_Optimization_Problems__p01.md",
+      "chars": 18238
+    },
+    {
+      "source": "42_47_Optimization_Problems.md",
+      "part": 2,
+      "chunk_file": "42_47_Optimization_Problems__p02.md",
+      "chars": 19646
+    },
+    {
+      "source": "42_47_Optimization_Problems.md",
+      "part": 3,
+      "chunk_file": "42_47_Optimization_Problems__p03.md",
+      "chars": 6804
+    },
+    {
+      "source": "43_48_Newtons_Method.md",
+      "part": 1,
+      "chunk_file": "43_48_Newtons_Method__p01.md",
+      "chars": 13289
+    },
+    {
+      "source": "44_49_Antiderivatives.md",
+      "part": 1,
+      "chunk_file": "44_49_Antiderivatives__p01.md",
+      "chars": 17004
+    },
+    {
+      "source": "44_49_Antiderivatives.md",
+      "part": 2,
+      "chunk_file": "44_49_Antiderivatives__p02.md",
+      "chars": 19570
+    },
+    {
+      "source": "44_49_Antiderivatives.md",
+      "part": 3,
+      "chunk_file": "44_49_Antiderivatives__p03.md",
+      "chars": 7512
+    },
+    {
+      "source": "45_Chapter_5_Integrals.md",
+      "part": 1,
+      "chunk_file": "45_Chapter_5_Integrals__p01.md",
+      "chars": 888
+    },
+    {
+      "source": "46_51_The_Area_and_Distance_Problems.md",
+      "part": 1,
+      "chunk_file": "46_51_The_Area_and_Distance_Problems__p01.md",
+      "chars": 19894
+    },
+    {
+      "source": "46_51_The_Area_and_Distance_Problems.md",
+      "part": 2,
+      "chunk_file": "46_51_The_Area_and_Distance_Problems__p02.md",
+      "chars": 6585
+    },
+    {
+      "source": "47_52_The_Definite_Integral.md",
+      "part": 1,
+      "chunk_file": "47_52_The_Definite_Integral__p01.md",
+      "chars": 19891
+    },
+    {
+      "source": "47_52_The_Definite_Integral.md",
+      "part": 2,
+      "chunk_file": "47_52_The_Definite_Integral__p02.md",
+      "chars": 11053
+    },
+    {
+      "source": "48_53_The_Fundamental_Theorem_of_Calculus.md",
+      "part": 1,
+      "chunk_file": "48_53_The_Fundamental_Theorem_of_Calculus__p01.md",
+      "chars": 21906
+    },
+    {
+      "source": "49_54_Indefinite_Integrals_and_the_Net_Change_Theor.md",
+      "part": 1,
+      "chunk_file": "49_54_Indefinite_Integrals_and_the_Net_Change_Theor__p01.md",
+      "chars": 21988
+    },
+    {
+      "source": "50_55_The_Substitution_Rule.md",
+      "part": 1,
+      "chunk_file": "50_55_The_Substitution_Rule__p01.md",
+      "chars": 19960
+    },
+    {
+      "source": "50_55_The_Substitution_Rule.md",
+      "part": 2,
+      "chunk_file": "50_55_The_Substitution_Rule__p02.md",
+      "chars": 12954
+    },
+    {
+      "source": "51_Chapter_6_Applications_of_Integration.md",
+      "part": 1,
+      "chunk_file": "51_Chapter_6_Applications_of_Integration__p01.md",
+      "chars": 923
+    },
+    {
+      "source": "52_61_Areas_between_Curves.md",
+      "part": 1,
+      "chunk_file": "52_61_Areas_between_Curves__p01.md",
+      "chars": 21716
+    },
+    {
+      "source": "53_62_Volumes.md",
+      "part": 1,
+      "chunk_file": "53_62_Volumes__p01.md",
+      "chars": 19837
+    },
+    {
+      "source": "53_62_Volumes.md",
+      "part": 2,
+      "chunk_file": "53_62_Volumes__p02.md",
+      "chars": 5491
+    },
+    {
+      "source": "54_63_Volumes_by_Cylindrical_Shells.md",
+      "part": 1,
+      "chunk_file": "54_63_Volumes_by_Cylindrical_Shells__p01.md",
+      "chars": 13482
+    },
+    {
+      "source": "55_64_Work.md",
+      "part": 1,
+      "chunk_file": "55_64_Work__p01.md",
+      "chars": 17463
+    },
+    {
+      "source": "56_65_Average_Value_of_a_Function.md",
+      "part": 1,
+      "chunk_file": "56_65_Average_Value_of_a_Function__p01.md",
+      "chars": 19622
+    },
+    {
+      "source": "56_65_Average_Value_of_a_Function.md",
+      "part": 2,
+      "chunk_file": "56_65_Average_Value_of_a_Function__p02.md",
+      "chars": 9810
+    },
+    {
+      "source": "57_Chapter_7_Techniques_of_Integration.md",
+      "part": 1,
+      "chunk_file": "57_Chapter_7_Techniques_of_Integration__p01.md",
+      "chars": 1249
+    },
+    {
+      "source": "58_71_Integration_by_Parts.md",
+      "part": 1,
+      "chunk_file": "58_71_Integration_by_Parts__p01.md",
+      "chars": 14695
+    },
+    {
+      "source": "59_72_Trigonometric_Integrals.md",
+      "part": 1,
+      "chunk_file": "59_72_Trigonometric_Integrals__p01.md",
+      "chars": 13258
+    },
+    {
+      "source": "60_73_Trigonometric_Substitution.md",
+      "part": 1,
+      "chunk_file": "60_73_Trigonometric_Substitution__p01.md",
+      "chars": 12536
+    },
+    {
+      "source": "61_74_Integration_of_Rational_Functions_by_Partial.md",
+      "part": 1,
+      "chunk_file": "61_74_Integration_of_Rational_Functions_by_Partial__p01.md",
+      "chars": 19803
+    },
+    {
+      "source": "62_75_Strategy_for_Integration.md",
+      "part": 1,
+      "chunk_file": "62_75_Strategy_for_Integration__p01.md",
+      "chars": 12031
+    },
+    {
+      "source": "63_76_Integration_Using_Tables_and_Technology.md",
+      "part": 1,
+      "chunk_file": "63_76_Integration_Using_Tables_and_Technology__p01.md",
+      "chars": 11935
+    },
+    {
+      "source": "64_77_Approximate_Integration.md",
+      "part": 1,
+      "chunk_file": "64_77_Approximate_Integration__p01.md",
+      "chars": 19793
+    },
+    {
+      "source": "64_77_Approximate_Integration.md",
+      "part": 2,
+      "chunk_file": "64_77_Approximate_Integration__p02.md",
+      "chars": 8221
+    },
+    {
+      "source": "65_78_Improper_Integrals.md",
+      "part": 1,
+      "chunk_file": "65_78_Improper_Integrals__p01.md",
+      "chars": 19166
+    },
+    {
+      "source": "65_78_Improper_Integrals.md",
+      "part": 2,
+      "chunk_file": "65_78_Improper_Integrals__p02.md",
+      "chars": 20123
+    },
+    {
+      "source": "66_Chapter_8_Further_Applications_of_Integration.md",
+      "part": 1,
+      "chunk_file": "66_Chapter_8_Further_Applications_of_Integration__p01.md",
+      "chars": 937
+    },
+    {
+      "source": "67_81_Arc_Length.md",
+      "part": 1,
+      "chunk_file": "67_81_Arc_Length__p01.md",
+      "chars": 14871
+    },
+    {
+      "source": "68_82_Area_of_a_Surface_of_Revolution.md",
+      "part": 1,
+      "chunk_file": "68_82_Area_of_a_Surface_of_Revolution__p01.md",
+      "chars": 16999
+    },
+    {
+      "source": "69_83_Applications_to_Physics_and_Engineering.md",
+      "part": 1,
+      "chunk_file": "69_83_Applications_to_Physics_and_Engineering__p01.md",
+      "chars": 19252
+    },
+    {
+      "source": "69_83_Applications_to_Physics_and_Engineering.md",
+      "part": 2,
+      "chunk_file": "69_83_Applications_to_Physics_and_Engineering__p02.md",
+      "chars": 5296
+    },
+    {
+      "source": "70_84_Applications_to_Economics_and_Biology.md",
+      "part": 1,
+      "chunk_file": "70_84_Applications_to_Economics_and_Biology__p01.md",
+      "chars": 14234
+    },
+    {
+      "source": "71_85_Probability.md",
+      "part": 1,
+      "chunk_file": "71_85_Probability__p01.md",
+      "chars": 20017
+    },
+    {
+      "source": "71_85_Probability.md",
+      "part": 2,
+      "chunk_file": "71_85_Probability__p02.md",
+      "chars": 13008
+    },
+    {
+      "source": "72_Chapter_9_Differential_Equations.md",
+      "part": 1,
+      "chunk_file": "72_Chapter_9_Differential_Equations__p01.md",
+      "chars": 764
+    },
+    {
+      "source": "73_91_Modeling_with_Differential_Equations.md",
+      "part": 1,
+      "chunk_file": "73_91_Modeling_with_Differential_Equations__p01.md",
+      "chars": 16566
+    },
+    {
+      "source": "74_92_Direction_Fields_and_Eulers_Method.md",
+      "part": 1,
+      "chunk_file": "74_92_Direction_Fields_and_Eulers_Method__p01.md",
+      "chars": 21433
+    },
+    {
+      "source": "75_93_Separable_Equations.md",
+      "part": 1,
+      "chunk_file": "75_93_Separable_Equations__p01.md",
+      "chars": 19800
+    },
+    {
+      "source": "75_93_Separable_Equations.md",
+      "part": 2,
+      "chunk_file": "75_93_Separable_Equations__p02.md",
+      "chars": 9145
+    },
+    {
+      "source": "76_94_Models_for_Population_Growth.md",
+      "part": 1,
+      "chunk_file": "76_94_Models_for_Population_Growth__p01.md",
+      "chars": 22180
+    },
+    {
+      "source": "77_95_Linear_Equations.md",
+      "part": 1,
+      "chunk_file": "77_95_Linear_Equations__p01.md",
+      "chars": 20398
+    },
+    {
+      "source": "78_96_Predator_Prey_Systems.md",
+      "part": 1,
+      "chunk_file": "78_96_Predator_Prey_Systems__p01.md",
+      "chars": 19927
+    },
+    {
+      "source": "78_96_Predator_Prey_Systems.md",
+      "part": 2,
+      "chunk_file": "78_96_Predator_Prey_Systems__p02.md",
+      "chars": 8591
+    },
+    {
+      "source": "79_Chapter_10_Parametric_Equations_and_Polar_Coordi.md",
+      "part": 1,
+      "chunk_file": "79_Chapter_10_Parametric_Equations_and_Polar_Coordi__p01.md",
+      "chars": 1216
+    },
+    {
+      "source": "80_101_Curves_Defined_by_Parametric_Equations.md",
+      "part": 1,
+      "chunk_file": "80_101_Curves_Defined_by_Parametric_Equations__p01.md",
+      "chars": 19775
+    },
+    {
+      "source": "80_101_Curves_Defined_by_Parametric_Equations.md",
+      "part": 2,
+      "chunk_file": "80_101_Curves_Defined_by_Parametric_Equations__p02.md",
+      "chars": 7120
+    },
+    {
+      "source": "81_102_Calculus_with_Parametric_Curves.md",
+      "part": 1,
+      "chunk_file": "81_102_Calculus_with_Parametric_Curves__p01.md",
+      "chars": 23044
+    },
+    {
+      "source": "82_103_Polar_Coordinates.md",
+      "part": 1,
+      "chunk_file": "82_103_Polar_Coordinates__p01.md",
+      "chars": 20185
+    },
+    {
+      "source": "83_104_Calculus_in_Polar_Coordinates.md",
+      "part": 1,
+      "chunk_file": "83_104_Calculus_in_Polar_Coordinates__p01.md",
+      "chars": 15787
+    },
+    {
+      "source": "84_105_Conic_Sections.md",
+      "part": 1,
+      "chunk_file": "84_105_Conic_Sections__p01.md",
+      "chars": 20564
+    },
+    {
+      "source": "85_106_Conic_Sections_in_Polar_Coordinates.md",
+      "part": 1,
+      "chunk_file": "85_106_Conic_Sections_in_Polar_Coordinates__p01.md",
+      "chars": 19862
+    },
+    {
+      "source": "85_106_Conic_Sections_in_Polar_Coordinates.md",
+      "part": 2,
+      "chunk_file": "85_106_Conic_Sections_in_Polar_Coordinates__p02.md",
+      "chars": 6068
+    },
+    {
+      "source": "86_Chapter_11_Sequences_Series_and_Power_Series.md",
+      "part": 1,
+      "chunk_file": "86_Chapter_11_Sequences_Series_and_Power_Series__p01.md",
+      "chars": 1576
+    },
+    {
+      "source": "87_111_Sequences.md",
+      "part": 1,
+      "chunk_file": "87_111_Sequences__p01.md",
+      "chars": 19601
+    },
+    {
+      "source": "87_111_Sequences.md",
+      "part": 2,
+      "chunk_file": "87_111_Sequences__p02.md",
+      "chars": 7138
+    },
+    {
+      "source": "88_112_Series.md",
+      "part": 1,
+      "chunk_file": "88_112_Series__p01.md",
+      "chars": 19662
+    },
+    {
+      "source": "88_112_Series.md",
+      "part": 2,
+      "chunk_file": "88_112_Series__p02.md",
+      "chars": 8515
+    },
+    {
+      "source": "89_113_The_Integral_Test_and_Estimates_of_Sums.md",
+      "part": 1,
+      "chunk_file": "89_113_The_Integral_Test_and_Estimates_of_Sums__p01.md",
+      "chars": 18607
+    },
+    {
+      "source": "90_114_The_Comparison_Tests.md",
+      "part": 1,
+      "chunk_file": "90_114_The_Comparison_Tests__p01.md",
+      "chars": 10344
+    },
+    {
+      "source": "91_115_Alternating_Series_and_Absolute_Convergence.md",
+      "part": 1,
+      "chunk_file": "91_115_Alternating_Series_and_Absolute_Convergence__p01.md",
+      "chars": 19826
+    },
+    {
+      "source": "92_116_The_Ratio_and_Root_Tests.md",
+      "part": 1,
+      "chunk_file": "92_116_The_Ratio_and_Root_Tests__p01.md",
+      "chars": 9244
+    },
+    {
+      "source": "93_117_Strategy_for_Testing_Series.md",
+      "part": 1,
+      "chunk_file": "93_117_Strategy_for_Testing_Series__p01.md",
+      "chars": 5315
+    },
+    {
+      "source": "94_118_Power_Series.md",
+      "part": 1,
+      "chunk_file": "94_118_Power_Series__p01.md",
+      "chars": 12255
+    },
+    {
+      "source": "95_119_Representations_of_Functions_as_Power_Series.md",
+      "part": 1,
+      "chunk_file": "95_119_Representations_of_Functions_as_Power_Series__p01.md",
+      "chars": 17878
+    },
+    {
+      "source": "96_1110_Taylor_and_Maclaurin_Series.md",
+      "part": 1,
+      "chunk_file": "96_1110_Taylor_and_Maclaurin_Series__p01.md",
+      "chars": 19066
+    },
+    {
+      "source": "96_1110_Taylor_and_Maclaurin_Series.md",
+      "part": 2,
+      "chunk_file": "96_1110_Taylor_and_Maclaurin_Series__p02.md",
+      "chars": 13654
+    },
+    {
+      "source": "97_1111_Applications_of_Taylor_Polynomials.md",
+      "part": 1,
+      "chunk_file": "97_1111_Applications_of_Taylor_Polynomials__p01.md",
+      "chars": 19928
+    },
+    {
+      "source": "97_1111_Applications_of_Taylor_Polynomials.md",
+      "part": 2,
+      "chunk_file": "97_1111_Applications_of_Taylor_Polynomials__p02.md",
+      "chars": 22037
+    },
+    {
+      "source": "98_Chapter_12_Vectors_and_the_Geometry_of_Space.md",
+      "part": 1,
+      "chunk_file": "98_Chapter_12_Vectors_and_the_Geometry_of_Space__p01.md",
+      "chars": 822
+    },
+    {
+      "source": "99_121_Three_Dimensional_Coordinate_Systems.md",
+      "part": 1,
+      "chunk_file": "99_121_Three_Dimensional_Coordinate_Systems__p01.md",
+      "chars": 14818
+    }
+  ]
+}

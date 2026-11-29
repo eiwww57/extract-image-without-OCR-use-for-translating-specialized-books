@@ -1,0 +1,1057 @@
+# Chỉ mục (Index)
+
+## A
+
+- khả năng tiếp cận (accessibility), cải thiện trong tương lai với AI, 209
+- hành động và suy luận trong câu lệnh ReAct (actions and reasoning in ReAct prompts), 57
+- khả năng thích nghi và học hỏi, tầm quan trọng của (adaptability and learning, importance of), 87
+- AI (trí tuệ nhân tạo — artificial intelligence)
+  - tác nhân lập trình AI tự chủ (autonomous AI coding agents), 71
+  - hỗ trợ lập trình (coding assistance), 3
+  - phổ mức độ lập trình với AI (coding spectrum), 4
+  - kết hợp nhiều mô hình để tối đa hóa thế mạnh, 195-197
+  - sự tự tin vượt xa độ tin cậy của AI, 68
+  - trong vai trò người viết bản nháp đầu tiên (first drafter), 72, 73
+  - vượt ra ngoài phạm vi sinh mã nguồn, 221
+  - kỹ sư trình độ trung cấp (midlevel engineers) sử dụng AI, 88
+  - trong vai trò bạn lập trình cặp (pair programmer), 72, 75
+    - các thực hành tốt nhất, 75
+  - rèn luyện giải quyết vấn đề và gỡ lỗi (debugging) mà không dùng AI, 91
+  - cộng tác thời gian thực với AI trong phát triển full-stack, 133-135
+  - trong vai trò người kiểm định (validator), 72, 76
+  - những điểm AI vẫn gặp khó khăn, 33
+- bạn lập trình cặp AI (AI pair programmer) so với trợ lý lập trình AI (AI assistant developer), 192
+- các mẫu hành vi của AI (AI patterns), học hỏi từ, 164
+- kỹ nghệ phần mềm có sự hỗ trợ của AI (AI-assisted engineering), 3
+  - điểm khác biệt so với vibe coding, 10
+  - phương pháp tiếp cận có cấu trúc cùng cộng sự AI, 7-10
+    - di trú hoặc tái cấu trúc mã nguồn (code migration or refactoring), 8
+    - kỳ vọng, 9
+    - sinh toàn bộ ứng dụng nhỏ hoặc tính năng từ đặc tả chi tiết, 9
+    - mục tiêu mã nguồn chất lượng cao, 9
+    - quy trình làm việc (workflow), 7
+  - khi nào cần đặt lên ưu tiên hàng đầu, 32
+- phát triển phần mềm tăng cường bởi AI (AI-augmented development), tương lai của, 205-223
+  - sinh kiểm thử tự động (automated test generation), 205
+  - cách vibe coding đang định hình lại ngành công nghiệp
+  - gỡ lỗi thông minh (intelligent debugging), 206
+  - những thay đổi tiềm năng do các tác nhân tự chủ mang lại cho kỹ nghệ phần mềm, 212-216
+  - bảo trì dự đoán và tái cấu trúc mã nguồn (predictive maintenance and refactoring), 206
+  - quản lý dự án, sự tiến hóa cùng AI, 210-212
+  - định hình ngôn ngữ lập trình hoặc khả năng phát triển phần mềm dẫn dắt bằng ngôn ngữ tự nhiên, 217-220
+  - định hình tương lai của vibe coding, 222-223
+- công cụ lập trình dựa trên AI (AI-based coding tools)
+  - sinh đầu ra có vẻ thuyết phục nhưng sai lệch, không thể tự tạo ra các lớp trừu tượng hay chiến lược mới, 68
+  - tích hợp các gợi ý kiểm thử, 105
+  - các tình huống công cụ gặp khó khăn, 68
+  - các tác vụ công cụ làm xuất sắc, 67
+- mã nguồn do AI sinh ra (AI-generated code), hiểu về, 97-107
+  - khả năng đọc hiểu và cấu trúc mã nguồn, 100
+  - các chiến lược gỡ lỗi (debugging strategies), 101
+  - vai trò của lập trình viên: rà soát, tinh chỉnh và làm chủ mã nguồn, 106
+  - giải pháp phổ biến nhất chưa chắc là giải pháp phù hợp nhất, 99
+  - tái cấu trúc mã nguồn (refactoring) để tăng khả năng bảo trì và quyền làm chủ mã, 103
+  - tầm quan trọng của kiểm thử đơn vị (unit), kiểm thử tích hợp (integration) và kiểm thử đầu-cuối (end-to-end), 104
+- cộng tác người–AI (AI-human collaboration), tối ưu hóa trong phát triển full-stack, 134
+- thuật toán (algorithms)
+  - mức độ thấu hiểu của lập trình viên mới vào nghề (junior developers), 91
+  - tối ưu hóa hiệu năng trong mã nguồn do AI sinh ra, 158
+- tham chiếu mơ hồ trong câu lệnh (ambiguous references in prompts), 42
+- Angular, 121
+  - mẹo sử dụng, 126
+- mô hình ngôn ngữ Claude của Anthropic, 21
+- API (giao diện lập trình ứng dụng)
+  - các mẫu phát triển backend/API với AI, 126-130
+    - tài liệu hóa và kiểm thử API, 130
+    - triển khai các điểm cuối (endpoints), 126
+    - điều phối các thao tác nhiều bước tại điểm cuối, 128
+  - gọi API thất bại, xử lý lỗi ở phía frontend, 133
+  - tích hợp vào frontend ứng dụng web bằng AI, 125
+  - lập trình viên mới vào nghề triển khai điểm cuối mới theo mẫu có sẵn, 90
+  - API lỗi thời, kiểm tra xem có bị dùng trong mã nguồn AI không, 101
+  - kiểm thử xâm nhập (penetration testing) và kiểm thử dữ liệu ngẫu nhiên (fuzzing) trên API, 151
+  - kiểm thử xử lý lỗi trong các hệ thống do AI sinh ra, 155
+  - trong backend ứng dụng web, 121
+- kiến trúc sư và biên tập viên (architect and editor), vai trò của kỹ sư và lập trình viên cấp cao, 82
+- kiến trúc (architecture)
+  - các tài liệu nền tảng về kiến trúc, 161
+  - kỹ sư trung cấp học kiến trúc hệ thống, 88
+  - kiến trúc vững chắc đòi hỏi sự giám sát của con người, áp dụng mẫu kiến trúc để thúc đẩy tính mô-đun và tránh phình to hỗn loạn, 160
+- tính năng Artifacts (Claude), 28
+- tác nhân bất đồng bộ (async agents), 188 *(xem thêm tác nhân lập trình chạy nền tự chủ)*
+  - nghịch lý điều phối (coordination paradox), 200
+- hàm `async`/`await`, 159
+- ghi nhận nguồn gốc (attributions) cho mã nguồn do AI sinh ra, 177
+- kiểm toán (audits)
+  - kiểm toán bảo mật và hiệu năng định kỳ đối với cơ sở mã nguồn (codebase), 169
+  - bảo mật, 137 *(xem thêm bảo mật)*
+- xác thực (authentication)
+  - yêu cầu AI tạo nhanh hệ thống đăng nhập người dùng, 6
+  - tạo REST API cho xác thực bằng Cline, 20
+  - xác thực không đúng cách trong mã nguồn do AI sinh ra, 145, 146
+- tác giả của mã nguồn do AI sinh ra, 173
+- ủy quyền (authorization) không đúng cách trong mã nguồn do AI sinh ra
+- tác nhân lập trình AI tự chủ (autonomous AI coding agents), 71
+  - sử dụng VSCode với Cline, 20
+- tác nhân lập trình chạy nền tự chủ (autonomous background coding agents), 187
+  - giới thiệu chung, 187
+  - các thực hành tốt nhất để sử dụng hiệu quả, 202-204
+  - thách thức và giới hạn, 199-201
+  - so sánh với trợ lý AI tích hợp trong IDE, 192
+  - cách chúng có thể thay đổi ngành kỹ nghệ phần mềm, 212-216
+  - cơ chế hoạt động, 188-192
+  - các nền tảng/công cụ lớn trong lĩnh vực này, 198-199
+
+## B
+
+- backend
+  - các mẫu phát triển backend/API với AI
+    - logic nghiệp vụ (business logic) và kiểm tra hợp lệ dữ liệu (validation), 127
+    - tích hợp cơ sở dữ liệu (database integration), 127
+    - triển khai các điểm cuối (endpoints), 126
+    - sử dụng framework hoặc mã khung lặp lại (boilerplates), 127
+  - gia cố bảo mật và độ ổn định (hardening) cho dịch vụ chuyển đổi tệp CSV sang biểu đồ, 117
+  - tích hợp với frontend trong ứng dụng web bằng AI, 132-135
+    - đồng bộ giao ước (contracts) giữa frontend và backend, 132
+    - cộng tác thời gian thực với AI, 133
+  - kiểm thử xử lý lỗi trong các hệ thống do AI sinh ra, 155
+  - ứng dụng web, 121
+- tác nhân lập trình chạy nền (background coding agents), 187 *(xem thêm tác nhân lập trình chạy nền tự chủ)*
+- Bandit (công cụ quét bảo mật), 149
+- bcrypt, sử dụng để băm (hash) và đối chiếu mật khẩu
+- thiên kiến (bias) trong đầu ra của AI, 37, 178-181, 184
+- dịch thuật hai chiều (bidirectional translation) (ChatGPT), 28
+- phản mẫu kiến trúc "khối bùn khổng lồ" (big ball of mud architectural antipattern), 161
+- triển khai xanh-lam (blue-green deployments), 168
+- Bolt.new, 111
+- ranh giới giữa các thành phần hệ thống (boundaries between system components), quản lý, 84
+- tìm kiếm văn bản vét cạn (brute-force text searches) bởi tác nhân lập trình tự chủ, 189
+- logic nghiệp vụ (business logic)
+  - phức tạp trong các thành phần backend của ứng dụng web, liên quan đến các thao tác CRUD, 31
+  - trong backend ứng dụng web, 127
+
+## C
+
+- bộ nhớ đệm (caching), 88
+  - bổ sung để tối ưu hiệu năng trong mã nguồn do AI sinh ra, 159
+- xóa dây chuyền (cascading deletes) trong cơ sở dữ liệu, 132
+- kỹ thuật câu lệnh chuỗi suy luận (chain-of-thought — CoT prompting), 51-53
+  - kỹ thuật câu lệnh ReAct và CoT, 58
+- thay đổi, thích nghi với (change, adapting to), 87
+- giao diện dựa trên trò chuyện (chat-based interfaces), 12
+- lập trình định hướng hội thoại (CHOP — chat-oriented programming), 82
+- ChatGPT, 5
+  - Điều khoản dịch vụ (ToS) của OpenAI đối với ChatGPT, 173
+  - tính đa năng vượt trội và nền tảng tri thức rộng lớn, 28
+  - được Cursor sử dụng, 21
+- đường ống CI/CD (tích hợp liên tục và triển khai liên tục — continuous integration and continuous deployment)
+  - tự động hóa, 167
+  - tác nhân lập trình tự chủ và CI/CD, 194
+  - triển khai thường xuyên hơn với mã nguồn có AI hỗ trợ, 170
+  - bảo mật trong CI/CD, 168
+- Claude, 5, 21, 25
+  - lựa chọn giữa Google Gemini, Anthropic Claude và các mô hình OpenAI, 29
+  - năng lực suy luận xuất sắc của Claude, 27
+  - hỗ trợ đa mô hình AI, 26
+- Cline, 27, 110, 111, 187
+  - biến VSCode thành môi trường phát triển có AI hỗ trợ mạnh mẽ, 20
+- tác nhân dòng lệnh trên nền tảng đám mây (cloud-based command-line agents), 198
+- Code Assist, 27
+- cách tiếp cận lập trình qua hội thoại (code by conversation) trong vibe coding, 4-7
+- trình soạn thảo mã nguồn (code editors)
+  - Cursor, 21
+  - tích hợp Gemini vào quy trình phát triển thông qua trình soạn thảo mã, 27
+- sinh mã nguồn (code generation)
+  - kỹ nghệ có sự hỗ trợ của AI không dừng lại ở bước sinh mã, 8
+  - cơ chế hoạt động, chu trình lặp và vai trò của AI, 14-16
+  - sinh mã lặp đi lặp lại, sử dụng vibe coding cho, 32
+- rà soát mã nguồn (code reviews)
+  - đối với ứng dụng web do AI sinh ra, 137
+  - điểm nghẽn bị khuếch đại bởi tác nhân lập trình tự chủ, 200
+  - mã nguồn do tác nhân lập trình tự chủ tạo ra, 194
+  - để toàn bộ thành viên trong nhóm tham gia rà soát mã, 164
+  - kỹ sư trung cấp tập trung vào rà soát mã, 86
+  - con người thực hiện rà soát mã nguồn với danh sách kiểm tra bảo mật, 150
+  - trong thực hành AI có trách nhiệm (responsible AI), 184
+  - các chiến lược cho phát triển phần mềm có AI hỗ trợ, 165-166
+  - dùng một AI độc lập làm người rà soát bảo mật cho mã nguồn của AI khác, 150
+- cơ sở mã nguồn (codebase)
+  - lập chỉ mục toàn bộ (full indexing) bởi Windsurf, 23
+  - truy vấn bằng tiếng Anh thông thường với Windsurf, 24
+- Codex, 5, 188, 190, 198
+- phổ mức độ lập trình với AI (coding spectrum), kỹ nghệ có sự hỗ trợ của AI so với vibe coding, xác định vị trí của bạn, 11
+- tiêu chuẩn mã nguồn nhất quán (consistent coding standards), áp dụng trong mã nguồn do AI sinh ra, 160
+- cộng tác (collaboration)
+  - AI trong vai trò cộng sự, 220
+  - lập trình viên mới vào nghề cộng tác với các thành viên trong nhóm, 94
+- các tính năng cộng tác của công cụ, sử dụng, 74
+- toán học tổ hợp (combinatorial math), 52
+- chú thích (comments) trong mã nguồn do AI sinh ra, 100, 163
+- giao tiếp (communication)
+  - giao tiếp rõ ràng khi lặp lại cùng AI
+  - giao tiếp liên phòng ban/liên chức năng (cross-functional), rèn luyện kỹ năng, 87
+  - lập trình viên mới vào nghề giao tiếp với các thành viên trong nhóm, 94
+- bảng điều khiển nội bộ công ty (company dashboard — internal), xây dựng bằng AI
+- ràng buộc tương thích (compatibility constraints), đề cập trong câu lệnh (prompt), 55
+- độ phức tạp (complexity)
+  - phân tích độ phức tạp trong mã nguồn do AI sinh ra, 158
+  - chia nhỏ các tác vụ phức tạp trong câu lệnh, 59
+  - độ phức tạp quá mức, tránh trong cơ sở mã nguồn tăng tốc bởi AI, 162
+  - xử lý logic frontend phức tạp với sự dẫn dắt của AI, 125
+- chế độ Composer (Cursor), 21
+- xử lý đồng thời (concurrency), 91, 159
+- vận hành nhiều tác nhân đồng thời (concurrent agent operations), quản lý, 203
+- cấu hình thiếu an toàn (insecure configurations) trong mã nguồn do AI sinh ra
+- tính nhất quán và chuẩn hóa (consistency and standardization) trong lập trình, 36
+- các ràng buộc (constraints)
+  - đưa vào trong câu lệnh, 42
+  - đề cập trong câu lệnh theo ngữ cảnh (contextual prompts), 55
+- cấu trúc đặc thù của AI (AI-specific constructs), phụ thuộc quá mức vào, 162
+- ngữ cảnh (context)
+  - khả năng hiểu ngữ cảnh rộng hơn của Claude
+  - kích thước cửa sổ ngữ cảnh (context window size) trong vibe coding, 18
+  - ngữ cảnh toàn dự án của Cursor, 23
+  - gợi ý ngữ cảnh toàn cục của Windsurf, 24
+  - tận dụng ngữ cảnh trong lập trình có AI hỗ trợ, 14
+- cửa sổ ngữ cảnh (context window), 51
+- đặt câu lệnh theo ngữ cảnh (contextual prompting), 54
+- quyền kiểm soát đối với quá trình dựng bản mẫu do AI sinh ra, 112
+- hội thoại có trạng thái (stateful conversation) so với đặt câu lệnh một lần (one-shot prompting), 60
+- giao diện hội thoại (conversational interfaces), sinh toàn bộ ứng dụng thông qua, 111
+- Copilot, 192
+  - vụ kiện chống lại, 174
+  - bản chất phản ứng bị động của các trợ lý kiểu Copilot
+- bản quyền (copyrights), mã nguồn do AI sinh ra và, 172, 173
+  - tài liệu/nội dung có thể thuộc đối tượng bảo hộ bản quyền, 174
+- tối ưu hóa chi phí (cost optimization), 88
+- thông tin xác thực (credentials)
+  - mã hóa cứng (hard-coded) trong mã nguồn do AI sinh ra, 144
+  - quản lý cho quá trình triển khai, 168
+- thông tin xác thực mã hóa cứng (hard-coded credentials) trong mã nguồn do AI sinh ra
+- tư duy phản biện và tầm nhìn xa (critical thinking and foresight), 85
+- tấn công chèn mã độc (cross-site scripting — XSS) trong ứng dụng web, 145
+- các thao tác CRUD (tạo, đọc, cập nhật, xóa — create, read, update, delete), dựng bản mẫu tính năng và ứng dụng CRUD
+- CSS
+  - AI sinh mã CSS, 109
+  - AI tích hợp thư viện CSS, 114
+  - AI xuất mã định kiểu CSS, 115
+  - ví dụ Cline sinh trang HTML/CSS hoàn chỉnh, 110
+  - xử lý cho frontend ứng dụng web bằng AI, 124
+- tệp CSV, chuyển đổi thành biểu đồ, dựng bản mẫu với sự hỗ trợ của AI, 117
+- thiên kiến văn hóa (cultural biases), 178
+- Cursor IDE, 21, 111, 187, 190
+  - tác nhân lập trình chạy nền (background coding agents), 189, 198
+  - sinh mã nguồn bằng Cursor, 21
+  - chỉnh sửa mã nguồn hiện có, 21
+  - tích hợp Gemini với Cursor, 27
+  - sử dụng hiệu quả trong quy trình làm việc chuyên nghiệp
+
+## D
+
+- bảng điều khiển (dashboards)
+  - bảng điều khiển nội bộ công ty xây dựng bằng AI
+- thiên kiến dữ liệu (data bias), 179
+- quy tắc nhất quán dữ liệu (data consistency rules) trong cơ sở dữ liệu, 132
+- phân vùng và nhân bản dữ liệu (data partitioning and replication), 88
+- luật bảo vệ dữ liệu (data protection laws), 181
+- cấu trúc dữ liệu (data structures), 91
+- cơ sở dữ liệu (databases)
+  - thiết kế và tích hợp trong ứng dụng web bằng AI, 130-132
+    - kiểm tra các câu truy vấn do AI sinh ra, 131
+    - câu truy vấn cơ sở dữ liệu (database queries), 131
+    - sử dụng ORM, 130
+  - tích hợp trong backend ứng dụng web bằng AI, 127
+  - tối ưu hóa câu truy vấn cho mã nguồn do AI sinh ra
+  - trong backend ứng dụng web, 121
+  - giao dịch (transactions) trong cơ sở dữ liệu, 129
+- định dạng ngày tháng (date formatting), sử dụng AI cho, 73
+  - sai lệch giữa các thành phần do AI sinh ra một cách cô lập, 157
+- *de minimis* (ngưỡng tối thiểu không đáng kể về bản quyền), 172
+- "cái chết của lập trình viên mới vào nghề" (death of the junior developer), 90
+- gỡ lỗi (debugging)
+  - đối với mã nguồn có AI hỗ trợ, 10
+  - đối với mã nguồn do AI sinh ra, 101-103
+  - bởi các tác nhân lập trình tự chủ, 193
+  - câu lệnh hiệu quả gửi AI để gỡ lỗi, 44
+  - gỡ lỗi thông minh bằng AI, 206
+  - lập trình viên mới vào nghề thực hành mà không dùng AI, 91
+  - thiếu hụt phát triển kỹ năng gỡ lỗi do lập trình bằng AI, 71
+  - kỹ năng kỹ thuật vượt thời gian, 86
+  - sử dụng Cursor, 22
+- hỗ trợ ra quyết định (decision support) trong quản lý dự án, 211
+- mô hình suy luận sâu (deep reasoning models), 25
+- mô hình DeepSeek, 25
+- giá trị mặc định thiếu an toàn (insecure defaults) trong mã nguồn do AI sinh ra, 145
+- xóa dữ liệu (deletes)
+  - xóa dây chuyền (cascading deletes) trong cơ sở dữ liệu, 132
+- bẫy chất lượng bản demo (demo-quality trap), 72
+- dân chủ hóa việc lập trình (democratization of programming), 7
+- phụ thuộc vào công cụ lập trình AI, các vấn đề phát sinh từ, 71
+- các gói phụ thuộc (dependencies), 121
+  - tác nhân lập trình chạy nền cài đặt các gói phụ thuộc, 188
+  - kiểm tra các thư viện chưa qua thẩm định hoặc rủi ro giấy phép, 184
+  - Cline cài đặt các gói phụ thuộc, 20
+  - trong hook `useEffect` của React, 126
+  - cập nhật bằng AI trong tương lai, 207
+- quản lý và cập nhật gói phụ thuộc (dependency management and updates), lỗ hổng bảo mật trong mã nguồn do AI sinh ra, 146
+- triển khai (deployments)
+  - các thực hành tốt nhất để triển khai đáng tin cậy, 167-170
+    - trước và trong khi triển khai, 167
+    - các thực hành duy trì liên tục sau triển khai, 169
+- thiết kế (design)
+  - thiết kế do AI dẫn dắt và cá nhân hóa trải nghiệm người dùng (UX personalization), 207-209
+    - AI phục vụ nghiên cứu UX, 209
+    - công cụ thiết kế tạo sinh (generative design tools), 208
+    - trải nghiệm người dùng được cá nhân hóa, 209
+  - quy trình từ thiết kế sang mã nguồn (design-to-code), tăng tốc bằng công cụ dựng bản mẫu AI, 111
+  - học thiết kế hệ thống (system design), 88
+  - UI và UX, kỹ sư trung cấp mở rộng sang lĩnh vực này, 89
+- lập trình viên (developers)
+  - được xem là tác giả của mã nguồn do AI sinh ra
+  - chuyển dịch văn hóa và kỹ năng trong tương lai do sử dụng tác nhân tự chủ, 215
+  - lập trình viên trong vai trò biên tập viên, rà soát mã nguồn chính thức hóa vai trò này, 166
+  - phát triển bản mẫu do AI sinh ra hướng tới sản phẩm thực tế (production), 115-118
+  - cách họ thực sự đang sử dụng AI, 69-76
+    - các mẫu thất bại phổ biến, 70-72
+    - các mẫu quy trình thực tiễn, điều gì thực sự hiệu quả, 72
+  - đổi mới sáng tạo mang lại nhiều cơ hội và tăng trưởng hơn cho lập trình viên, 95
+  - lập trình viên mới vào nghề (junior developers) phát triển cùng AI, 90-94
+    - giao tiếp và cộng tác, 94
+    - rèn luyện con mắt đánh giá khả năng bảo trì, 92
+    - phát triển kỹ năng đặt câu lệnh và sử dụng công cụ
+    - tập trung vào kiểm thử và kiểm chứng, 91
+    - học các kiến thức nền tảng, 91
+    - rèn luyện giải quyết vấn đề và gỡ lỗi mà không dùng AI, 91
+    - tìm kiếm phản hồi và sự hướng dẫn (mentorship), 93
+    - chuyển đổi tư duy từ người tiêu thụ sang người kiến tạo giải pháp, 94
+  - rà soát, tinh chỉnh và làm chủ mã nguồn do AI sinh ra, 106
+  - vai trò đang tiến hóa chứ không biến mất, 81
+- phát triển phần mềm (development)
+  - có AI hỗ trợ (AI-assisted), 4
+  - kỹ nghệ có sự hỗ trợ của AI thấm nhuần toàn bộ vòng đời phát triển, 8
+  - các công cụ dùng AI tăng tốc đột phá
+  - chu trình nhanh hơn với lập trình có AI hỗ trợ, 36
+  - phát triển ưu tiên lập kế hoạch trước (plan-first) với sự hỗ trợ của AI, 8
+- Devin, 190, 193
+  - trong vai trò đồng đội AI, 198 *(xem thêm AI)*
+- DevOps
+  - tác nhân lập trình chạy nền tích hợp với các công cụ DevOps, 194
+  - kỹ sư trung cấp làm chủ DevOps, 85
+  - vibe coding hòa quyện vào DevOps, 72
+- bản đối chiếu thay đổi (diffs), 190
+- phân biệt đối xử (discrimination) phát sinh từ việc sử dụng AI, 184
+- đội ngũ đa dạng (diverse teams), tuyển dụng, 180
+- Django, 127
+- tài liệu kỹ thuật (documentation)
+  - bổ sung trong quá trình phát triển bản mẫu hướng tới sản phẩm thực tế, 116
+  - do AI tạo ra cho API backend ứng dụng web, 130
+  - cung cấp cho cơ sở mã nguồn tăng tốc bởi AI, 163
+- vụ kiện tập thể *Doe v. GitHub, Inc.*, 174
+- chuyên môn nghiệp vụ/lĩnh vực (domain expertise), xây dựng, 85
+- làm chủ lĩnh vực và tầm nhìn xa (domain mastery and foresight), trau dồi, 83
+- ngôn ngữ tự nhiên chuyên biệt theo lĩnh vực (domain-specific natural languages), 218
+- các lĩnh vực đặc thù của kỹ nghệ phần mềm, 85
+
+## E
+
+- trang thương mại điện tử (ecommerce site) do lập trình viên đơn lẻ xây dựng bằng AI, 138
+- trường hợp biên (edge cases)
+  - AI đưa vào những trường hợp biên bất thường, 157
+  - động não tìm trường hợp biên cho bản mẫu bằng AI, 116
+  - kiểm tra cách AI xử lý trường hợp biên, 98
+- thông tin chuyên sâu về cảm xúc và sức khỏe đội ngũ (emotional and team health insights), đo lường bằng AI, 212
+- kiểm thử đầu-cuối (end-to-end tests)
+  - viết cho mã nguồn do AI sinh ra, 105
+- điểm cuối (endpoints)
+  - triển khai cho API backend, 126
+  - các thao tác nhiều bước, điều phối, 128
+- kỹ nghệ phần mềm (engineering)
+  - chuyển đổi từ chế độ dựng bản mẫu nhanh sang kỹ nghệ phần mềm kỷ luật, 117
+- kỹ sư (engineers)
+  - bảo chứng sự nghiệp cho tương lai bằng các kỹ năng kỹ thuật bền vững, 95
+  - kỹ sư trung cấp (midlevel engineers), thích nghi và chuyên môn hóa, 84-90
+    - xây dựng chuyên môn lĩnh vực, 85
+    - giao tiếp liên chức năng, 87
+    - tập trung vào rà soát mã nguồn và đảm bảo chất lượng (QA), 86
+    - học công cụ mới và thích nghi với thay đổi, 87
+    - học thiết kế và kiến trúc hệ thống
+    - học tư duy hệ thống (systems thinking), 87
+    - quản lý tích hợp và ranh giới hệ thống, 84
+    - tối ưu hóa hiệu năng và DevOps bằng AI, 88
+    - mở rộng sang thiết kế UI và UX, 89
+  - kỹ sư và lập trình viên cấp cao (senior engineers and developers), phát huy kinh nghiệm cùng AI, 82-84
+    - đóng vai trò kiến trúc sư và tổng biên tập, 82
+    - trau dồi sự am hiểu lĩnh vực và tầm nhìn xa, 83
+    - rèn giũa kỹ năng mềm và năng lực lãnh đạo, 83
+    - cố vấn (mentoring) và thiết lập tiêu chuẩn, 83
+    - dùng AI làm nhân tố khuếch đại sức mạnh cho các sáng kiến lớn, 82
+- môi trường (environment), chỉ rõ trong câu lệnh, 42
+- xử lý lỗi (error handling)
+  - làm lộ thông tin nhạy cảm trong mã nguồn do AI sinh ra, 146, 147
+  - kiểm thử cho các hệ thống do AI sinh ra, 155
+- lỗi (errors)
+  - tìm và sửa trong mã nguồn do AI sinh ra, 101-103
+- ESLint và các plug-in bảo mật, 149
+- hệ quả đạo đức của vibe coding (ethical implications of vibe coding), 171-186
+  - thiên kiến và sự công bằng (bias and fairness), 178-181
+  - các cân nhắc về sở hữu trí tuệ (intellectual property), 171-176
+  - tính minh bạch và ghi nhận nguồn gốc (transparency and attribution), 177-178
+- Đạo luật AI của Liên minh Châu Âu (EU's AI Act), 177
+- ngoại lệ chưa được xử lý (unhandled exceptions) trong mã nguồn AI, 100
+- thực thi mã và câu lệnh bởi các tác nhân lập trình tự chủ, 193
+- giai đoạn thực thi (execution stage), tác nhân lập trình tự chủ
+- kỳ vọng giữa kỹ nghệ có AI hỗ trợ và vibe coding, 10
+- thử nghiệm (experimentation)
+  - được thúc đẩy nhờ lập trình có AI hỗ trợ, 36
+  - vibe coding khuyến khích tư duy thử nghiệm, 16
+- định tuyến Express (Express routes), 126
+
+## F
+
+- các chế độ lỗi và quy trình khôi phục (failure modes and recovery procedures), 88
+- các mẫu thất bại khi sử dụng lập trình có AI hỗ trợ (failure patterns)
+  - bẫy chất lượng bản demo (demo-quality trap), 72
+  - mẫu "lùi hai bước" (two steps back pattern), 70
+- thất bại (failures)
+  - học hỏi từ thất bại, 170
+- sử dụng hợp lý (fair use), 173
+- tính công bằng (fairness) trong đầu ra do AI sinh ra, 178-181
+- cơ chế dự phòng (fallbacks) trong mã nguồn do AI sinh ra, 162
+- tính năng (features)
+  - dễ dàng bổ sung bằng AI, 119
+- phản hồi (feedback)
+  - vòng lặp phản hồi với AI trong câu lệnh, 43
+  - các vòng lặp phản hồi với hệ thống tự chủ
+  - lập trình viên mới vào nghề tìm kiếm phản hồi từ thành viên trong nhóm, 93
+- đặt câu lệnh kèm vài ví dụ (few-shot prompting), 50
+- độ trung thực (fidelity) của bản mẫu do AI sinh ra so với đầu vào hoặc ý định ban đầu, 112
+- người viết bản nháp đầu tiên (first drafter), AI trong vai trò, 72, 73
+- nhân tố khuếch đại sức mạnh (force multiplier), AI trong vai trò, 84
+- tầm nhìn xa (foresight), sử dụng để dẫn dắt AI, 83, 85
+- công cụ định dạng mã (formatters), 156, 160
+- định dạng mã (formatting)
+  - đảm bảo định dạng nhất quán trong mã nguồn AI, 100
+- các framework
+  - việc các trợ lý lập trình AI tận dụng framework hiện đại, 31
+  - sử dụng trong backend ứng dụng web, 127
+- frontend
+  - tích hợp với backend trong ứng dụng web bằng AI, 132-135
+    - đồng bộ giao ước giữa frontend và backend, 132
+    - cộng tác thời gian thực với AI, 133-135
+  - tái cấu trúc mã nguồn cho dịch vụ bản mẫu chuyển đổi tệp CSV sang biểu đồ, 118
+  - kiểm thử xử lý lỗi trong các hệ thống do AI sinh ra, 155
+  - kiểm thử cho các ứng dụng web do AI sinh ra
+  - ứng dụng web, 121
+  - các mẫu phát triển frontend ứng dụng web với AI, 123-126
+    - mẹo riêng theo từng framework, 126
+    - xử lý độ phức tạp cùng AI, 125
+    - triển khai thành phần (components) từ mô tả, 124
+    - tích hợp API và quản lý trạng thái (state management)
+    - tạo kiểu (styling) và bố cục (layout), 124
+- luồng full-stack với AI (ví dụ), 134
+- tìm kiếm toàn văn (full-text searches), tác nhân lập trình mặc định sử dụng
+- chức năng bạn không mong muốn trong mã nguồn AI, 98
+- hàm (functions)
+  - AI định nghĩa nhiều hàm trong khi chỉ kỳ vọng một hàm, 100
+  - tối ưu hóa hiệu năng trong mã nguồn do AI sinh ra, 158, 159
+  - tái cấu trúc hàm trong mã nguồn do AI sinh ra, 103
+- kiến thức nền tảng (fundamentals)
+  - bản chất trường tồn với thời gian, 221
+  - tầm quan trọng của việc học kiến thức nền tảng đối với lập trình viên mới vào nghề, 91
+- tương lai của phát triển phần mềm tăng cường bởi AI *(xem phát triển phần mềm tăng cường bởi AI, tương lai của)*
+- bảo chứng sự nghiệp cho tương lai bằng các kỹ năng kỹ thuật bền vững, 95
+- kiểm thử dữ liệu ngẫu nhiên (fuzz testing) đối với mã nguồn do AI sinh ra, 151, 155
+
+## G
+
+- Gemini, 18
+  - lựa chọn giữa Google Gemini, Anthropic Claude và các mô hình OpenAI, 29
+  - năng lực lập trình đa phương thức (multimodal coding), 27
+  - hỗ trợ đa mô hình AI, 26
+- thiên kiến giới tính (gender bias), 179
+- sự bất cân xứng giữa bên sinh mã và bên rà soát (generator versus reviewer asymmetry), 194
+- GitHub CodeQL, 149
+- GitHub Copilot, 187
+  - vụ kiện chống lại, 174
+  - hoạt động trực tiếp trong trình soạn thảo, 194
+- GitHub Copilot for Pull Requests, 166
+- mã kết nối (glue code) và tích hợp, sử dụng vibe coding cho, 31
+- mục tiêu của vibe coding so với kỹ nghệ có sự hỗ trợ của AI, 11
+- Google Gemini *(xem Gemini)*
+- Google Jules, 198 *(xem thêm Jules)*
+- vụ kiện *Google LLC v. Oracle America, Inc.*, 173
+- quản trị và quy trình (governance and process) trong thực hành AI có trách nhiệm, 185
+- GPT-4, Điều khoản dịch vụ (ToS) của OpenAI đối với mã nguồn, 173
+- vùng xám pháp lý (gray areas) trong các vấn đề sở hữu trí tuệ với mã nguồn do AI sinh ra, 176
+
+## H
+
+- phần mềm trung gian Helmet (Helmet middleware), 152
+- hook trong React, 126
+- HTML/CSS
+  - AI sinh mã HTML/CSS, 109
+  - ví dụ Cline sinh trang HTML/CSS hoàn chỉnh, 110
+  - sinh mã bởi các công cụ thiết kế AI, 208
+  - AI bố cục giao diện (UI Layout AI) sinh mã HTML/CSS, 197
+- trang HTML/CSS
+  - tạo bằng trợ lý AI, 110
+- đóng góp của con người (human contribution), tối đa hóa, 81-96
+  - cộng tác người–AI trong phát triển full-stack, 134
+  - bảo chứng sự nghiệp bằng các kỹ năng kỹ thuật bền vững, 95
+  - con người giám sát các tác vụ tự động hóa, 169
+  - lập trình viên mới vào nghề phát triển cùng AI, 90-94
+  - kỹ sư trung cấp, thích nghi và chuyên môn hóa, 84-90
+  - kỹ sư và lập trình viên cấp cao, phát huy kinh nghiệm cùng AI, 82-84
+- sự giám sát của con người (human oversight) đối với lập trình có AI hỗ trợ, 15, 68
+  - các công cụ dựng bản mẫu do AI dẫn dắt và sự giám sát của con người, 112
+  - phát triển bản mẫu hướng tới sản phẩm thực tế
+  - con người thực hiện rà soát mã nguồn vì mục tiêu bảo mật
+- đội ngũ lai giữa con người và AI (human-AI hybrid teams), 196
+- lập trình cặp giữa con người và AI (human-AI pair programming), 75, 82
+  - so với lập trình cặp giữa người với người *(xem thêm người với người)*
+- trí tuệ con người được vận dụng trong rà soát mã nguồn (human intelligence exercised in code reviews), 166
+- lập trình cặp giữa người với người (human-human pair programming) so với giữa người với AI, 75
+  - lập trình viên mới vào nghề cùng người cố vấn cấp cao, 93
+- dữ liệu liên quan đến con người (human-related data), kiểm thử với các đầu vào đa dạng
+
+## I
+
+- tính lũy đẳng (idempotence), 155
+- IDE (môi trường phát triển tích hợp — integrated development environments)
+  - trợ lý AI trong IDE, so sánh với các tác nhân lập trình tự chủ, 192
+  - các tính năng AI hòa quyện vào quy trình lập trình truyền thống
+  - IDE tăng cường AI, tích hợp trực tiếp AI vào quá trình phát triển, 111
+  - IDE tăng cường AI, sử dụng trong phát triển full-stack cho ứng dụng web, 133
+  - IDE nâng cao bởi AI, 5
+  - tác nhân chạy nền tự chủ tích hợp với IDE, 198
+  - IDE hiện đại với IntelliSense, các cảnh báo và cờ báo từ IDE, 153
+- phớt lờ lời làm rõ hoặc đầu ra của AI (phản mẫu câu lệnh), 62
+- tính hòa nhập/bao trùm (inclusivity), đặt câu lệnh hướng tới, 180
+- sự thiếu nhất quán (nhỏ) trong mã nguồn AI, 101
+- sự thiếu nhất quán trong câu lệnh (inconsistency in prompts), 62
+- hạ tầng dưới dạng mã (infrastructure as code), sử dụng để định nghĩa môi trường triển khai, 167
+- vai trò giảng viên (instructor role), gán cho AI, 53
+- tích hợp các bản mẫu vào hệ thống thực tế, 119
+- kiểm thử tích hợp (integration tests)
+  - cho các ứng dụng web do AI sinh ra, 136
+  - viết cho mã nguồn do AI sinh ra, 105
+- tích hợp hệ thống (integration), sử dụng vibe coding cho, 31
+- sở hữu trí tuệ (intellectual property), các cân nhắc với mã nguồn do AI sinh ra, 148, 171-176
+  - bản quyền, giấy phép và quyền sở hữu mã nguồn, 172-175
+  - xử lý đầu ra AI có dấu hiệu đáng ngờ, 175
+  - vùng xám pháp lý, 176
+- ý định (intent) quan trọng hơn cách triển khai (implementation), 220
+- ý định, sự diễn giải của AI, 35
+- ý định, lập trình bằng ý định (programming with intent), 3, 13-16, 110
+  - từ ý định đến triển khai, hiểu cách AI diễn giải, 98
+- quốc tế hóa (internationalization), việc huấn luyện mô hình AI và
+- vòng lặp cải tiến (iterative loop) trong dựng bản mẫu do AI dẫn dắt, 112
+- tinh chỉnh bản mẫu theo vòng lặp (iterative prototype refinement) với công cụ dựng bản mẫu AI, 112-118
+- tinh chỉnh câu lệnh theo vòng lặp (iterative refinement of prompts), 43
+
+## J
+
+- việc làm trong ngành phần mềm (jobs in software), bức tranh đang dịch chuyển, 18
+- Jules, 188, 193, 198
+- lập trình viên mới vào nghề (junior developers) *(xem lập trình viên)*
+
+## K
+
+- quản lý khóa (key management), 168
+- nghịch lý tri thức (knowledge paradox), 70
+
+## L
+
+- lãnh đạo và kỹ năng mềm (leadership and soft skills), trau dồi, 84
+- học hỏi, tầm quan trọng của (learning, importance of), 87
+- yêu cầu pháp lý xung quanh AI (legal requirements around AI), 181
+- sử dụng thư viện (library usage) trong mã nguồn do AI sinh ra, 101
+- cân nhắc về giấy phép (licensing considerations) trong mã nguồn AI, 148, 172
+- công cụ kiểm tra cú pháp/quy chuẩn tĩnh (linters), 12, 156, 160
+- LLM (mô hình ngôn ngữ lớn — large language models), 3, 196
+  - câu lệnh mơ hồ, các vấn đề gặp phải, 41
+  - được Cursor tận dụng, 21
+  - như công cụ mạnh mẽ dành cho người dùng thành thạo (power users), 96
+  - phát huy hiệu quả cao nhờ ví dụ và các mối tương quan, 45
+  - được huấn luyện trên kho tri thức lập trình khổng lồ, 36
+- cân bằng tải (load balancing), 88
+- kiểm thử chịu tải (load testing), 155
+- ghi nhật ký hệ thống (logging)
+  - tích hợp và sử dụng trong kiểm thử các hệ thống do AI sinh ra, 156
+  - tối ưu hóa thực hành ghi nhật ký vì mục tiêu bảo mật
+- Lovable, 111
+
+## M
+
+- khả năng bảo trì (maintainability)
+  - đảm bảo trong các cơ sở mã nguồn tăng tốc bởi AI, 160-164
+    - các cân nhắc trong khi đặt câu lệnh, 160
+    - các thực hành tiếp nối sau khi sinh mã, 163
+    - làm việc với đầu ra mã nguồn, 162
+  - lập trình viên mới vào nghề rèn luyện con mắt đánh giá khả năng bảo trì, 92
+  - tái cấu trúc mã nguồn do AI sinh ra để dễ bảo trì, 103
+  - kiểm thử cho các hệ thống do AI sinh ra, 156
+- bảo trì dự đoán (predictive maintenance) bằng AI, 206
+- hiệu ứng giải pháp đa số (majority solution effect), 99
+- bộ nhớ (memory)
+  - tối ưu hóa bộ nhớ cho hiệu năng trong mã nguồn do AI sinh ra, 158
+- quản lý bộ nhớ (memory management), 91
+- cố vấn (mentorship)
+  - lập trình viên mới vào nghề tìm kiếm từ đồng đội, 93
+  - kỹ sư cấp cao cố vấn và thiết lập tiêu chuẩn, 83
+- siêu lập trình (metaprogramming), 55
+- kỹ sư trung cấp (midlevel engineers) *(xem kỹ sư)*
+- sản phẩm khả dụng tối thiểu (MVP — minimum viable product)
+  - xây dựng nhanh chóng với sự trợ giúp của bạn lập trình cặp AI, 30
+  - MVP ứng dụng web, 139
+- thẻ mô tả mô hình (model cards), 183
+- các mô hình AI (models — AI), 25-26
+  - điều chỉnh giọng điệu trong câu lệnh cho phù hợp với mô hình, 49
+  - phân loại dựa trên cách tiếp cận và thế mạnh
+  - chọn đúng mô hình cho nhu cầu của bạn, 29
+  - chọn đúng mô hình cho tác vụ của bạn, 25
+  - kết hợp nhiều mô hình để tối đa hóa thế mạnh, 195-197
+    - phân biệt mô hình theo loại tác vụ, 196
+    - đội ngũ lai giữa con người và AI, 196
+    - sử dụng hệ thống điều phối (orchestration system), 196
+  - kích thước cửa sổ ngữ cảnh (context window size), 18
+  - cải tiến trong tương lai nhằm thu hẹp khoảng cách 30%, 214
+  - nắm rõ giới hạn của mô hình, 59
+  - các mô hình chủ lực trong bối cảnh lập trình hiện nay, 26-29
+    - ChatGPT, 28
+    - Claude, 27
+    - Google Gemini, 27
+  - cách tiếp cận đa mô hình (multimodel approach) trong phát triển phần mềm, 29
+  - mẹo thực tế cho mọi mô hình, 26
+  - cung cấp thông tin cập nhật để bù đắp cho mốc cắt dữ liệu huấn luyện (training cutoffs), 151
+  - sử dụng các mô hình cập nhật chú trọng bảo mật
+  - chất lượng đầu ra biến động trong lập trình, 36
+- các chế độ vận hành (modes of operation) (Windsurf), 24
+- tính mô-đun (modularity), khuyến khích trong mã nguồn AI, 160
+- MongoDB, 127
+- giám sát hệ thống (monitoring), thiết lập trong các hệ thống do AI sinh ra, 156
+- xử lý đa phương thức (multimodal processing) ở các mô hình AI, 25
+- MVP *(xem sản phẩm khả dụng tối thiểu)*
+
+## N
+
+- môi trường lập trình bằng ngôn ngữ tự nhiên (natural-language coding environments), 12
+- truy vấn trạng thái dự án bằng ngôn ngữ tự nhiên (natural-language project status queries), 211
+- phát triển phần mềm dẫn dắt bằng ngôn ngữ tự nhiên (natural-language-driven development), 217-220
+- tính bất định (nondeterminism) trong các hệ thống AI, 156
+
+## O
+
+- trình ánh xạ quan hệ đối tượng (object-relational mappers) *(xem ORMs)*
+- khả năng quan sát hệ thống (observability), thiết lập cho quá trình triển khai, 168
+- lỗi lệch một đơn vị (off-by-one errors), 100
+- đặt câu lệnh một ví dụ (one-shot prompting), 50
+  - hội thoại có trạng thái so với đặt câu lệnh một lần, 60
+- mã nguồn mở (open source)
+  - và vụ kiện tập thể *Doe v. GitHub, Inc.*
+  - các nguồn thông tin về chuẩn mực cộng đồng, 172
+  - không đồng nghĩa với phạm vi công cộng (public domain), 172
+- các mô hình AI mã nguồn mở (open source AI models), 25
+- các mô hình của OpenAI (OpenAI models), 25
+  - hỗ trợ nhiều mô hình AI, 26
+  - lựa chọn giữa Gemini, Claude và các mô hình OpenAI, 29
+  - Codex của OpenAI, 5, 190, 198
+  - Điều khoản dịch vụ (ToS) của OpenAI, 173
+- sổ tay vận hành (operational runbooks), 169
+- hệ thống điều phối (orchestration system) cho nhiều mô hình AI
+- thách thức tổ chức khi áp dụng tác nhân lập trình tự chủ, 201
+- ORMs (trình ánh xạ quan hệ đối tượng — object-relational mappers), 127, 128
+  - AI sinh các lớp mô hình (model classes) hoặc lược đồ (schemas) cho cơ sở dữ liệu ứng dụng web, 130
+- đầu ra (output)
+  - xử lý đầu ra sai rõ ràng từ AI
+  - lấy nhiều đầu ra từ cùng một câu lệnh và chọn phương án tốt nhất, 56
+  - đưa ra chỉ dẫn về đầu ra trong câu lệnh siêu lập trình (metaprogramming prompts), 55
+- định dạng đầu ra (output format), chỉ rõ trong câu lệnh, 42
+- câu lệnh quá tải (overloaded prompts), 61
+- phụ thuộc quá mức và teo mòn kỹ năng (overreliance and skill atrophy) từ lập trình có AI hỗ trợ, 37
+- Top 10 lỗ hổng bảo mật OWASP, 151
+- OWASP ZAP, 151
+- quyền sở hữu mã nguồn (ownership of code), 106, 173
+  - mã nguồn do tác nhân lập trình tự chủ tạo ra, 201
+
+## P
+
+- ảo giác gói thư viện (package hallucination), 148
+- các vấn đề quản lý gói thư viện trong mã nguồn do AI sinh ra, 148
+- bạn lập trình cặp (pair programmer), AI trong vai trò, 72, 75
+  - các thực hành tốt nhất cho lập trình cặp với AI, 75
+- lập trình cặp (pair programming)
+  - bạn lập trình cặp AI so với trợ lý lập trình AI, 192
+  - giữa người với người so với giữa người với AI, 75
+  - lập trình viên mới vào nghề cùng người cố vấn cấp cao, 93
+- xử lý song song (parallelism), 159
+- mật khẩu (passwords)
+  - được băm mật mã (cryptographically hashed), 147
+  - lỗ hổng bảo mật trong mã nguồn do AI sinh ra, 147
+  - sử dụng bcrypt để băm và đối chiếu trong mã nguồn do AI sinh ra, 147
+- các mẫu (patterns — AI), học hỏi từ, 164
+- các mẫu trong mã nguồn do AI sinh ra, 100
+- kiểm thử xâm nhập (penetration testing) đối với mã nguồn do AI sinh ra, 151
+- hiệu năng (performance)
+  - câu truy vấn cơ sở dữ liệu do AI sinh ra, 131
+  - kiểm tra hiệu năng cho bản mẫu do AI dẫn dắt, 118
+  - kỹ sư trung cấp làm chủ tối ưu hóa hiệu năng, 85
+  - tối ưu hóa hiệu năng cho mã nguồn do AI sinh ra, 104, 157-160
+    - các khía cạnh cần bao quát, 158
+    - ví dụ: hàm trộn các mảng đã sắp xếp
+  - kiểm toán định kỳ đối với cơ sở mã nguồn tăng tốc bởi AI
+  - cạm bẫy hiệu năng trong mã nguồn do AI sinh ra, 100
+  - kiểm thử hiệu năng cho các hệ thống do AI sinh ra, 155
+  - tinh chỉnh hiệu năng bằng AI trong tương lai, 207
+- ràng buộc hiệu năng (performance constraints), đề cập trong câu lệnh, 55
+- trải nghiệm người dùng được cá nhân hóa (personalized user experiences), 209
+- mã giữ chỗ (placeholders) trong mã nguồn AI, 101
+- tính năng lập kế hoạch và giám sát (planning and oversight features) đặc thù của tác nhân, tận dụng, 202
+- giai đoạn lập kế hoạch (planning stage), tác nhân lập trình tự chủ, 188
+- câu lệnh kém (poor prompts), ví dụ về, 47
+  - cải thiện câu lệnh, 48
+- PostgreSQL, 127
+- quy trình rà soát PR (yêu cầu kéo — pull request)
+  - tác nhân lập trình tự chủ tích hợp vào quy trình rà soát PR
+- mối lo ngại về quyền riêng tư và bảo mật (privacy and security concerns) trong lập trình AI, 37
+- mối lo ngại về quyền riêng tư đối với dữ liệu người dùng, 181
+- giải quyết vấn đề (problem solving)
+  - lập trình viên mới vào nghề thực hành mà không dùng AI, 91
+- lợi ích năng suất (productivity gains) từ lập trình có AI hỗ trợ
+  - chu kỳ phát triển nhanh hơn, 36
+- lập trình (programming)
+  - AI trong vai trò nhân tố khuếch đại sức mạnh, 84
+  - nhược điểm của phong cách phát triển phần mềm mới
+  - lập trình bằng ý định (programming with intent), 13-16, 110
+  - năng suất, khả năng tiếp cận và bản chất đang thay đổi của lập trình, 16-17
+- ngôn ngữ lập trình (programming languages)
+  - tương lai của ngôn ngữ lập trình trong phát triển phần mềm tăng cường bởi AI, 217-220
+  - chỉ rõ trong câu lệnh, 42
+- cấp độ toàn dự án (project level), tác nhân lập trình tự chủ hoạt động ở, 193
+- quản lý dự án (project management), sự tiến hóa cùng AI, 210-212
+- phản mẫu câu lệnh (prompt antipatterns), tránh mắc phải, 60-63
+  - phớt lờ lời làm rõ hoặc đầu ra của AI, 62
+  - thiếu nhất quán trong câu lệnh, 62
+  - thiếu câu hỏi trọng tâm, 61
+  - câu lệnh quá tải, 61
+  - câu lệnh mơ hồ, 60
+  - tham chiếu mơ hồ, 62
+  - tiêu chí thành công mơ hồ, 61
+- kỹ thuật thiết kế câu lệnh (prompt engineering), 39
+  - nền tảng của kỹ thuật thiết kế câu lệnh, 40
+- các kỹ thuật đặt câu lệnh (prompting techniques), 49-58
+  - đặt câu lệnh nâng cao, kết hợp kỹ thuật và xử lý độ phức tạp, 58-63
+    - nắm rõ giới hạn của mô hình, 59
+  - câu lệnh chuỗi suy luận (chain-of-thought prompting), 51, 53
+  - đặt câu lệnh theo ngữ cảnh (contextual prompting), 54
+  - siêu lập trình (metaprogramming), 55
+  - đặt câu lệnh một ví dụ và hai ví dụ (one-shot and two-shot prompting), 50
+  - ReAct, 57
+  - gán vai trò (role prompting), 53
+  - tự nhất quán (self-consistency), 56
+  - đặt câu lệnh không ví dụ (zero-shot prompting), 49
+- câu lệnh (prompts)
+  - sự mơ hồ trong câu lệnh dẫn đến sự mơ hồ trong mã nguồn
+  - kiểm tra cách AI diễn giải và triển khai câu lệnh, 98
+  - các cân nhắc về khả năng bảo trì mã AI trong khi đặt câu lệnh, 160
+  - giao tiếp hiệu quả với AI, 39
+    - so sánh hai câu lệnh, 46-49
+    - tinh chỉnh theo vòng lặp và vòng phản hồi với AI, 43
+    - tính cụ thể và rõ ràng trong câu lệnh, 41
+  - lập trình viên mới vào nghề phát triển kỹ năng đặt câu lệnh, 92
+  - "nghệ sĩ câu lệnh" (prompt artists) so với "nhạc trưởng điều phối AI" (AI orchestra conductors), 12
+  - đặt câu lệnh cho AI như một hình thức giao tiếp
+  - đặt câu lệnh và sinh mã nguồn, AI có trách nhiệm, 184
+  - tinh chỉnh câu lệnh trong quá trình dựng bản mẫu lặp lại bằng AI
+  - thấu hiểu câu lệnh, 14
+- bản kiểm chứng ý tưởng (proof of concept), 109
+- kiểm thử dựa trên thuộc tính (property-based testing), 154
+- dựng bản mẫu (prototyping)
+  - dựng bản mẫu do AI dẫn dắt, công cụ và kỹ thuật, 109-120
+    - giải quyết các thách thức trong dựng bản mẫu bằng AI
+    - từ ý tưởng đến bản mẫu, tinh chỉnh theo vòng lặp, 112-115
+    - phát triển bản mẫu hướng tới sản phẩm thực tế
+    - công cụ dựng bản mẫu, 111-112
+    - dựng bản mẫu nhanh với trợ lý AI, 109-111
+  - được nâng cao nhờ lập trình có AI hỗ trợ, 36
+  - dựng bản mẫu tính năng (feature prototyping), 31
+- PR (yêu cầu kéo — pull requests), 165
+  - PR do tác nhân lập trình tự chủ tạo ra, 201
+
+## Q
+
+- chất lượng (quality)
+  - bẫy chất lượng bản demo (demo-quality trap) khi lập trình với AI, 72
+  - chất lượng đầu ra biến động của các mô hình AI, 36
+- đảm bảo chất lượng (quality assurance — QA)
+  - công cụ AI nâng cao hiệu suất và hiệu quả của QA, 76
+  - tối đa hóa lợi ích từ năng lực của AI và con người trong QA, 76
+  - kỹ sư trung cấp tập trung vào QA, 86
+  - quy trình cho các dự án có AI hỗ trợ
+  - các trường hợp biên bất thường và QA, 157
+- câu hỏi, bị bỏ sót trong câu lệnh (question, missing in prompts), 61
+
+## R
+
+- chủng tộc, giới tính và độ tuổi (race, gender, and age), các biến số trong thuật toán
+- thiên kiến chủng tộc (racial biases), 179
+- RAG (tạo sinh tăng cường truy xuất — retrieval-augmented generation), 23
+- giới hạn tần suất hoặc cơ chế điều tiết (rate limiting or throttling) để ngăn chặn tấn công vét cạn (brute force), 147
+- React, 121
+  - mẹo sử dụng, 126
+- kỹ thuật câu lệnh ReAct (Suy luận + Hành động — Reason + Act), 57
+- khả năng đọc hiểu mã nguồn (readability of code)
+  - mã nguồn do AI sinh ra, các vấn đề gặp phải, 100
+- suy luận (reasoning), các mô hình AI suy luận sâu, 25
+- tái cấu trúc mã nguồn (refactoring)
+  - mã nguồn AI sau khi kiểm thử, 156
+  - mã nguồn AI để tăng khả năng bảo trì, 103
+  - tái cấu trúc liên tục đối với cơ sở mã nguồn tăng tốc bởi AI, 162
+  - yêu cầu tái cấu trúc đối với mã có AI hỗ trợ vốn có thể đơn giản hơn, 166
+  - sử dụng AI trong tương lai, 207
+- tham chiếu (mơ hồ) trong câu lệnh (references — vague, in prompts), 62
+- độ tin cậy (reliability), 153
+  - của hạ tầng và vận hành xung quanh mã nguồn, 170
+- sinh mã lặp đi lặp lại (repetitive code generation), sử dụng vibe coding cho, 32
+- báo cáo kết quả bởi các tác nhân lập trình tự chủ, 190
+- yêu cầu hệ thống (requirements)
+  - đưa vào trong câu lệnh, 42
+  - sự diễn giải của AI, 35
+  - suy nghĩ về cách truyền đạt cho AI, 41
+- phân tích yêu cầu (requirements analysis), 94
+- khả năng phục hồi (resilience), xây dựng vào cơ sở mã nguồn tăng tốc bởi AI, 162
+- quản lý tài nguyên (resource management), 88
+- trách nhiệm và các mối quan tâm đạo đức (responsibility and ethical concerns) khi sử dụng AI, 220
+- sử dụng AI có trách nhiệm (responsible AI use), các quy tắc vàng cho, 181-185
+  - danh sách kiểm tra AI có trách nhiệm (responsible AI checklist), 183
+  - sử dụng danh sách kiểm tra AI có trách nhiệm, 185
+- RESTful API
+  - điểm cuối (endpoints), 126
+- tạo sinh tăng cường truy xuất (RAG — retrieval-augmented generation), 23
+- rà soát mã nguồn (reviewing code), sự bất cân xứng giữa bên sinh mã và bên rà soát, 194
+- phân tích và quản trị rủi ro (risk analysis and management), sử dụng AI cho
+- vai trò mới (roles, new) trong các đội ngũ kỹ thuật, 216
+- kế hoạch khôi phục trạng thái trước đó (rollback plans), 168
+- định tuyến các điểm cuối AI (routing AI endpoints), 126
+- câu lệnh gỡ lỗi kiểu "vịt cao su" (rubber duck debugging prompts), 44
+- Ruby on Rails, 128
+- sổ tay vận hành (runbooks), 169
+
+## S
+
+- hệ thống an toàn của AI (safety systems), độ nhạy cảm với mô tả vai trò, 53
+- công cụ phân tích tĩnh (SAST — static analysis tools), 149
+- dựng khung dự án (scaffolding)
+  - vibe coding bắt đầu mà không cần dựng khung sẵn, 6
+  - dựng khung ứng dụng web bằng AI, 121-123
+- lập lịch và lập kế hoạch sprint (scheduling and sprint planning), sử dụng AI cho
+- phình to phạm vi dự án (scope creep), 119
+- năng lực chuyển ảnh chụp màn hình thành mã nguồn (screenshot-to-code), 111
+- dữ liệu bí mật (secret data), giữ bí mật, 181
+- công cụ quản lý bí mật/khóa bảo mật (secret management tools), 168
+- bí mật hoặc thông tin xác thực mã hóa cứng (hard-coded secrets or credentials) trong mã nguồn do AI sinh ra, 144
+- bảo mật (security), 143-153
+  - kiểm toán bảo mật cho ứng dụng web do AI sinh ra, 137
+  - kiểm toán bảo mật cho mã nguồn do AI sinh ra, 149-153
+    - tối ưu hóa thực hành ghi nhật ký, 152
+    - chú ý tới các cảnh báo trong ngữ cảnh,
+    - kiểm thử xâm nhập và kiểm thử dữ liệu ngẫu nhiên, 151
+    - con người thực hiện rà soát vì mục tiêu bảo mật
+    - kiểm thử đơn vị tập trung vào bảo mật, 151
+    - làm chậm lại để kiểm toán kỹ lưỡng, 153
+    - cập nhật tri thức huấn luyện mô hình AI, 151
+    - sử dụng công cụ quét bảo mật tự động, 149
+    - sử dụng một AI riêng biệt làm người rà soát, 150
+    - sử dụng mô hình hoặc công cụ cập nhật chú trọng bảo mật, 152
+  - các lỗ hổng phổ biến trong mã nguồn do AI sinh ra, 143-149
+    - xác thực và ủy quyền không đúng cách, 146
+    - các vấn đề quản lý gói thư viện, 148
+  - duy trì cảnh giác về bảo mật trong quá trình triển khai
+  - lỗ hổng trong mã nguồn do AI sinh ra, 116
+- vai trò chuyên viên phân tích bảo mật (security analyst role), gán cho AI, 53
+- kỹ thuật tự nhất quán (self-consistency), 56
+- Semgrep, 149
+- kỹ sư cấp cao (senior engineers) *(xem kỹ sư)*
+- Sequelize, 130
+- máy chủ (servers) trong backend ứng dụng web, 121
+- vấn đề 70% (70% problem), 67-69
+  - tối đa hóa đóng góp của con người trong 30% còn lại, 81
+- kiểm thử song song ẩn (shadow testing), 169
+- trang đăng ký (sign-up page), dựng bản mẫu bằng trợ lý AI
+- teo mòn kỹ năng (skill atrophy) do lập trình có AI hỗ trợ
+- kỹ năng (skills)
+  - kỹ năng kỹ thuật bền vững giúp bảo chứng sự nghiệp trong tương lai, 95
+  - sự tiến hóa kỹ năng bắt nguồn từ việc sử dụng vibe coding, 221
+- Snyk, 152
+  - các thực hành tốt nhất cho kiểm toán bảo mật mã nguồn do AI sinh ra, 153
+- kỹ năng mềm và năng lực lãnh đạo (soft skills and leadership), trau dồi, 83
+- kỹ nghệ phần mềm (software engineering)
+  - sự thay đổi liên tục trong ngành, 95
+  - cách các tác nhân lập trình tự chủ có thể thay đổi ngành này, 212-216
+- giải pháp (solutions)
+  - giải pháp phổ biến nhất chưa chắc là giải pháp phù hợp nhất, 99
+  - chuyển đổi tư duy từ tiêu thụ sang kiến tạo giải pháp, 94
+- các mô hình Sonnet, 27
+- nguồn tham khảo (sources), ghi nhận nguồn cho mã nguồn do AI sinh ra
+- tính cụ thể trong câu lệnh (specificity in prompts), 60
+  - các chiến lược đảm bảo tính cụ thể, 42
+- mô hình tối ưu hóa tốc độ (speed-optimized models), 25
+- sự phình to hỗn loạn (sprawl), tránh trong mã nguồn do AI sinh ra, 160
+- lập kế hoạch sprint (sprint planning), sử dụng AI cho, 210
+- SQL
+  - AI sinh kịch bản di trú cơ sở dữ liệu (SQL migration scripts), 131
+  - câu truy vấn cơ sở dữ liệu viết bằng AI, 131
+- lỗ hổng tấn công chèn mã SQL (SQL injection) trong mã nguồn do AI sinh ra, 144
+- chiến lược triển khai theo từng giai đoạn (staged rollout strategies), 167
+- ứng dụng web sản phẩm khả dụng tối thiểu (MVP) cho startup, 139
+- trạng thái (state), 60
+  - quản lý trạng thái cho frontend ứng dụng web bằng AI, 125
+  - quản lý trạng thái bằng AI trong ứng dụng web full-stack
+- hội thoại có trạng thái so với đặt câu lệnh một lần (stateful conversation versus one-shot prompting), 60
+- công cụ phân tích tĩnh (static analysis tools — SAST), 149
+- quy chuẩn phong cách mã nguồn (style guidelines)
+  - kiểm tra mức độ tuân thủ của mã nguồn AI, 100
+  - tái cấu trúc mã nguồn AI để phù hợp với quy chuẩn, 103
+- tạo kiểu và bố cục (styling and layout) cho ứng dụng web bằng AI, 124
+- tiêu chí thành công (mơ hồ) trong câu lệnh (success criteria — vague, in prompts), 61
+- tác nhân lập trình có giám sát (supervised coding agents), 187
+- đồng bộ hóa và quản lý trạng thái (synchronization and state management) trong ứng dụng web full-stack, 133
+- lỗi cú pháp (nhỏ) trong mã nguồn AI (syntax issues — minor), 101
+- hệ thống (systems)
+  - kỹ năng kỹ thuật bền vững để bảo chứng sự nghiệp, 95
+  - học thiết kế và kiến trúc hệ thống, 88
+  - học tư duy hệ thống, 87
+  - tích hợp và ranh giới hệ thống, quản lý
+
+## T
+
+- tác vụ cho tác nhân lập trình tự chủ, lựa chọn mang tính chiến lược, 202
+- thực hành làm việc nhóm (team practices), tiến hóa để tích hợp tác nhân lập trình tự chủ, 203
+- tác nhân lập trình tự chủ tích hợp vào đội ngũ (team-integrated autonomous coding agents)
+- nợ kỹ thuật (technical debt), theo dõi trong cơ sở mã nguồn tăng tốc bởi AI, 164
+- điều khoản dịch vụ (ToS — terms of service) của các công cụ AI, 173
+- kiểm thử (testing)
+  - công cụ lập trình AI tích hợp gợi ý kiểm thử, 105
+  - AI sinh bài kiểm thử cho API backend ứng dụng web, 130
+  - công cụ AI hỗ trợ trong kiểm thử, 76
+  - kiểm thử các bản mẫu do AI dẫn dắt, 117
+  - cho các ứng dụng web do AI sinh ra, 136-137
+  - sinh kiểm thử tự động bởi AI, 205
+  - xây dựng bộ khung kiểm thử hiệu quả cho các hệ thống do AI sinh ra, 153-157
+    - thách thức khi tích hợp nhiều thành phần do AI sinh ra, 157
+    - tính bất định trong các hệ thống AI, 156
+    - các loại kiểm thử cần đưa vào, 154
+  - tầm quan trọng sống còn đối với mã nguồn do AI sinh ra
+  - giúp đảm bảo khả năng bảo trì cho cơ sở mã nguồn tăng tốc bởi AI, 162
+  - lập trình viên mới vào nghề tập trung vào kiểm thử, 91
+  - kiểm thử trên môi trường thực tế (testing in production), 169
+  - kiểm thử ẩn song song (shadow testing) thông qua triển khai, 169
+  - gỡ lỗi dẫn dắt bởi kiểm thử (test-driven debugging), 103
+  - kiểm thử đơn vị (unit tests) cho bản mẫu do AI dẫn dắt, 118
+  - tầm quan trọng của kiểm thử đơn vị, tích hợp và đầu-cuối trong mã nguồn AI, 104
+- suy nghĩ thành tiếng (thinking out loud), đặt câu lệnh để mô hình AI thực hiện, 52
+- tấn công định thời (timing attacks), 147
+- ghi chú `TODO`, thêm vào khi dựng bản mẫu, 119
+- công cụ (tools)
+  - ghi nhận việc sử dụng công cụ trong mã nguồn do AI sinh ra
+  - công cụ dựng bản mẫu AI, 111-112
+  - hệ sinh thái đang nổi lên của các công cụ dùng AI, 18-24
+    - trình soạn thảo mã Cursor, 21
+    - Windsurf IDE, 23
+  - lập trình viên mới vào nghề xây dựng kỹ năng dùng công cụ AI
+  - sử dụng các công cụ AI cập nhật chú trọng bảo mật, 152
+- công cụ cho phổ mức độ lập trình với AI (tools for coding spectrum), 12
+- giao dịch cơ sở dữ liệu (transactions), triển khai trong backend ứng dụng web, 128
+- điểm chuyển giao (transition points) trong phát triển phần mềm có AI nâng cao
+- tính minh bạch về việc sử dụng AI trong phát triển phần mềm
+- phản mẫu "lùi hai bước" (two steps back antipattern), 70
+
+## U
+
+- thiết kế UI và UX, 34
+  - AI phục vụ nghiên cứu UX, 209
+  - công cụ thiết kế tạo sinh, 208
+  - kỹ sư trung cấp mở rộng sang mảng UI và UX, 89
+  - tạo trải nghiệm người dùng được cá nhân hóa bằng AI, 209
+  - trau chuốt UI cho bản mẫu do AI dẫn dắt, 118
+  - dựng bản mẫu nhanh với trợ lý AI, 109
+- sự bất công (unfairness) phát sinh từ việc sử dụng AI, 184
+- kiểm thử đơn vị (unit tests)
+  - cho các ứng dụng web do AI sinh ra, 136
+  - tập trung vào bảo mật, bổ sung vào mã nguồn do AI sinh ra, 151
+  - viết cho mã nguồn do AI sinh ra, 105
+  - viết bằng AI để kiểm thử mã nguồn do AI sinh ra
+- cập nhật cho các gói phụ thuộc được thêm vào mã nguồn do AI sinh ra, 146
+- trường hợp sử dụng (use cases) lý tưởng cho vibe coding, 30
+- dò quét tài khoản người dùng (user enumeration), 147
+
+## V
+
+- câu lệnh mơ hồ (vague prompts), 60
+- kiểm tra hợp lệ (validation)
+  - cho các ứng dụng web do AI sinh ra, 136-137
+  - trong phát triển backend/API với AI, 127
+- người kiểm định (validator), AI trong vai trò, 72, 76
+- biến (variables) trong mã nguồn do AI sinh ra, 100
+- sự dài dòng (verbosity) trong mã nguồn AI, 100, 104
+- Vercel v0, 111
+- kiểm chứng (verification)
+  - đối với mã nguồn do AI sinh ra, tập trung vào, 91
+  - bởi các tác nhân lập trình tự chủ, 190
+- quản lý phiên bản (version control)
+  - càng trở nên thiết yếu hơn với mã nguồn do AI sinh ra, 74
+- vibe coding
+  - giới thiệu chung, 3
+  - lợi ích và giới hạn, góc nhìn đa chiều, 30-38
+    - lợi ích, 36
+    - kết hợp "chất" sáng tạo của vibe với kỹ nghệ phần mềm vững chắc, 38
+    - giới hạn và sự đánh đổi, 36-38
+  - cách tiếp cận lập trình qua hội thoại (code by conversation), 4-7
+    - tăng vọt năng suất từ cách tiếp cận này, 5
+    - các rủi ro tiềm ẩn, 6
+  - điểm khác biệt so với kỹ nghệ có sự hỗ trợ của AI, 10
+  - khuyến khích tư duy thử nghiệm, 16
+  - các quy tắc vàng của vibe coding, 76-78
+  - cách nó đang định hình lại ngành phần mềm, 220
+  - điểm mấu chốt về vibe coding, 15
+  - định hình tương lai của vibe coding, 222-223
+  - chu trình điển hình trong vibe coding, 15
+- VSCode (Visual Studio Code), 187
+  - các tiện ích mở rộng AI (AI extensions), 192
+  - Cline biến VSCode thành tác nhân lập trình tự chủ mã nguồn mở, 20
+  - tích hợp Gemini với VSCode, 27
+- Vue, 121
+  - mẹo sử dụng, 126
+
+## W
+
+- ứng dụng web (web applications), xây dựng cùng AI, 121-140
+  - các mẫu phát triển backend/API với AI, 126-130
+  - thiết kế và tích hợp cơ sở dữ liệu, 130-132
+  - quy trình đầu-cuối (end-to-end workflow), 121
+  - ví dụ về các dự án thành công, 138-139
+  - các mẫu phát triển frontend với AI, 123-126
+  - tích hợp full-stack, 132-135
+    - đồng bộ giao ước giữa frontend và backend, 132
+    - cộng tác thời gian thực với AI, 133-135
+  - cách tiếp cận đa mô hình, 197
+  - thiết lập dự án, dựng khung (scaffolding) với AI, 121-123
+  - kiểm thử và kiểm tra hợp lệ, 136-137
+- WebSockets
+  - thiết lập bằng AI trong ứng dụng web full-stack
+- hỏi "tại sao" thay vì chỉ hỏi "cái gì" khi gỡ lỗi mã nguồn AI, 103
+- Windsurf IDE, 23, 111
+  - khung nhìn Cascade (Cascade view), 23
+  - tích hợp Gemini với Windsurf, 27
+  - các thế mạnh của Windsurf, 24
+- tác nhân tích hợp vào quy trình làm việc (workflow-integrated agents), 198
+
+## X
+
+- XSS (tấn công chèn mã độc — cross-site scripting) trong ứng dụng web, 145
+
+## Z
+
+- ZAP (OWASP), kiểm thử xâm nhập với, 151
+- đặt câu lệnh không ví dụ (zero-shot prompting), 49
+- phát triển sản phẩm từ con số không (zero-to-one product development), 30

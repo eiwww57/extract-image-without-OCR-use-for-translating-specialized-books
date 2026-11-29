@@ -1,0 +1,11 @@
+---
+description: Plan/giải thích dài ghi ra file .md
+alwaysApply: true
+---
+
+# Tiết kiệm quota chat
+
+- Giải thích dài, phân tích tradeoff, plan nhiều bước: ghi vào `docs/agent-notes/<chu-de>.md` (tạo thư mục nếu chưa có).
+- Trong chat: trả lời đúng, đủ theo yêu cầu; kèm đường dẫn file ghi chú (ví dụ `docs/agent-notes/...md`) để mở trong editor. **Không** dán toàn bộ nội dung dài vào chat khi đã ghi file.
+- Khi hoàn tất **bất kỳ** tác vụ nào: nếu kết quả liên quan file `.md` (dịch, gắn ảnh, ghi chú, manifest dạng md, v.v.) thì luôn gửi rõ path file `.md` đó ngay trong chat để người dùng mở trực tiếp. Không chỉ nói “đã xong” mà thiếu file.
+- Với các thao tác thử-sai (ví dụ cắt ảnh/canh crop/map): nếu thất bại 2 lần liên tiếp cho cùng mục tiêu thì phải dừng, báo rõ trạng thái hiện tại, và hỏi người dùng hướng xử lý tiếp theo trước khi thử thêm.

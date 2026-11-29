@@ -1,0 +1,85 @@
+{
+  "merged": [
+    [
+      26,
+      209
+    ]
+  ],
+  "chapters": [
+    {
+      "key": "02_A_Tribute_to_James_Stewart",
+      "start": 26,
+      "end": 29
+    },
+    {
+      "key": "03_About_the_Authors",
+      "start": 27,
+      "end": 30
+    },
+    {
+      "key": "04_Technology_in_the_Ninth_Edition",
+      "start": 28,
+      "end": 31
+    },
+    {
+      "key": "05_To_the_Student",
+      "start": 29,
+      "end": 32
+    },
+    {
+      "key": "06_Diagnostic_Tests",
+      "start": 30,
+      "end": 37
+    },
+    {
+      "key": "07_A_Preview_of_Calculus",
+      "start": 35,
+      "end": 43
+    },
+    {
+      "key": "08_Chapter_1_Functions_and_Models",
+      "start": 41,
+      "end": 113
+    },
+    {
+      "key": "09_11_Four_Ways_to_Represent_a_Function",
+      "start": 42,
+      "end": 57
+    },
+    {
+      "key": "10_12_Mathematical_Models_A_Catalog_of_Essential_Fu",
+      "start": 55,
+      "end": 72
+    },
+    {
+      "key": "11_13_New_Functions_from_Old_Functions",
+      "start": 70,
+      "end": 81
+    },
+    {
+      "key": "12_14_Exponential_Functions",
+      "start": 79,
+      "end": 90
+    },
+    {
+      "key": "13_15_Inverse_Functions_and_Logarithms",
+      "start": 88,
+      "end": 103
+    },
+    {
+      "key": "14_Chapter_2_Limits_and_Derivatives",
+      "start": 111,
+      "end": 209
+    },
+    {
+      "key": "15_21_The_Tangent_and_Velocity_Problems",
+      "start": 112,
+      "end": 119
+    },
+    {
+      "key": "16_22_The_Limit_of_a_Function",
+      "start": 117,
+      "end": 130
+    }
+  ]
+}

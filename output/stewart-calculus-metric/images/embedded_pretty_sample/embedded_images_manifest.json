@@ -1,0 +1,38 @@
+{
+  "pdf": "Calculus Early Transcendentals, Metric Edition by Stewart J., Clegg D., Watson S (by Stewart J., Clegg D., Watson S.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "count": 2,
+  "images": [
+    {
+      "file": "embed_p0001_i001_x1427.png",
+      "page": 1,
+      "index_on_page": 1,
+      "xref": 1427,
+      "width": 612,
+      "height": 720,
+      "ext": "jpeg",
+      "mode": "render",
+      "bbox": [
+        0.0,
+        0.0,
+        612.0,
+        720.0
+      ]
+    },
+    {
+      "file": "embed_p0002_i001_x1444.png",
+      "page": 2,
+      "index_on_page": 1,
+      "xref": 1444,
+      "width": 90,
+      "height": 214,
+      "ext": "jpeg",
+      "mode": "render",
+      "bbox": [
+        336.90399169921875,
+        107.32879638671875,
+        611.823974609375,
+        760.0678100585938
+      ]
+    }
+  ]
+}
