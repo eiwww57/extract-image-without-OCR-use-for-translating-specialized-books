@@ -1,0 +1,20 @@
+---
+description: Không ghi đè README.md khi sync/copy vào repo
+alwaysApply: true
+---
+
+# Không ghi đè README
+
+- Khi copy/merge từ Agent Store, `sync-to-local/`, packaging folder, hoặc bất kỳ nguồn ngoài nào vào root repo: **không** ghi đè `README.md` (và `README.*` ở root).
+- Bỏ qua file README nguồn, hoặc chỉ ghi vào path khác (ví dụ `docs/agent-notes/`, `sync-to-local/README.md` trong store) — không thay nội dung README dự án.
+- `MANIFEST.txt` / file hướng dẫn packaging cũng **không** copy vào root repo trừ khi người dùng yêu cầu rõ.
+- Chỉ sửa `README.md` khi người dùng yêu cầu chỉnh README dự án.
+
+```text
+# ❌ BAD — copy đè README gốc
+Copy-Item sync-to-local\README.md .\README.md -Force
+
+# ✅ GOOD — giữ README dự án
+Copy-Item sync-to-local\* . -Recurse -Force -Exclude README.md,MANIFEST.txt
+# hoặc skip tường minh khi merge từng file
+```
