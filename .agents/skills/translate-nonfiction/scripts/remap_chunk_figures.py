@@ -1,7 +1,7 @@
 """Remap chunk Markdown image links to unique per-chapter figure files.
 
-Stewart (and similar) books restart FIGURE numbering each section, so a single
-global fig_1.png cannot serve all chapters. This script:
+Some textbooks restart FIGURE numbering each section, so a single global
+fig_1.png cannot serve all chapters. This script:
 
 1. For each output/.../chunks/*.md, derive a chapter key from the filename.
 2. Locate the matching raw chapter / PDF page range via TOC titles when possible.
@@ -105,8 +105,8 @@ def find_chapter_page_range(doc: pymupdf.Document, key: str) -> tuple[int, int] 
 def collect_figure_captions(doc: pymupdf.Document, start: int, end: int) -> dict[str, tuple[int, pymupdf.Rect]]:
     """Map local figure id string -> (page_index, caption_rect), first occurrence.
 
-    Uses Stewart-safe caption detection (MyriadPro-Bold FIGURE \\x03N), not inline
-    body-text 'as in Figure N' matches.
+    Uses real FIGURE-label detection (bold/caption fonts, not inline
+    body-text 'as in Figure N' matches).
     """
     found: dict[str, tuple[int, pymupdf.Rect]] = {}
     for pno in range(start, end):
@@ -146,9 +146,9 @@ def save_figure_for_caption(
         with open(path, "wb") as f:
             f.write(data)
         try:
-            from vector_bbox_crop import crop_image_file
+            from vector_bbox_crop import DEFAULT_MARGIN, crop_image_file
 
-            crop_image_file(path, margin=10)
+            crop_image_file(path, margin=DEFAULT_MARGIN)
         except Exception:
             pass
         return path

@@ -44,10 +44,13 @@ def fig_id(ch: str, sub: str | None) -> str:
     return ch.replace(".", "_")
 
 
-# Stewart (and similar) often encode captions as MyriadPro-Bold "FIGURE \x03N"
-# so page.search_for("FIGURE N") only hits inline body-text "Figure N".
+# Many textbooks encode real figure captions as bold caption fonts
+# (e.g. MyriadPro-Bold "FIGURE \x03N"), so page.search_for("FIGURE N") often hits
+# only inline body-text "Figure N". Do NOT treat "Figure 2) and computing..." as a
+# caption: after the number require end / en-space / punctuation / short title —
+# not ")" or mid-sentence prose.
 _CAPTION_START_RE = re.compile(
-    r"(?i)^FIGURE\s+(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+))?(?:\b|[.\s:]|$)"
+    r"(?i)^FIGURE\s+(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+))?(?=\s|$|[.:]|[\u2002\u2003])"
 )
 
 
@@ -56,9 +59,19 @@ def _normalize_caption_text(raw: str) -> str:
     return re.sub(r"[\x00-\x1f]", "", raw).strip()
 
 
+def _caption_quality(fonts: str, norm: str, bbox: tuple, page_width: float) -> tuple:
+    """Higher is better. Prefer bold/caption-font margin FIGURE labels over body 'Figure N'."""
+    is_myriad = bool(re.search(r"Myriad", fonts, re.I))
+    is_bold = bool(re.search(r"Myriad|Bold|Caption", fonts, re.I))
+    left = 1 if bbox[0] < page_width * 0.35 else 0
+    short = 1 if len(norm) <= 40 else 0
+    return (1 if is_myriad else 0, 1 if is_bold else 0, left, short, -len(norm))
+
+
 def find_figure_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
     """Map fig id -> caption rect for real FIGURE labels (not inline references)."""
-    found: dict[str, pymupdf.Rect] = {}
+    found: dict[str, tuple[tuple, pymupdf.Rect]] = {}
+    page_w = page.rect.width
     for block in page.get_text("dict").get("blocks", []):
         if block.get("type") != 0:
             continue
@@ -71,23 +84,31 @@ def find_figure_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
             m = _CAPTION_START_RE.match(norm)
             if not m:
                 continue
+            # Reject body prose after a Figure N hit (e.g. "Figure 2 and computing…")
+            rest = norm[m.end() :].strip(" \t.:–—-")
+            if len(rest) > 48:
+                continue
             fonts = " ".join(s.get("font", "") for s in spans)
+            is_myriad = bool(re.search(r"Myriad", fonts, re.I))
             is_bold = bool(re.search(r"Myriad|Bold|Caption", fonts, re.I))
             # Reject body-text lines that merely mention "Figure N"
-            if not is_bold:
-                if line["bbox"][0] > page.rect.width * 0.4:
+            if not is_myriad:
+                if line["bbox"][0] > page_w * 0.4:
                     continue
-                if len(norm) > 64:
+                if len(norm) > 48:
+                    continue
+                if not is_bold and len(norm) > 28:
                     continue
             fid = fig_id(m.group(1), m.group(2))
-            # First / top-most caption wins per id on this page
-            if fid not in found:
-                found[fid] = pymupdf.Rect(line["bbox"])
-    return found
+            quality = _caption_quality(fonts, norm, line["bbox"], page_w)
+            rect = pymupdf.Rect(line["bbox"])
+            if fid not in found or quality > found[fid][0]:
+                found[fid] = (quality, rect)
+    return {fid: rect for fid, (_, rect) in found.items()}
 
 
 def _caption_rects(page: pymupdf.Page, fid: str) -> list[pymupdf.Rect]:
-    """Locate caption rectangles for FIGURE fid (Stewart-safe)."""
+    """Locate caption rectangles for FIGURE fid (real labels, not inline refs)."""
     caps = find_figure_captions_on_page(page)
     if fid in caps:
         return [caps[fid]]
@@ -128,15 +149,88 @@ def _cluster_rects(rects: list[pymupdf.Rect], gap: float = 18.0) -> list[list[py
     return clusters
 
 
+# After ")" there is often a space (not a word-boundary), so do not use \b.
+_PANEL_LABEL_RE = re.compile(r"(?i)^\([a-d]\)(?=\s|$|[A-Za-z“\"])")
+
+
+def _is_callout_frame(item: dict) -> bool:
+    """Tip/callout boxes: large stroked red rectangles, not figure artwork."""
+    r = item.get("rect")
+    if not r:
+        return False
+    rr = pymupdf.Rect(r)
+    if rr.width < 140 or rr.height < 36:
+        return False
+    # Filled shapes are usually artwork; tip boxes are stroke-only.
+    if item.get("fill"):
+        return False
+    color = item.get("color")
+    if not color or len(color) < 3:
+        return False
+    red, green, blue = float(color[0]), float(color[1]), float(color[2])
+    return red > 0.7 and green < 0.45 and blue < 0.45
+
+
+def _panel_labels_above_caption(page: pymupdf.Page, caption: pymupdf.Rect) -> list[pymupdf.Rect]:
+    """Collect (a)/(b)/… labels stacked above a FIGURE caption (multi-panel)."""
+    found: list[pymupdf.Rect] = []
+    for block in page.get_text("dict").get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            raw = _normalize_caption_text(
+                "".join(s.get("text", "") for s in (line.get("spans") or []))
+            )
+            if not _PANEL_LABEL_RE.match(raw):
+                continue
+            r = pymupdf.Rect(line["bbox"])
+            if r.y1 >= caption.y0 - 1:
+                continue
+            if r.y0 < caption.y0 - 320:
+                continue
+            # Panel labels sit near the figure column, not deep in body text.
+            if r.x0 > caption.x0 + 160:
+                continue
+            found.append(r)
+    return sorted(found, key=lambda r: r.y0)
+
+
+def _sibling_figure_left_edge(
+    page: pymupdf.Page,
+    caption: pymupdf.Rect,
+) -> float | None:
+    """If another FIGURE caption sits to the right at a similar band, return its x0."""
+    limit = None
+    for fid, other in find_figure_captions_on_page(page).items():
+        if other == caption:
+            continue
+        if abs(other.y0 - caption.y0) > 80 and other.y0 < caption.y0 - 20:
+            # Side-by-side figures often share a baseline; also allow slightly lower.
+            if other.y0 < caption.y0 - 120:
+                continue
+        if other.x0 <= caption.x0 + 40:
+            continue
+        if other.y1 < caption.y0 - 200:
+            continue
+        if other.y0 > caption.y1 + 40:
+            continue
+        limit = other.x0 - 10 if limit is None else min(limit, other.x0 - 10)
+    return limit
+
+
 def _expand_for_labels(
     page: pymupdf.Page,
     art: pymupdf.Rect,
     caption: pymupdf.Rect,
 ) -> pymupdf.Rect:
-    """Grow the artwork rect to include short nearby labels (y, P, y=f(x)), not body lines."""
+    """Grow the artwork rect to include short nearby labels (Ox/Oy, P, y=f(x)).
+
+    Prefer keeping axis labels and caption-adjacent figure text; allow a wider
+    halo than a tight ink bbox so letters are not clipped later.
+    """
     u = pymupdf.Rect(art)
-    y0 = art.y0 - 16
-    y1 = min(caption.y0 - 1, art.y1 + 16)
+    y0 = art.y0 - 28
+    y1 = min(caption.y0 - 1, art.y1 + 36)
     for block in page.get_text("dict").get("blocks", []):
         if block.get("type") != 0:
             continue
@@ -145,14 +239,24 @@ def _expand_for_labels(
             raw = _normalize_caption_text("".join(s.get("text", "") for s in spans))
             if _CAPTION_START_RE.match(raw):
                 continue
+            is_panel = bool(_PANEL_LABEL_RE.match(raw))
+            # Skip long body lines in the text column (keep panel subcaptions).
+            if not is_panel and len(raw) > 56 and line["bbox"][0] > page.rect.width * 0.28:
+                continue
+            line_r = pymupdf.Rect(line["bbox"])
+            if line_r.y1 < y0 or line_r.y0 > y1:
+                continue
+            # Whole panel subcaption line (may be wider than a glyph span).
+            if is_panel and line_r.x0 <= art.x1 + 48 and line_r.x1 >= art.x0 - 48:
+                u |= line_r
+                continue
             for span in spans:
                 r = pymupdf.Rect(span["bbox"])
-                if r.width > 72 or r.height > 20:
+                # Axis titles like "Q (coulombs)" can be wider than a single glyph.
+                if r.width > 110 or r.height > 24:
                     continue
-                if r.y1 < y0 or r.y0 > y1:
-                    continue
-                # Axis label "y" sits just left of the Oy axis; keep that side wider.
-                if r.x0 > art.x1 + 36 or r.x1 < art.x0 - 36:
+                # Axis label "y" / "0" sit just left of Oy; keep that side wider.
+                if r.x0 > art.x1 + 48 or r.x1 < art.x0 - 48:
                     continue
                 u |= r
     return u
@@ -179,8 +283,13 @@ def _stop_before_body_text(
             )
             if _CAPTION_START_RE.match(raw):
                 continue
+            if _PANEL_LABEL_RE.match(raw):
+                continue
             if r.x0 > clip.x0 + 40:
                 limit = min(limit, r.x0 - 8)
+    sibling = _sibling_figure_left_edge(page, caption)
+    if sibling is not None:
+        limit = min(limit, sibling)
     if limit < clip.x0 + 36:
         return clip
     return pymupdf.Rect(clip.x0, clip.y0, limit, clip.y1)
@@ -189,16 +298,41 @@ def _stop_before_body_text(
 def _union_drawing_bbox(
     page: pymupdf.Page,
     caption: pymupdf.Rect,
-    y_pad_above: float = 200.0,
+    y_pad_above: float = 280.0,
     y_below_caption: float = 4.0,
 ) -> pymupdf.Rect | None:
-    """Union drawing rects in the cluster immediately above the caption."""
-    y_top = max(page.rect.y0 + 40, caption.y0 - y_pad_above)
+    """Union drawing rects in the cluster(s) immediately above the caption.
+
+    Stacked figure panels (a)/(b) are merged. Red tip/callout frames and a
+    side-by-side sibling FIGURE are excluded.
+    """
+    panels = _panel_labels_above_caption(page, caption)
+    y_pad = y_pad_above
+    if panels:
+        # Reach the topmost panel label with a little headroom for Oy.
+        y_pad = max(y_pad_above, caption.y0 - panels[0].y0 + 90)
+    y_top = max(page.rect.y0 + 40, caption.y0 - y_pad)
     y_bot = caption.y0 + y_below_caption
+
+    # Do not grow upward into a red tip box sitting *above* the figure.
+    # Ignore side-margin tip boxes that only overlap the figure vertically.
+    callout_ceiling = (panels[0].y0 - 8) if panels else (caption.y0 - 100)
+    callout_bottom = None
+    for item in page.get_drawings() or []:
+        if not _is_callout_frame(item):
+            continue
+        rr = pymupdf.Rect(item["rect"])
+        if rr.y1 <= callout_ceiling and rr.y1 > y_top - 20:
+            callout_bottom = rr.y1 if callout_bottom is None else max(callout_bottom, rr.y1)
+    if callout_bottom is not None:
+        y_top = max(y_top, callout_bottom + 6)
+
     bands: list[pymupdf.Rect] = []
     for item in page.get_drawings() or []:
         r = item.get("rect")
         if not r:
+            continue
+        if _is_callout_frame(item):
             continue
         rr = pymupdf.Rect(r)
         # Skip tiny bullets / ornaments (e.g. section-header squares)
@@ -225,13 +359,38 @@ def _union_drawing_bbox(
         area = sum(r.width * r.height for r in cluster)
         return (abs(bot - caption.y0), -area)
 
-    best = min(clusters, key=score)
+    above = [c for c in clusters if max(r.y1 for r in c) <= caption.y0 + 4]
+    pool = above or clusters
+    best = min(pool, key=score)
     u = best[0]
     for b in best[1:]:
         u |= b
+
+    # Stacked (a)/(b) panels: merge every cluster from the top panel down to caption.
+    if panels and above:
+        top_y = panels[0].y0 - 40
+        for cluster in above:
+            top = min(r.y0 for r in cluster)
+            bot = max(r.y1 for r in cluster)
+            if bot < top_y:
+                continue
+            if top > caption.y0:
+                continue
+            for r in cluster:
+                u |= r
+
     u = _expand_for_labels(page, u, caption)
-    # Small pad: labels are already inside. Do not reach the body-text column.
-    u = pymupdf.Rect(u.x0 - 14, u.y0 - 8, u.x1 + 16, min(caption.y0 - 2, u.y1 + 6))
+    # Modest PDF pad so labels survive; vector_bbox_crop adds white canvas
+    # left padding only when the rendered clip is still too tight.
+    left_pad = 28
+    u = pymupdf.Rect(
+        u.x0 - left_pad,
+        u.y0 - 16,
+        u.x1 + 24,
+        min(caption.y0 - 2, u.y1 + 12),
+    )
+    if callout_bottom is not None:
+        u.y0 = max(u.y0, callout_bottom + 4)
     u = _stop_before_body_text(page, u, caption)
     u &= page.rect
     if u.width < 40 or u.height < 28:
@@ -244,9 +403,10 @@ def _render_clip(page: pymupdf.Page, clip: pymupdf.Rect, out_path: str, zoom: fl
     pix = page.get_pixmap(matrix=mat, clip=clip, alpha=False)
     pix.save(out_path)
     try:
-        from vector_bbox_crop import crop_image_file
+        from vector_bbox_crop import DEFAULT_MARGIN, crop_image_file
 
-        crop_image_file(out_path, margin=10)
+        # Err on more padding around ink rather than aggressive tight crop.
+        crop_image_file(out_path, margin=DEFAULT_MARGIN)
     except Exception:
         # Keep rendered file even if trim deps fail
         pass
@@ -332,9 +492,9 @@ def extract_caption_clip_figures(
                 with open(out_path, "wb") as f:
                     f.write(data)
                 try:
-                    from vector_bbox_crop import crop_image_file
+                    from vector_bbox_crop import DEFAULT_MARGIN, crop_image_file
 
-                    crop_image_file(out_path, margin=10)
+                    crop_image_file(out_path, margin=DEFAULT_MARGIN)
                 except Exception:
                     pass
             extracted[key] = fname

@@ -377,7 +377,12 @@ def main():
     p_emb.add_argument("--min-height", type=int, default=40)
     p_emb.add_argument("--mode", choices=("render", "raw"), default="render")
     p_emb.add_argument("--zoom", type=float, default=3.0)
-    p_emb.add_argument("--pad", type=float, default=0.0)
+    p_emb.add_argument(
+        "--pad",
+        type=float,
+        default=12.0,
+        help="Padding (pt) around embedded image bbox when rendering",
+    )
     p_emb.add_argument("--dedupe-xref", action="store_true")
     p_emb.set_defaults(func=cmd_embedded_images)
 
