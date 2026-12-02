@@ -1,0 +1,15 @@
+{
+  "image": "fig_10.png",
+  "action": "A_trim",
+  "top_trim": 48,
+  "bottom_trim": null,
+  "resolved": true,
+  "crop_box_xyxy": [
+    0,
+    48,
+    413,
+    291
+  ],
+  "reason": "clipped_body_prose_edge",
+  "resolution": "A_trim"
+}

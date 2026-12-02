@@ -1,0 +1,372 @@
+[
+  {
+    "page": 315,
+    "bbox": [
+      189.4,
+      326.65,
+      539.65,
+      382.0
+    ],
+    "text_preview": "1 Definition Let c be a number in the domain D of a function f. Then fscd is the ●absolute maximum value of f on D if fscd > fsxd for all x in D. ●absolute minimum value of f on D if fscd < fsxd for a"
+  },
+  {
+    "page": 315,
+    "bbox": [
+      189.4,
+      511.5,
+      539.65,
+      566.85
+    ],
+    "text_preview": "2 Definition The number fscd is a ●local maximum value of f if fscd > fsxd when x is near c. ●local minimum value of f if fscd < fsxd when x is near c."
+  },
+  {
+    "page": 315,
+    "bbox": [
+      54.02,
+      393.49,
+      176.52,
+      457.99
+    ],
+    "text_preview": "f(d)"
+  },
+  {
+    "page": 316,
+    "bbox": [
+      297.49,
+      264.42,
+      498.66,
+      302.92
+    ],
+    "text_preview": "0 π 2π 3π"
+  },
+  {
+    "page": 316,
+    "bbox": [
+      225.4,
+      495.13,
+      575.65,
+      544.48
+    ],
+    "text_preview": "3 The Extreme Value Theorem If f is continuous on a closed interval fa, bg, then f attains an absolute maximum value fscd and an absolute minimum value fsdd at some numbers c and d in fa, bg."
+  },
+  {
+    "page": 317,
+    "bbox": [
+      225.0,
+      106.71,
+      445.84,
+      165.67
+    ],
+    "text_preview": "1 y f g"
+  },
+  {
+    "page": 317,
+    "bbox": [
+      189.4,
+      539.25,
+      539.65,
+      576.6
+    ],
+    "text_preview": "4 Fermat’s Theorem If f has a local maximum or minimum at c, and if f9scd exists, then f9scd −0."
+  },
+  {
+    "page": 319,
+    "bbox": [
+      189.4,
+      65.4,
+      539.65,
+      102.75
+    ],
+    "text_preview": "6 Definition A critical number of a function f is a number c in the domain of f such that either f9scd −0 or f9scd does not exist."
+  },
+  {
+    "page": 319,
+    "bbox": [
+      189.4,
+      436.35,
+      539.65,
+      529.7
+    ],
+    "text_preview": "The Closed Interval Method To find the absolute maximum and minimum values of a continuous function f on a closed interval fa, bg: 1. Find the values of f at the critical numbers of f in sa, bd. 2. Fi"
+  },
+  {
+    "page": 324,
+    "bbox": [
+      72.06,
+      326.52,
+      212.6,
+      371.9
+    ],
+    "text_preview": "rays from sun 42° 138°"
+  },
+  {
+    "page": 325,
+    "bbox": [
+      189.5,
+      411.95,
+      539.75,
+      499.3
+    ],
+    "text_preview": "Rolle’s Theorem \u0003Let f be a function that satisfies the following three hypotheses: 1. \u0003f is continuous on the closed interval fa, bg. 2. \u0003f is differentiable on the open interval sa, bd. 3. fsad −fsb"
+  },
+  {
+    "page": 326,
+    "bbox": [
+      225.4,
+      535.9,
+      575.65,
+      680.25
+    ],
+    "text_preview": "The Mean Value Theorem Let f be a function that satisfies the following hypotheses: 1. f is continuous on the closed interval fa, bg. 2. f is differentiable on the open interval sa, bd. Then there is "
+  },
+  {
+    "page": 329,
+    "bbox": [
+      189.4,
+      481.5,
+      539.65,
+      518.85
+    ],
+    "text_preview": "7 Corollary \u0003If f9sxd −t9sxd for all x in an interval sa, bd, then f 2 t is constant on sa, bd; that is, fsxd −tsxd 1 c where c is a constant."
+  },
+  {
+    "page": 332,
+    "bbox": [
+      225.4,
+      215.02,
+      575.65,
+      270.36
+    ],
+    "text_preview": "Increasing/Decreasing Test (a) If f9sxd . 0 on an interval, then f is increasing on that interval. (b) If f9sxd , 0 on an interval, then f is decreasing on that interval."
+  },
+  {
+    "page": 333,
+    "bbox": [
+      189.4,
+      353.11,
+      539.65,
+      443.86
+    ],
+    "text_preview": "The First Derivative Test \u0003Suppose that c is a critical number of a continuous function f. (a) \u0007If f9 changes from positive to negative at c, then f has a local maximum at c. (b) \u0007If f9 changes from n"
+  },
+  {
+    "page": 335,
+    "bbox": [
+      189.4,
+      259.2,
+      539.65,
+      308.55
+    ],
+    "text_preview": "Definition If the graph of f lies above all of its tangents on an interval I, then f is called concave upward on I. If the graph of f lies below all of its tangents on I, then f is called concave down"
+  },
+  {
+    "page": 335,
+    "bbox": [
+      221.76,
+      396.8,
+      504.08,
+      450.86
+    ],
+    "text_preview": "B C D P"
+  },
+  {
+    "page": 335,
+    "bbox": [
+      189.4,
+      615.23,
+      539.65,
+      670.58
+    ],
+    "text_preview": "Concavity Test (a) If f 0sxd . 0 on an interval I, then the graph of f is concave upward on I. (b) If f 0sxd , 0 on an interval I, then the graph of f is concave downward on I."
+  },
+  {
+    "page": 336,
+    "bbox": [
+      225.4,
+      420.65,
+      575.65,
+      470.0
+    ],
+    "text_preview": "Definition A point P on a curve y −fsxd is called an inflection point if f is con- tinuous there and the curve changes from concave upward to concave downwardor from concave downward to concave upward"
+  },
+  {
+    "page": 337,
+    "bbox": [
+      189.4,
+      223.23,
+      539.65,
+      278.58
+    ],
+    "text_preview": "The Second Derivative Test \u0003Suppose f 0 is continuous near c. (a) If f9scd −0 and f 0scd . 0, then f has a local minimum at c. (b) If f9scd −0 and f 0scd , 0, then f has a local maximum at c."
+  },
+  {
+    "page": 339,
+    "bbox": [
+      307.51,
+      128.7,
+      455.55,
+      222.7
+    ],
+    "text_preview": "5 1 2 3 4 7 y=x@?#(6-x)!?#"
+  },
+  {
+    "page": 345,
+    "bbox": [
+      189.4,
+      456.23,
+      539.65,
+      610.09
+    ],
+    "text_preview": "L’Hospital’s Rule Suppose f and t are differentiable and t9sxd ± 0 on an open interval I that contains a (except possibly at a). Suppose that lim x l a fsxd −0 and lim x l a tsxd −0 or that lim x l a "
+  },
+  {
+    "page": 355,
+    "bbox": [
+      39.48,
+      498.9,
+      171.2,
+      537.99
+    ],
+    "text_preview": "0"
+  },
+  {
+    "page": 357,
+    "bbox": [
+      36.7,
+      247.17,
+      164.95,
+      339.7
+    ],
+    "text_preview": "x=1 x=_1 y=2 x y 0"
+  },
+  {
+    "page": 357,
+    "bbox": [
+      36.7,
+      486.68,
+      164.95,
+      580.95
+    ],
+    "text_preview": "x=1 x=_1 y=2 x y 0"
+  },
+  {
+    "page": 360,
+    "bbox": [
+      259.52,
+      116.79,
+      547.73,
+      172.54
+    ],
+    "text_preview": "x π _π 1 2 2π 3π"
+  },
+  {
+    "page": 361,
+    "bbox": [
+      41.5,
+      91.28,
+      172.5,
+      179.01
+    ],
+    "text_preview": "y ƒ x 0 y=mx+b ƒ-(mx+b)"
+  },
+  {
+    "page": 363,
+    "bbox": [
+      91.01,
+      100.3,
+      256.03,
+      187.8
+    ],
+    "text_preview": "1 0 x f"
+  },
+  {
+    "page": 366,
+    "bbox": [
+      80.58,
+      564.89,
+      202.28,
+      627.78
+    ],
+    "text_preview": "x y 1 2 3 1 4"
+  },
+  {
+    "page": 367,
+    "bbox": [
+      56.19,
+      117.51,
+      513.31,
+      187.68
+    ],
+    "text_preview": "1 y=ƒ _1.5 0.5 y=ƒ 1 y=ƒ"
+  },
+  {
+    "page": 371,
+    "bbox": [
+      83.94,
+      182.36,
+      225.51,
+      258.28
+    ],
+    "text_preview": "1 \u0013"
+  },
+  {
+    "page": 374,
+    "bbox": [
+      225.4,
+      65.4,
+      575.65,
+      153.15
+    ],
+    "text_preview": "First Derivative Test for Absolute Extreme Values Suppose that c is a critical number of a continuous function f defined on an interval. (a) \u0007If f9sxd . 0 for all x , c and f9sxd , 0 for all x . c, th"
+  },
+  {
+    "page": 389,
+    "bbox": [
+      88.65,
+      564.72,
+      212.99,
+      635.72
+    ],
+    "text_preview": "y 0 1 1 r s"
+  },
+  {
+    "page": 389,
+    "bbox": [
+      340.42,
+      607.46,
+      491.92,
+      670.23
+    ],
+    "text_preview": "3 0 5 1"
+  },
+  {
+    "page": 392,
+    "bbox": [
+      225.4,
+      120.51,
+      575.65,
+      157.86
+    ],
+    "text_preview": "Definition A function F is called an antiderivative of f on an interval I if F9sxd −fsxd for all x in I."
+  },
+  {
+    "page": 392,
+    "bbox": [
+      225.4,
+      349.36,
+      575.65,
+      420.71
+    ],
+    "text_preview": "1 Theorem If F is an antiderivative of f on an interval I, then the most general antiderivative of f on I is Fsxd 1 C where C is an arbitrary constant."
+  },
+  {
+    "page": 405,
+    "bbox": [
+      55.66,
+      221.13,
+      180.4,
+      266.67
+    ],
+    "text_preview": "¨ ¨ speed of sound=c¡"
+  }
+]

@@ -22,22 +22,9 @@ Mỗi ví dụ mô tả một **quy tắc**: cho một số (ví dụ \(r\) tron
 
 Thường \(D\), \(E\) là tập số thực. \(D\) là **miền xác định (domain)**; \(f(x)\) là **giá trị** của \(f\) tại \(x\) (“\(f\) của \(x\)”). **Miền giá trị (range)** là tập mọi giá trị \(f(x)\) khi \(x\) chạy trong \(D\).
 
-*Bảng 1. Dân số thế giới*
+![Bảng 1](../images/09_11_Four_Ways_to_Represent_a_Function/table_1.png)
 
-| Năm | Dân số (triệu) |
-| :--- | ---: |
-| 1900 | 1650 |
-| 1910 | 1750 |
-| 1920 | 1860 |
-| 1930 | 2070 |
-| 1940 | 2300 |
-| 1950 | 2560 |
-| 1960 | 3040 |
-| 1970 | 3710 |
-| 1980 | 4450 |
-| 1990 | 5280 |
-| 2000 | 6080 |
-| 2010 | 6870 |
+*Bảng 1. Dân số thế giới*
 
 Ký hiệu đại diện cho một số tùy ý trong miền xác định là **biến độc lập (independent variable)**; ký hiệu trong miền giá trị là **biến phụ thuộc (dependent variable)**. Trong A, \(r\) độc lập, \(A\) phụ thuộc.
 
@@ -144,35 +131,15 @@ $$P(t) \approx f(t) = (1{,}43653 \times 10^9) \cdot (1{,}01395)^t$$
 
 **D.** Đồ thị *Hình 1* là biểu diễn tự nhiên nhất cho \(a(t)\). Có thể lập bảng hoặc công thức xấp xỉ, nhưng địa chất học cần biên độ và mẫu — thấy rõ trên đồ thị (tương tự điện tâm đồ, máy đo nói dối).
 
-*Bảng 2. Dân số thế giới*
+![Bảng 2](../images/09_11_Four_Ways_to_Represent_a_Function/table_2.png)
 
-| \(t\) (năm kể từ 1900) | Dân số (triệu) |
-| ---: | ---: |
-| 0 | 1650 |
-| 10 | 1750 |
-| 20 | 1860 |
-| 30 | 2070 |
-| 40 | 2300 |
-| 50 | 2560 |
-| 60 | 3040 |
-| 70 | 3710 |
-| 80 | 4450 |
-| 90 | 5280 |
-| 100 | 6080 |
-| 110 | 6870 |
+*Bảng 2. Dân số thế giới*
 
 Hàm cho bằng bảng gọi là **hàm bảng (tabular function)**.
 
-*Bảng 3. Chi phí gửi thư*
+![Bảng 3](../images/09_11_Four_Ways_to_Represent_a_Function/table_3.png)
 
-| \(w\) (gam) | \(C(w)\) (USD) |
-| :--- | ---: |
-| \(0 < w < 25\) | 1,00 |
-| \(25 < w < 50\) | 1,15 |
-| \(50 < w < 75\) | 1,30 |
-| \(75 < w < 100\) | 1,45 |
-| \(100 < w < 125\) | 1,60 |
-| \(\vdots\) | \(\vdots\) |
+*Bảng 3. Chi phí gửi thư*
 
 ### VÍ DỤ 4
 
@@ -216,11 +183,9 @@ Tìm miền xác định.
 
 Không phải mọi phương trình đều định nghĩa hàm. \(y = x^{2}\) cho **đúng một** \(y\) với mỗi \(x\). Nhưng \(y^{2} = x\): \(x=4\) cho \(y=2\) và \(y=-2\) — không phải hàm. Bảng 3 định nghĩa \(C(w)\) (mỗi \(w\) một chi phí); *Bảng 4* không định nghĩa \(y\) theo \(x\) vì \(x=5\) cho \(y=7\) và \(y=8\).
 
-*Bảng 4*
+![Bảng 4](../images/09_11_Four_Ways_to_Represent_a_Function/table_4.png)
 
-| \(x\) | 2 | 4 | 5 | 5 | 6 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| \(y\) | 3 | 6 | 7 | 8 | 9 |
+*Bảng 4*
 
 **Thử nghiệm đường thẳng đứng (Vertical Line Test).** Đường cong trong mặt phẳng \(xy\) là đồ thị hàm theo \(x\) **khi và chỉ khi** không có đường thẳng đứng cắt đường cong quá một lần (*Hình 13*).
 

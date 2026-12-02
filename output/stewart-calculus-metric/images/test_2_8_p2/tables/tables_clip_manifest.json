@@ -1,0 +1,55 @@
+{
+  "count": 4,
+  "tables": {
+    "tbl_p0198_i001": "tbl_p0198_i001.png",
+    "tbl_p0199_i001": "tbl_p0199_i001.png",
+    "tbl_p0205_i001": "tbl_p0205_i001.png",
+    "tbl_p0205_i002": "tbl_p0205_i002.png"
+  },
+  "details": {
+    "tbl_p0198_i001": {
+      "file": "tbl_p0198_i001.png",
+      "page": 198,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        390.0,
+        463.77,
+        528.05,
+        585.37
+      ]
+    },
+    "tbl_p0199_i001": {
+      "file": "tbl_p0199_i001.png",
+      "page": 199,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        42.97,
+        253.02,
+        269.02,
+        290.52
+      ]
+    },
+    "tbl_p0205_i001": {
+      "file": "tbl_p0205_i001.png",
+      "page": 205,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        51.48,
+        192.02,
+        260.57,
+        265.62
+      ]
+    },
+    "tbl_p0205_i002": {
+      "file": "tbl_p0205_i002.png",
+      "page": 205,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        51.48,
+        387.12,
+        260.57,
+        427.69
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "image": "fig_1.png",
+  "schema": "hidden-measure-vectors/v1",
+  "image_size": {
+    "width": 870,
+    "height": 208
+  },
+  "content_box_xyxy_exclusive": [
+    28,
+    24,
+    846,
+    184
+  ],
+  "vector_x": {
+    "role": "height",
+    "orientation": "bottom_to_top",
+    "scan": "left_to_right",
+    "constraint": "below_endpoint_empty",
+    "segment": {
+      "x": 39,
+      "y_bottom": 183,
+      "y_top": 24
+    },
+    "length_px": 160,
+    "below_empty": true
+  },
+  "vector_y": {
+    "role": "width",
+    "orientation": "left_to_right",
+    "scan": "bottom_to_top",
+    "constraint": "left_and_right_of_endpoints_empty",
+    "segment": {
+      "y": 183,
+      "x_left": 28,
+      "x_right": 845
+    },
+    "length_px": 818,
+    "left_empty": true,
+    "right_empty": true
+  },
+  "drawn_on_image": false
+}
