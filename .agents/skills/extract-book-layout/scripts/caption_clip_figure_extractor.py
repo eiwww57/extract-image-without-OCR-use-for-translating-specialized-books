@@ -10,6 +10,8 @@ Use this for textbooks where figures are vector drawings labeled
 from __future__ import annotations
 
 import argparse
+import collections
+from dataclasses import dataclass
 import json
 import os
 import re
@@ -34,8 +36,185 @@ from extract_perf import (
 CAPTION_RE = re.compile(
     r"(?i)\b(?:FIGURE|Figure)\s+(\d+(?:\.\d+)?)(?:-(\d+))?(?:\s*[\.:])?",
 )
+_TABLE_CAPTION_LINE_RE = re.compile(r"(?i)^TABLE\s+\d")
 # Optional heuristic: stop before appended foreign PDF tail if this marker appears.
 APPEND_TAIL_MARKER = re.compile(r"First published in July 2021", re.IGNORECASE)
+
+
+@dataclass(frozen=True)
+class BookTypographyProfile:
+    """Auto-detected typography and running header/footer profile for a PDF book."""
+
+    body_family: str
+    body_size: float
+    body_line_width_p50: float
+    header_y_max: float
+    footer_y_min: float
+
+
+_BOOK_TYPO_CACHE: dict[tuple[str, int], BookTypographyProfile] = {}
+
+
+def _font_base_family(font_name: str) -> str:
+    """Normalize a PDF font name (e.g. 'ABCDE+TimesLTPro-Roman') to its base family ('TimesLTPro')."""
+    if not font_name:
+        return ""
+    name = font_name.split("+")[-1]
+    base = name.split("-")[0]
+    return base.strip()
+
+
+def get_book_typography_profile(
+    doc: pymupdf.Document | None,
+    use_cache: bool = True,
+) -> BookTypographyProfile:
+    """Infer dominant body font family/size and running header/footer bounds by sampling pages."""
+    default_profile = BookTypographyProfile(
+        body_family="",
+        body_size=10.0,
+        body_line_width_p50=340.0,
+        header_y_max=56.0,
+        footer_y_min=9999.0,
+    )
+    if doc is None or len(doc) == 0:
+        return default_profile
+
+    doc_name = getattr(doc, "name", "") or ""
+    cache_key = (doc_name, id(doc))
+    cached_mem = _BOOK_TYPO_CACHE.get(cache_key)
+    if cached_mem is not None:
+        return cached_mem
+
+    disk_cache = LayoutCache(doc_name, enabled=use_cache) if doc_name else None
+    if disk_cache is not None:
+        raw = disk_cache.get_typography_profile()
+        if raw and isinstance(raw.get("body_family"), str):
+            try:
+                prof = BookTypographyProfile(
+                    body_family=str(raw["body_family"]),
+                    body_size=float(raw["body_size"]),
+                    body_line_width_p50=float(raw["body_line_width_p50"]),
+                    header_y_max=float(raw["header_y_max"]),
+                    footer_y_min=float(raw["footer_y_min"]),
+                )
+                if len(_BOOK_TYPO_CACHE) > 64:
+                    _BOOK_TYPO_CACHE.clear()
+                _BOOK_TYPO_CACHE[cache_key] = prof
+                return prof
+            except (KeyError, TypeError, ValueError):
+                pass
+
+    n = len(doc)
+    if n <= 10:
+        sample_pages = list(range(n))
+    else:
+        lo = int(n * 0.10)
+        hi = max(lo + 1, int(n * 0.90))
+        step = max(1, (hi - lo) // 24)
+        sample_pages = list(range(lo, hi, step))[:24]
+
+    family_size_chars: collections.Counter[tuple[str, float]] = collections.Counter()
+    family_widths: dict[str, list[float]] = {}
+    top_pages = 0
+    top_y1s: list[float] = []
+    bot_pages = 0
+    bot_y0s: list[float] = []
+    page_heights: list[float] = []
+
+    for pno in sample_pages:
+        page = doc[pno]
+        ph = float(page.rect.height)
+        page_heights.append(ph)
+        td = page.get_text("dict", flags=0)
+        has_top = False
+        has_bot = False
+        for b in td.get("blocks", []):
+            if b.get("type") != 0:
+                continue
+            for line in b.get("lines", []):
+                spans = line.get("spans") or []
+                if not spans:
+                    continue
+                txt = "".join(s.get("text", "") for s in spans).strip()
+                if not txt:
+                    continue
+                bbox = line.get("bbox")
+                if not bbox:
+                    continue
+                y0, y1 = float(bbox[1]), float(bbox[3])
+                w = float(bbox[2]) - float(bbox[0])
+                if y1 <= 62.0:
+                    has_top = True
+                    top_y1s.append(y1)
+                    continue
+                if y0 >= ph - 52.0:
+                    has_bot = True
+                    bot_y0s.append(y0)
+                    continue
+                if len(txt) < 40:
+                    continue
+                for s in spans:
+                    s_txt = s.get("text", "")
+                    if not s_txt:
+                        continue
+                    fam = _font_base_family(s.get("font", ""))
+                    if not fam:
+                        continue
+                    sz = round(float(s.get("size", 0.0)) * 2.0) / 2.0
+                    family_size_chars[(fam, sz)] += len(s_txt)
+                    family_widths.setdefault(fam, []).append(w)
+        if has_top:
+            top_pages += 1
+        if has_bot:
+            bot_pages += 1
+
+    median_ph = sorted(page_heights)[len(page_heights) // 2] if page_heights else 666.0
+    if family_size_chars:
+        body_family, body_size = family_size_chars.most_common(1)[0][0]
+        ws = sorted(family_widths.get(body_family, []))
+        body_w_p50 = ws[len(ws) // 2] if ws else 340.0
+    else:
+        body_family, body_size, body_w_p50 = "", 10.0, 340.0
+
+    num_samples = len(sample_pages)
+    if num_samples < 6:
+        header_y_max = 56.0
+        footer_y_min = median_ph - 42.0
+    else:
+        if top_pages >= 0.40 * num_samples and top_y1s:
+            top_y1s.sort()
+            idx95 = min(len(top_y1s) - 1, int(len(top_y1s) * 0.95))
+            header_y_max = round(top_y1s[idx95], 2)
+        else:
+            header_y_max = 0.0
+        if bot_pages >= 0.40 * num_samples and bot_y0s:
+            bot_y0s.sort()
+            idx05 = max(0, int(len(bot_y0s) * 0.05))
+            footer_y_min = round(bot_y0s[idx05], 2)
+        else:
+            footer_y_min = round(median_ph, 2)
+
+    prof = BookTypographyProfile(
+        body_family=body_family,
+        body_size=float(body_size),
+        body_line_width_p50=round(float(body_w_p50), 2),
+        header_y_max=float(header_y_max),
+        footer_y_min=float(footer_y_min),
+    )
+    if len(_BOOK_TYPO_CACHE) > 64:
+        _BOOK_TYPO_CACHE.clear()
+    _BOOK_TYPO_CACHE[cache_key] = prof
+    if disk_cache is not None:
+        disk_cache.set_typography_profile(
+            {
+                "body_family": prof.body_family,
+                "body_size": prof.body_size,
+                "body_line_width_p50": prof.body_line_width_p50,
+                "header_y_max": prof.header_y_max,
+                "footer_y_min": prof.footer_y_min,
+            }
+        )
+    return prof
 
 
 def content_page_limit(doc: pymupdf.Document, use_cache: bool = True) -> int:
@@ -84,6 +263,8 @@ def fig_id(ch: str, sub: str | None) -> str:
 _CAPTION_START_RE = re.compile(
     r"(?i)^FIGURE\s+(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+))?(?=\s|$|[.:]|[\u2002\u2003])"
 )
+_STRUCTURED_CAPTION_SEP_RE = re.compile(r"^\s*(?:[♦▪•◆●■:.\u2013\u2014-])(?:\s|$)")
+_SPECIAL_CAPTION_BULLET_RE = re.compile(r"^\s*[♦▪•◆●■]")
 
 
 def _normalize_caption_text(raw: str) -> str:
@@ -91,13 +272,43 @@ def _normalize_caption_text(raw: str) -> str:
     return re.sub(r"[\x00-\x1f]", "", raw).strip()
 
 
-def _caption_quality(fonts: str, norm: str, bbox: tuple, page_width: float) -> tuple:
+def _is_structured_figure_caption(
+    spans: list[dict], norm: str, m: re.Match
+) -> bool:
+    """True for textbook captions whose lead 'Figure X.Y' span uses a bold/caption font
+    and is followed by a clear caption separator (e.g. '♦', ':', '.', '—') or end-of-line."""
+    first_font = spans[0].get("font", "") if spans else ""
+    if not re.search(r"Bold|Semibold|Myriad|Caption", first_font, re.I):
+        return False
+    tail = norm[m.end() :]
+    is_serif = bool(re.search(r"Times|Roman|Serif", first_font, re.I))
+    if not tail.strip():
+        return not is_serif
+    if is_serif:
+        return bool(_SPECIAL_CAPTION_BULLET_RE.match(tail))
+    return bool(_STRUCTURED_CAPTION_SEP_RE.match(tail))
+
+
+def _caption_quality(
+    fonts: str,
+    norm: str,
+    bbox: tuple,
+    page_width: float,
+    is_structured: bool = False,
+) -> tuple:
     """Higher is better. Prefer bold/caption-font margin FIGURE labels over body 'Figure N'."""
     is_myriad = bool(re.search(r"Myriad", fonts, re.I))
     is_bold = bool(re.search(r"Myriad|Bold|Caption", fonts, re.I))
     left = 1 if bbox[0] < page_width * 0.35 else 0
     short = 1 if len(norm) <= 40 else 0
-    return (1 if is_myriad else 0, 1 if is_bold else 0, left, short, -len(norm))
+    return (
+        1 if is_myriad else 0,
+        1 if is_structured else 0,
+        1 if is_bold else 0,
+        left,
+        short,
+        -len(norm),
+    )
 
 
 def find_figure_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
@@ -121,23 +332,36 @@ def find_figure_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
             m = _CAPTION_START_RE.match(norm)
             if not m:
                 continue
-            # Reject body prose after a Figure N hit (e.g. "Figure 2 and computing…")
-            rest = norm[m.end() :].strip(" \t.:–—-")
-            if len(rest) > 48:
-                continue
+            is_structured = _is_structured_figure_caption(spans, norm, m)
             fonts = " ".join(s.get("font", "") for s in spans)
             is_myriad = bool(re.search(r"Myriad", fonts, re.I))
             is_bold = bool(re.search(r"Myriad|Bold|Caption", fonts, re.I))
-            # Reject body-text lines that merely mention "Figure N"
-            if not is_myriad:
-                if line["bbox"][0] > page_w * 0.4:
+            if is_structured:
+                if len(norm) > 140:
                     continue
-                if len(norm) > 48:
+                if (
+                    not is_myriad
+                    and line["bbox"][0] > page_w * 0.45
+                    and not _SPECIAL_CAPTION_BULLET_RE.match(norm[m.end() :])
+                ):
                     continue
-                if not is_bold and len(norm) > 28:
+            else:
+                # Reject body prose after a Figure N hit (e.g. "Figure 2 and computing…")
+                rest = norm[m.end() :].strip(" \t.:–—-")
+                if len(rest) > 48:
                     continue
+                # Reject body-text lines that merely mention "Figure N"
+                if not is_myriad:
+                    if line["bbox"][0] > page_w * 0.4:
+                        continue
+                    if len(norm) > 48:
+                        continue
+                    if not is_bold and len(norm) > 28:
+                        continue
             fid = fig_id(m.group(1), m.group(2))
-            quality = _caption_quality(fonts, norm, line["bbox"], page_w)
+            quality = _caption_quality(
+                fonts, norm, line["bbox"], page_w, is_structured=is_structured
+            )
             rect = pymupdf.Rect(line["bbox"])
             if fid not in found or quality > found[fid][0]:
                 found[fid] = (quality, rect)
@@ -189,9 +413,12 @@ def _cluster_rects(rects: list[pymupdf.Rect], gap: float = 18.0) -> list[list[py
 
 
 # After ")" there is often a space (not a word-boundary), so do not use \b.
-_PANEL_LABEL_RE = re.compile(r"(?i)^\([a-d]\)(?=\s|$|[A-Za-z“\"])")
+_PANEL_LABEL_RE = re.compile(
+    r"^(?:\([a-dA-D]\)(?=\s|$|[A-Za-z“\"])|[a-d]\.\s+[A-Z])"
+)
 _EXERCISE_PROSE_RE = re.compile(r"^(?:\d+(?:[-–]\d+)?\.\s+\S|\([a-h]\)\s+f\s*['′9])", re.I)
 _EXERCISE_NUM_ONLY_RE = re.compile(r"^\d+\.\s*$")
+_MONO_CODE_FONT_RE = re.compile(r"Courier|Consolas|Monaco|Inconsolata|Mono", re.I)
 
 
 def _is_panel_label_line(raw: str, rect: pymupdf.Rect) -> bool:
@@ -252,6 +479,60 @@ def _is_decorative_box_or_bar(item: dict, page_w: float) -> bool:
                 return True
     # Wide horizontal decorative rules near section headers
     if rr.height <= 2.0 and rr.width > page_w * 0.25 and not item.get("fill"):
+        ops = [op[0] for op in (item.get("items") or [])]
+        if ops and all(op == "l" for op in ops):
+            return True
+    return False
+
+
+def _is_tinted_prose_box(rr: pymupdf.Rect, prose_rects: list[pymupdf.Rect]) -> bool:
+    """True when a filled rectangle encloses prose lines (sidebar/theorem/callout box, not diagram)."""
+    if not prose_rects:
+        return False
+    enclosed = 0
+    for pr in prose_rects:
+        if not rr.intersects(pr):
+            continue
+        inter = rr & pr
+        pr_area = pr.get_area()
+        if pr_area <= 0 or inter.get_area() < 0.50 * pr_area:
+            continue
+        if pr.width >= 165.0:
+            return True
+        enclosed += 1
+        if enclosed >= 2:
+            return True
+    return False
+
+
+def _is_non_diagram_box_or_bar(
+    item: dict,
+    page_w: float,
+    prose_rects: list[pymupdf.Rect],
+) -> bool:
+    """Stricter filter for caption-anchored figures: preserve colored diagram boxes while
+    still excluding white page fills, full-width borderless banners, tinted prose sidebars,
+    thin vertical margin bars, and decorative horizontal rules."""
+    r = item.get("rect")
+    if not r:
+        return False
+    rr = pymupdf.Rect(r)
+    fill = item.get("fill")
+    if fill:
+        ops = [op[0] for op in (item.get("items") or [])]
+        is_rect_like = ("re" in ops) or (len(ops) >= 4 and all(op == "l" for op in ops))
+        if is_rect_like:
+            if rr.width <= 16.0 and rr.height >= 48.0:
+                return True
+            if rr.width >= 120.0 and rr.height >= 28.0:
+                is_white = len(fill) >= 3 and min(float(c) for c in fill[:3]) >= 0.97
+                if is_white:
+                    return True
+                if rr.width >= page_w * 0.72 and not item.get("color"):
+                    return True
+                if _is_tinted_prose_box(rr, prose_rects):
+                    return True
+    if rr.height <= 2.0 and rr.width > page_w * 0.25 and not fill:
         ops = [op[0] for op in (item.get("items") or [])]
         if ops and all(op == "l" for op in ops):
             return True
@@ -453,9 +734,21 @@ def _detect_margin_tables(page: pymupdf.Page) -> list[pymupdf.Rect]:
     return tables
 
 
-def _is_bold_heading_line(raw: str, lr: pymupdf.Rect, fonts: str) -> bool:
-    """True for multi-word bold section/margin headings (not math equations or FIGURE captions)."""
+def _is_bold_heading_line(
+    raw: str,
+    lr: pymupdf.Rect,
+    fonts: str,
+    max_size: float | None = None,
+    body_size: float | None = None,
+) -> bool:
+    """True for multi-word bold section/margin headings (not math equations, code, panel tags, or tiny diagram labels)."""
     if len(raw) < 18 or lr.width < 60.0 or "=" in raw:
+        return False
+    if _is_panel_label_line(raw, lr):
+        return False
+    if _MONO_CODE_FONT_RE.search(fonts) or any(tok in raw for tok in ("(", "_", "::", "->")):
+        return False
+    if max_size is not None and body_size is not None and max_size <= body_size - 1.5:
         return False
     if not re.search(r"Bold", fonts, re.I):
         return False
@@ -465,6 +758,25 @@ def _is_bold_heading_line(raw: str, lr: pymupdf.Rect, fonts: str) -> bool:
     return len(alpha_words) >= 2
 
 
+def _line_uses_body_family(spans: list[dict], body_family: str) -> bool:
+    """True if at least 40% of non-space characters on the line belong to the book's body font family."""
+    if not body_family:
+        return True
+    total = 0
+    matched = 0
+    for s in spans:
+        txt = s.get("text", "").strip()
+        if not txt:
+            continue
+        n = len(txt)
+        total += n
+        if _font_base_family(s.get("font", "")) == body_family:
+            matched += n
+    if total == 0:
+        return False
+    return matched >= 0.40 * total
+
+
 def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
     """Build a 2D map of non-figure obstacles: tables, callouts, captions+subtitles, prose."""
     ctx = get_page_context(page)
@@ -472,7 +784,8 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
     if cached is not None:
         return cached
 
-    tables = _detect_margin_tables(page)
+    profile = get_book_typography_profile(page.parent)
+    raw_tables = _detect_margin_tables(page)
     callouts: list[pymupdf.Rect] = []
     for item in ctx.drawings:
         if _is_callout_frame(item) and item.get("rect"):
@@ -480,34 +793,73 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
 
     fig_caps = list(find_figure_captions_on_page(page).values())
     captions: list[pymupdf.Rect] = [pymupdf.Rect(c) for c in fig_caps]
+
+    # Detect explicit TABLE captions so table-like Figures (labeled "Figure X.Y", no "Table" label)
+    # are not mistakenly suppressed as table obstacles.
+    table_caps: list[pymupdf.Rect] = []
+    for block in ctx.text_dict.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            spans = line.get("spans") or []
+            if not spans:
+                continue
+            raw_t = _normalize_caption_text("".join(s.get("text", "") for s in spans))
+            if _TABLE_CAPTION_LINE_RE.match(raw_t):
+                table_caps.append(pymupdf.Rect(line["bbox"]))
+
+    tables: list[pymupdf.Rect] = []
+    figure_tables: list[pymupdf.Rect] = []
+    for t in raw_tables:
+        has_own_table_cap = any(
+            tc.y1 >= t.y0 - 40.0
+            and tc.y0 <= t.y1 + 40.0
+            and tc.x1 > t.x0 - 20.0
+            and tc.x0 < t.x1 + 20.0
+            for tc in table_caps
+        )
+        is_figure_table = (not has_own_table_cap) and any(
+            t.y1 <= fc.y0 + 12.0
+            and 0.0 <= fc.y0 - t.y1 <= 50.0
+            and (min(t.x1, fc.x1) - max(t.x0, fc.x0)) >= 0.35 * max(1.0, min(t.width, fc.width))
+            for fc in fig_caps
+        )
+        if is_figure_table:
+            figure_tables.append(t)
+        else:
+            tables.append(t)
+
     prose: list[pymupdf.Rect] = []
     page_w = page.rect.width
+    page_h = page.rect.height
 
     for block in ctx.text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         block_lines = block.get("lines") or []
-        block_has_long_prose = False
-        parsed_lines: list[tuple[pymupdf.Rect, str, str]] = []
+        block_has_long_body_prose = False
+        block_nonbody_long_lines = 0
+        parsed_lines: list[tuple[pymupdf.Rect, str, str, float, bool]] = []
         for line in block_lines:
             spans = line.get("spans") or []
             if not spans:
                 continue
             raw = _normalize_caption_text("".join(s.get("text", "") for s in spans))
             fonts = " ".join(s.get("font", "") for s in spans)
+            max_sz = max((float(s.get("size", 0.0)) for s in spans), default=0.0)
+            is_body = _line_uses_body_family(spans, profile.body_family)
             lr = pymupdf.Rect(line["bbox"])
-            parsed_lines.append((lr, raw, fonts))
+            parsed_lines.append((lr, raw, fonts, max_sz, is_body))
             is_real_fig_cap = any(
                 abs(lr.x0 - fc.x0) <= 2.0 and abs(lr.y0 - fc.y0) <= 2.0 for fc in fig_caps
             )
-            if (
-                not is_real_fig_cap
-                and not _is_panel_label_line(raw, lr)
-                and (len(raw) >= 48 or lr.width >= 165)
-            ):
-                block_has_long_prose = True
+            if not is_real_fig_cap and not _is_panel_label_line(raw, lr):
+                if is_body and (len(raw) >= 48 or lr.width >= 165):
+                    block_has_long_body_prose = True
+                elif not is_body and (len(raw) >= 55 or lr.width >= 210.0):
+                    block_nonbody_long_lines += 1
 
-        for lr, raw, fonts in parsed_lines:
+        for lr, raw, fonts, max_sz, is_body in parsed_lines:
             if not raw:
                 continue
             # Skip text inside tables or red callout boxes (already covered by those obstacles)
@@ -517,6 +869,14 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
                 abs(lr.x0 - fc.x0) <= 2.0 and abs(lr.y0 - fc.y0) <= 2.0 for fc in fig_caps
             )
             if is_real_fig_cap:
+                continue
+            # Always block running headers / footers based on learned book bounds
+            is_running_hf = (
+                (profile.header_y_max > 0.0 and lr.y1 <= profile.header_y_max + 2.0)
+                or (profile.footer_y_min < page_h and lr.y0 >= profile.footer_y_min - 2.0)
+            )
+            if is_running_hf:
+                prose.append(lr)
                 continue
             if _is_panel_label_line(raw, lr):
                 continue
@@ -536,21 +896,46 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
             if is_subtitle:
                 captions.append(lr)
                 continue
-            # Prose detection: long lines, wide lines, exercise prompts/numbers, bold headings, or trailing wrapped lines
-            is_prose = (
-                len(raw) >= 48
-                or lr.width >= 165
-                or bool(_EXERCISE_PROSE_RE.match(raw))
-                or bool(_EXERCISE_NUM_ONLY_RE.match(raw))
-                or _is_bold_heading_line(raw, lr, fonts)
-                or (block_has_long_prose and len(raw) >= 4 and lr.width >= 18 and not re.search(r"Myriad", fonts, re.I))
-                or (len(raw) >= 28 and lr.width >= 100 and lr.x0 < page_w * 0.65 and not re.search(r"Myriad", fonts, re.I))
-            )
+
+            # Prose detection: split by learned body font family so diagram labels in non-body fonts
+            # (e.g. Frutiger, Myriad, Courier) are not mistaken for prose obstacles, while real
+            # multi-line sidebars and bold margin/section headings are still blocked.
+            if is_body:
+                is_prose = (
+                    len(raw) >= 48
+                    or lr.width >= 165
+                    or bool(_EXERCISE_PROSE_RE.match(raw))
+                    or bool(_EXERCISE_NUM_ONLY_RE.match(raw))
+                    or _is_bold_heading_line(
+                        raw, lr, fonts, max_size=max_sz, body_size=profile.body_size
+                    )
+                    or (block_has_long_body_prose and len(raw) >= 4 and lr.width >= 18)
+                    or (len(raw) >= 28 and lr.width >= 100 and lr.x0 < page_w * 0.65)
+                )
+            else:
+                is_body_sized = max_sz >= profile.body_size - 0.5
+                is_prose = (
+                    bool(_EXERCISE_PROSE_RE.match(raw))
+                    or bool(_EXERCISE_NUM_ONLY_RE.match(raw))
+                    or _is_bold_heading_line(
+                        raw, lr, fonts, max_size=max_sz, body_size=profile.body_size
+                    )
+                    or (block_nonbody_long_lines >= 2 and len(raw) >= 4 and lr.width >= 18)
+                    or (
+                        is_body_sized
+                        and len(raw) >= 28
+                        and lr.width >= 100
+                        and lr.x0 < page_w * 0.65
+                        and not re.search(r"Myriad", fonts, re.I)
+                    )
+                    or (len(raw) >= 62 and lr.width >= 215.0)
+                )
             if is_prose:
                 prose.append(lr)
 
     result = {
         "tables": tables,
+        "figure_tables": figure_tables,
         "callouts": callouts,
         "captions": captions,
         "prose": prose,
@@ -672,6 +1057,7 @@ def _clamp_rect_to_page(r: pymupdf.Rect, page_rect: pymupdf.Rect) -> pymupdf.Rec
 def _collect_artwork_primitives(
     page: pymupdf.Page,
     obstacles: dict[str, list[pymupdf.Rect]],
+    skip_tinted_panels: bool = True,
 ) -> list[pymupdf.Rect]:
     """Extract non-obstacle vector drawings and non-background embedded rasters."""
     ctx = get_page_context(page)
@@ -679,11 +1065,18 @@ def _collect_artwork_primitives(
     page_h = page.rect.height
     tables = obstacles.get("tables", [])
     callouts = obstacles.get("callouts", [])
+    prose_rects = obstacles.get("prose", [])
     prims: list[pymupdf.Rect] = []
 
     for item in ctx.drawings:
-        if _is_callout_frame(item) or _is_decorative_box_or_bar(item, page_w):
+        if _is_callout_frame(item):
             continue
+        if skip_tinted_panels:
+            if _is_decorative_box_or_bar(item, page_w):
+                continue
+        else:
+            if _is_non_diagram_box_or_bar(item, page_w, prose_rects):
+                continue
         for sub in _drawing_subpath_rects(item, page.rect):
             rr = _clamp_rect_to_page(sub, page.rect)
             if rr is None:
@@ -712,6 +1105,12 @@ def _collect_artwork_primitives(
         if any(rr.intersects(t) for t in tables) or any(rr.intersects(c) for c in callouts):
             continue
         prims.append(rr)
+
+    if not skip_tinted_panels:
+        for ft in obstacles.get("figure_tables", []):
+            rr = _clamp_rect_to_page(ft, page.rect)
+            if rr is not None and rr.width >= 24.0 and rr.height >= 18.0:
+                prims.append(rr)
 
     return prims
 
@@ -910,7 +1309,34 @@ def _assign_clusters_to_captions(
         assigned_mode[fid] = "right"
         claimed.add(idx)
 
-    # Phase 3: Multi-panel chaining (horizontal, upward, and guarded downward for "right")
+    def _closer_to_other_caption(cl: pymupdf.Rect, fid: str, cap: pymupdf.Rect) -> bool:
+        """True if another caption on the page sits clearly closer to cl (protect sibling figures)."""
+        if len(captions) <= 1:
+            return False
+        cl_cx = (cl.x0 + cl.x1) * 0.5
+        cap_dx = 0.0 if cap.x0 <= cl_cx <= cap.x1 else min(abs(cl_cx - cap.x0), abs(cl_cx - cap.x1))
+        cap_dy = max(0.0, cap.y0 - cl.y1) if cl.y1 <= cap.y0 + 8.0 else abs(cl.y1 - cap.y0)
+        for other_fid, other_cap in captions.items():
+            if other_fid == fid:
+                continue
+            # Only compete with other captions sitting below/near the same vertical band
+            if other_cap.y0 < cl.y0 - 40.0 or other_cap.y0 > cl.y1 + 140.0:
+                continue
+            other_dx = (
+                0.0
+                if other_cap.x0 <= cl_cx <= other_cap.x1
+                else min(abs(cl_cx - other_cap.x0), abs(cl_cx - other_cap.x1))
+            )
+            other_dy = (
+                max(0.0, other_cap.y0 - cl.y1)
+                if cl.y1 <= other_cap.y0 + 8.0
+                else abs(cl.y1 - other_cap.y0)
+            )
+            if other_dx + 12.0 < cap_dx and other_dy <= cap_dy + 40.0:
+                return True
+        return False
+
+    # Phase 3: Multi-panel & overlapping chaining (overlapping, horizontal left/right, upward, guarded downward)
     changed = True
     while changed:
         changed = False
@@ -926,30 +1352,49 @@ def _assign_clusters_to_captions(
                 if idx in claimed:
                     continue
 
-                # Horizontal sibling panel
+                # Directly overlapping / enclosing cluster (e.g. disconnected house inside HFC network)
+                if u.intersects(cl):
+                    if mode == "up" and cl.y1 > cap.y0 + 8.0:
+                        continue
+                    if not _closer_to_other_caption(cl, fid, cap):
+                        if 0.0 < best_dist:
+                            best_dist, best_idx = 0.0, idx
+                        continue
+
+                # Horizontal sibling panel (expands both right and left up to 95pt in clean zone)
                 ov_y = min(u.y1, cl.y1) - max(u.y0, cl.y0)
                 min_h = min(u.height, cl.height)
-                if min_h > 0 and ov_y >= 0.50 * min_h:
-                    if cl.x0 >= u.x1 - 4.0 and cl.x0 - u.x1 <= 48.0:
+                if min_h > 0 and ov_y >= 0.35 * min_h:
+                    if cl.x0 >= u.x1 - 4.0 and cl.x0 - u.x1 <= 95.0:
+                        d = max(0.0, cl.x0 - u.x1)
+                        if d > 48.0 and (
+                            (mode == "up" and cl.y1 > cap.y0 + 8.0)
+                            or _closer_to_other_caption(cl, fid, cap)
+                        ):
+                            continue
                         corridor = pymupdf.Rect(u.x1, max(u.y0, cl.y0), cl.x0, min(u.y1, cl.y1))
                         if not _corridor_blocked(corridor, blockers, ignore_rects=[cap]):
-                            d = max(0.0, cl.x0 - u.x1)
                             if d < best_dist:
                                 best_dist, best_idx = d, idx
                             continue
-                    if u.x0 >= cl.x1 - 4.0 and u.x0 - cl.x1 <= 48.0:
+                    if u.x0 >= cl.x1 - 4.0 and u.x0 - cl.x1 <= 95.0:
+                        d = max(0.0, u.x0 - cl.x1)
+                        if d > 48.0 and (
+                            (mode == "up" and cl.y1 > cap.y0 + 8.0)
+                            or _closer_to_other_caption(cl, fid, cap)
+                        ):
+                            continue
                         corridor = pymupdf.Rect(cl.x1, max(u.y0, cl.y0), u.x0, min(u.y1, cl.y1))
                         if not _corridor_blocked(corridor, blockers, ignore_rects=[cap]):
-                            d = max(0.0, u.x0 - cl.x1)
                             if d < best_dist:
                                 best_dist, best_idx = d, idx
                             continue
 
-                # Upward stacked panel
+                # Upward stacked panel (up to 70pt in clean zone)
                 ov_x = min(u.x1, cl.x1) - max(u.x0, cl.x0)
                 min_w = min(u.width, cl.width)
-                if min_w > 0 and ov_x >= 0.30 * min_w:
-                    if cl.y1 <= u.y0 + 4.0 and u.y0 - cl.y1 <= 55.0:
+                if min_w > 0 and ov_x >= 0.25 * min_w:
+                    if cl.y1 <= u.y0 + 4.0 and u.y0 - cl.y1 <= 70.0:
                         corridor = pymupdf.Rect(max(u.x0, cl.x0), cl.y1, min(u.x1, cl.x1), u.y0)
                         if not _corridor_blocked(corridor, blockers, ignore_rects=[cap]):
                             d = max(0.0, u.y0 - cl.y1)
@@ -1220,6 +1665,8 @@ def _evict_doc_cache(doc: pymupdf.Document) -> None:
     doc_id = id(doc)
     for key in [k for k in _PAGE_CLIPS_CACHE if k[1] == doc_id]:
         _PAGE_CLIPS_CACHE.pop(key, None)
+    for key in [k for k in _BOOK_TYPO_CACHE if k[1] == doc_id]:
+        _BOOK_TYPO_CACHE.pop(key, None)
     evict_doc_context_cache(doc)
 
 
@@ -1319,14 +1766,14 @@ def _compute_page_figure_clips(
         return {}
 
     obstacles = _build_page_obstacles(page)
-    prims = ctx.get_extra("art_prims")
+    prims = ctx.get_extra("art_prims_fig")
     if prims is None:
-        prims = _collect_artwork_primitives(page, obstacles)
-        ctx.set_extra("art_prims", prims)
-    clusters = ctx.get_extra("art_clusters")
+        prims = _collect_artwork_primitives(page, obstacles, skip_tinted_panels=False)
+        ctx.set_extra("art_prims_fig", prims)
+    clusters = ctx.get_extra("art_clusters_fig")
     if clusters is None:
         clusters = _cluster_rects_2d(prims, obstacles)
-        ctx.set_extra("art_clusters", clusters)
+        ctx.set_extra("art_clusters_fig", clusters)
     panel_labels = _collect_panel_labels(page)
     assigned = _assign_clusters_to_captions(page, captions, clusters, obstacles, panel_labels)
 

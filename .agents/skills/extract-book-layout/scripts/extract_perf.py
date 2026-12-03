@@ -141,6 +141,10 @@ class LayoutCache:
         assert self.dir_path is not None
         return os.path.join(self.dir_path, "meta.json")
 
+    def _typography_path(self) -> str:
+        assert self.dir_path is not None
+        return os.path.join(self.dir_path, "typography.json")
+
     def get_tables(
         self,
         pno: int,
@@ -198,6 +202,24 @@ class LayoutCache:
         if not self.enabled or not self.dir_path:
             return
         _atomic_write_json(self._meta_path(), {"content_page_limit": int(limit)})
+
+    def get_typography_profile(self) -> dict[str, Any] | None:
+        if not self.enabled or not self.dir_path:
+            return None
+        path = self._typography_path()
+        if not os.path.isfile(path):
+            return None
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            return data if isinstance(data, dict) else None
+        except (OSError, ValueError):
+            return None
+
+    def set_typography_profile(self, profile: dict[str, Any]) -> None:
+        if not self.enabled or not self.dir_path:
+            return
+        _atomic_write_json(self._typography_path(), dict(profile))
 
 
 def page_may_have_tables(drawings: Sequence[dict[str, Any]]) -> bool:
