@@ -518,9 +518,9 @@ def _is_non_diagram_box_or_bar(
         return False
     rr = pymupdf.Rect(r)
     fill = item.get("fill")
+    ops = [op[0] for op in (item.get("items") or [])]
+    is_rect_like = ("re" in ops) or (len(ops) >= 4 and all(op == "l" for op in ops))
     if fill:
-        ops = [op[0] for op in (item.get("items") or [])]
-        is_rect_like = ("re" in ops) or (len(ops) >= 4 and all(op == "l" for op in ops))
         if is_rect_like:
             if rr.width <= 16.0 and rr.height >= 48.0:
                 return True
@@ -532,10 +532,14 @@ def _is_non_diagram_box_or_bar(
                     return True
                 if _is_tinted_prose_box(rr, prose_rects):
                     return True
-    if rr.height <= 2.0 and rr.width > page_w * 0.25 and not fill:
-        ops = [op[0] for op in (item.get("items") or [])]
-        if ops and all(op == "l" for op in ops):
-            return True
+    else:
+        # Stroked outer frame of a sidebar/callout enclosing prose lines (e.g. Kurose p580)
+        if is_rect_like and rr.width >= 120.0 and rr.height >= 28.0:
+            if _is_tinted_prose_box(rr, prose_rects):
+                return True
+        if rr.height <= 2.0 and rr.width > page_w * 0.25:
+            if ops and all(op == "l" for op in ops):
+                return True
     return False
 
 
@@ -821,7 +825,7 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
         is_figure_table = (not has_own_table_cap) and any(
             t.y1 <= fc.y0 + 12.0
             and 0.0 <= fc.y0 - t.y1 <= 50.0
-            and (min(t.x1, fc.x1) - max(t.x0, fc.x0)) >= 0.35 * max(1.0, min(t.width, fc.width))
+            and (min(t.x1, fc.x1) - max(t.x0, fc.x0)) >= 0.25 * max(1.0, min(t.width, fc.width))
             for fc in fig_caps
         )
         if is_figure_table:
@@ -856,7 +860,11 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
             if not is_real_fig_cap and not _is_panel_label_line(raw, lr):
                 if is_body and (len(raw) >= 48 or lr.width >= 165):
                     block_has_long_body_prose = True
-                elif not is_body and (len(raw) >= 55 or lr.width >= 210.0):
+                elif (
+                    not is_body
+                    and not _MONO_CODE_FONT_RE.search(fonts)
+                    and (len(raw) >= 55 or lr.width >= 210.0)
+                ):
                     block_nonbody_long_lines += 1
 
         for lr, raw, fonts, max_sz, is_body in parsed_lines:
@@ -913,23 +921,27 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
                     or (len(raw) >= 28 and lr.width >= 100 and lr.x0 < page_w * 0.65)
                 )
             else:
-                is_body_sized = max_sz >= profile.body_size - 0.5
-                is_prose = (
-                    bool(_EXERCISE_PROSE_RE.match(raw))
-                    or bool(_EXERCISE_NUM_ONLY_RE.match(raw))
-                    or _is_bold_heading_line(
-                        raw, lr, fonts, max_size=max_sz, body_size=profile.body_size
+                if _MONO_CODE_FONT_RE.search(fonts):
+                    is_prose = False
+                else:
+                    is_body_sized = max_sz >= profile.body_size - 0.5
+                    is_exercise_sized = max_sz >= profile.body_size - 1.0
+                    is_prose = (
+                        (is_exercise_sized and bool(_EXERCISE_PROSE_RE.match(raw)))
+                        or bool(_EXERCISE_NUM_ONLY_RE.match(raw))
+                        or _is_bold_heading_line(
+                            raw, lr, fonts, max_size=max_sz, body_size=profile.body_size
+                        )
+                        or (block_nonbody_long_lines >= 2 and len(raw) >= 4 and lr.width >= 18)
+                        or (
+                            is_body_sized
+                            and len(raw) >= 28
+                            and lr.width >= 100
+                            and lr.x0 < page_w * 0.65
+                            and not re.search(r"Myriad", fonts, re.I)
+                        )
+                        or (len(raw) >= 62 and lr.width >= 215.0)
                     )
-                    or (block_nonbody_long_lines >= 2 and len(raw) >= 4 and lr.width >= 18)
-                    or (
-                        is_body_sized
-                        and len(raw) >= 28
-                        and lr.width >= 100
-                        and lr.x0 < page_w * 0.65
-                        and not re.search(r"Myriad", fonts, re.I)
-                    )
-                    or (len(raw) >= 62 and lr.width >= 215.0)
-                )
             if is_prose:
                 prose.append(lr)
 
@@ -1143,6 +1155,7 @@ def _cluster_rects_2d(
     obstacles: dict[str, list[pymupdf.Rect]],
     gap_x: float = 10.0,
     gap_y: float = 10.0,
+    min_height: float = 18.0,
 ) -> list[pymupdf.Rect]:
     """Group 2D-adjacent artwork primitives into independent clusters with obstacle barriers."""
     n = len(rects)
@@ -1193,7 +1206,7 @@ def _cluster_rects_2d(
         else:
             groups[root] |= r
 
-    clusters = [u for u in groups.values() if u.width >= 24.0 and u.height >= 18.0]
+    clusters = [u for u in groups.values() if u.width >= 24.0 and u.height >= min_height]
     clusters.sort(key=lambda r: (r.y0, r.x0))
     return clusters
 
@@ -1252,7 +1265,7 @@ def _assign_clusters_to_captions(
             if cl.y1 > cap.y0 + 6.0:
                 continue
             dist_y = max(0.0, cap.y0 - cl.y1)
-            if dist_y > 140.0:
+            if dist_y > 180.0:
                 continue
             if cl.x0 > cap.x1 + 4.0 or cl.x1 < cap.x0 - 4.0:
                 continue
@@ -1541,6 +1554,12 @@ def _expand_for_labels(
             # Cap under_ox above caption.y0 when artwork is above the caption.
             under_ox = line_r.y0 >= art.y1 - 8 and line_r.y0 <= ox_y_hi
             left_of_oy = line_r.x1 <= art.x0 + 8 and line_r.x0 >= art.x0 - 90
+            right_of_art = (
+                line_r.x0 >= art.x1 - 16.0
+                and line_r.x0 <= art.x1 + 24.0
+                and line_r.y1 >= art.y0 - 4.0
+                and line_r.y0 <= art.y1 + 4.0
+            )
             # Body/prose above the plot: skip (unless panel, left_of_oy, or an in-figure annotation/axis label sitting inside art's X span).
             above_art = line_r.y1 <= art.y0 + 2 and line_r.y0 < art.y0 - 2
             if above_art and not is_panel and not left_of_oy:
@@ -1559,6 +1578,9 @@ def _expand_for_labels(
                 and line_r.y1 >= art.y0 - 36
             )
             if (under_ox or left_of_oy) and near_art and len(raw) <= 48:
+                u |= line_r
+                continue
+            if right_of_art and len(raw) <= 56 and line_r.width <= 185.0:
                 u |= line_r
                 continue
             for span in spans:
@@ -1748,6 +1770,58 @@ def _finalize_clip_from_art(
     return clip
 
 
+def _find_code_block_art_above_caption(
+    page: pymupdf.Page,
+    cap: pymupdf.Rect,
+    obstacles: dict[str, list[pymupdf.Rect]],
+) -> pymupdf.Rect | None:
+    """Detect code/monospace-only figures (e.g. pseudocode, PGP blocks) sitting cleanly above a Figure caption."""
+    ctx = get_page_context(page)
+    blockers = (
+        obstacles.get("prose", [])
+        + obstacles.get("tables", [])
+        + obstacles.get("callouts", [])
+        + [c for c in obstacles.get("captions", []) if c != cap]
+    )
+    y_ceil = 55.0
+    for obs in blockers:
+        if obs.y1 <= cap.y0 - 2.0 and obs.x1 > cap.x0 - 20.0 and obs.x0 < cap.x1 + 160.0:
+            y_ceil = max(y_ceil, obs.y1)
+
+    mono_rects: list[pymupdf.Rect] = []
+    other_rects: list[pymupdf.Rect] = []
+    for block in ctx.text_dict.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        for line in block.get("lines", []):
+            spans = line.get("spans") or []
+            if not spans:
+                continue
+            lr = pymupdf.Rect(line["bbox"])
+            if lr.y0 < y_ceil - 2.0 or lr.y1 > cap.y0 - 2.0:
+                continue
+            if any(lr.intersects(obs) for obs in blockers):
+                continue
+            fonts = " ".join(s.get("font", "") for s in spans)
+            if _MONO_CODE_FONT_RE.search(fonts):
+                mono_rects.append(lr)
+            else:
+                other_rects.append(lr)
+
+    if len(mono_rects) < 2:
+        return None
+    u = pymupdf.Rect(mono_rects[0])
+    for r in mono_rects[1:]:
+        u |= r
+    if u.width < 60.0 or u.height < 18.0:
+        return None
+    # Include non-prose inline annotations sitting inside the code block's vertical band
+    for r in other_rects:
+        if r.y0 >= u.y0 - 14.0 and r.y1 <= u.y1 + 14.0 and r.x1 >= u.x0 - 80.0 and r.x0 <= u.x1 + 80.0:
+            u |= r
+    return u
+
+
 def _compute_page_figure_clips(
     page: pymupdf.Page,
 ) -> dict[str, tuple[pymupdf.Rect, str]]:
@@ -1772,10 +1846,18 @@ def _compute_page_figure_clips(
         ctx.set_extra("art_prims_fig", prims)
     clusters = ctx.get_extra("art_clusters_fig")
     if clusters is None:
-        clusters = _cluster_rects_2d(prims, obstacles)
+        clusters = _cluster_rects_2d(prims, obstacles, min_height=14.0)
         ctx.set_extra("art_clusters_fig", clusters)
     panel_labels = _collect_panel_labels(page)
     assigned = _assign_clusters_to_captions(page, captions, clusters, obstacles, panel_labels)
+
+    # Monospace code/PGP-only figures (no vector boxes) sitting cleanly above an unclaimed caption
+    for fid, cap in captions.items():
+        if fid in assigned:
+            continue
+        code_rect = _find_code_block_art_above_caption(page, cap, obstacles)
+        if code_rect is not None:
+            assigned[fid] = (code_rect, "up")
 
     results: dict[str, tuple[pymupdf.Rect, str]] = {}
     for fid, (art_rect, mode) in assigned.items():

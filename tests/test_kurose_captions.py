@@ -165,6 +165,36 @@ class TestKuroseFigureCaptions(unittest.TestCase):
         self.assertGreaterEqual(clip_318.width, 300.0)
         self.assertGreaterEqual(clip_318.height, 440.0)
 
+    def test_fig_3_18_includes_full_right_ack_label(self):
+        clips_225 = cfe._compute_page_figure_clips(self.doc[224])
+        self.assertIn("3_18", clips_225)
+        clip_318, _ = clips_225["3_18"]
+        # Right annotation "Last bit of first packet arrives, send ACK" reaches x1=455.9
+        self.assertGreaterEqual(clip_318.x1, 455.0)
+
+    def test_remaining_11_kurose_fallbacks_now_use_2d_pipeline(self):
+        cases = [
+            ("3_33", 250),
+            ("6_4", 467),
+            ("6_10", 478),
+            ("7_9", 558),
+            ("7_20", 580),
+            ("8_3", 623),
+            ("8_4", 625),
+            ("8_22", 654),
+            ("8_23", 655),
+            ("8_30", 671),
+            ("8_31", 673),
+        ]
+        for fid, pnum in cases:
+            with self.subTest(fid=fid, page=pnum):
+                clips = cfe._compute_page_figure_clips(self.doc[pnum - 1])
+                self.assertIn(fid, clips, f"Figure {fid} (p{pnum}) still fell back")
+                clip, mode = clips[fid]
+                self.assertEqual(mode, "up")
+                self.assertGreaterEqual(clip.width, 150.0)
+                self.assertGreaterEqual(clip.y0, 55.0)
+
 
 if __name__ == "__main__":
     unittest.main()
