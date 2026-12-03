@@ -18,6 +18,17 @@ import sys
 
 import pymupdf
 
+from extract_perf import (
+    DEFAULT_PNG_COMPRESS_LEVEL,
+    evict_doc_context_cache,
+    get_page_context,
+    get_worker_doc,
+    partition_pages,
+    render_and_polish_png,
+    resolve_workers,
+    run_page_tasks,
+)
+
 _CAPTION_OR_EXERCISE_RE = re.compile(
     r"(?i)^(?:(?:FIGURE|Figure|TABLE|Table|Bảng)\s+\d+|\d+\.\s+\S)"
 )
@@ -73,9 +84,19 @@ def _cluster_image_items(
             parent[rj] = ri
 
     rects = [pymupdf.Rect(im["bbox"]) for im in items]
-    for i in range(n):
-        for j in range(i + 1, n):
-            if _rects_near(rects[i], rects[j], merge_gap):
+    order = sorted(range(n), key=lambda k: rects[k].x0)
+    for ii in range(n):
+        i = order[ii]
+        a = rects[i]
+        ax1_lim = a.x1 + merge_gap
+        ay0_lim = a.y0 - merge_gap
+        ay1_lim = a.y1 + merge_gap
+        for jj in range(ii + 1, n):
+            j = order[jj]
+            b = rects[j]
+            if b.x0 > ax1_lim:
+                break
+            if ay0_lim <= b.y1 and b.y0 <= ay1_lim:
                 union(i, j)
 
     groups: dict[int, list[dict]] = {}
@@ -99,7 +120,7 @@ def _collect_text_lines(
     """Split page text lines into prose/caption obstacles vs short figure labels."""
     obstacles: list[pymupdf.Rect] = []
     candidates: list[tuple[pymupdf.Rect, str]] = []
-    for block in page.get_text("dict").get("blocks", []):
+    for block in get_page_context(page).text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -195,7 +216,7 @@ def _compute_render_clip(
 
     u = pymupdf.Rect(base_rect)
     # 1. Include vector drawings (e.g. dimension arrows) attached near base_rect
-    for item in page.get_drawings() or []:
+    for item in get_page_context(page).drawings:
         r = item.get("rect")
         if not r or _is_callout_frame(item):
             continue
@@ -238,31 +259,26 @@ def _compute_render_clip(
     return clip
 
 
-def extract_all_embedded_images(
-    pdf_path: str,
+def _extract_embedded_page_range_in_doc(
+    doc: pymupdf.Document,
     out_dir: str,
-    page_start: int = 0,
-    page_end: int | None = None,
-    min_width: int = 40,
-    min_height: int = 40,
-    mode: str = "render",
-    zoom: float = 3.0,
-    pad: float = 0.0,
-    dedupe_xref: bool = False,
-    force: bool = True,
-    merge_gap: float = 4.0,
+    p_start: int,
+    p_end: int,
+    min_width: int,
+    min_height: int,
+    mode: str,
+    zoom: float,
+    pad: float,
+    dedupe_xref: bool,
+    force: bool,
+    merge_gap: float,
+    seen_xrefs: set[int],
 ) -> list[dict]:
-    doc = pymupdf.open(pdf_path)
-    end = page_end if page_end is not None else len(doc)
-    end = min(end, len(doc))
-    os.makedirs(out_dir, exist_ok=True)
-
-    seen_xrefs: set[int] = set()
     records: list[dict] = []
-
-    for pno in range(max(0, page_start), end):
+    for pno in range(p_start, p_end):
         page = doc[pno]
-        infos = page.get_image_info(xrefs=True)
+        ctx = get_page_context(page)
+        infos = ctx.image_info
 
         if mode == "raw":
             for idx, im in enumerate(infos, 1):
@@ -354,16 +370,16 @@ def extract_all_embedded_images(
 
             clip = _compute_render_clip(page, u, obstacles, short_labels, pad=pad)
             if force or not os.path.exists(out_path):
-                pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=clip, alpha=False)
-                pix.save(out_path)
-                try:
-                    from vector_bbox_crop import crop_image_file
-                    from clipped_text_repair import trim_clipped_body_bands
-
-                    crop_image_file(out_path, margin=16, prefer_bottom_band=False)
-                    trim_clipped_body_bands(out_path, margin=16, prefer_bottom_band=False)
-                except Exception:
-                    pass
+                render_and_polish_png(
+                    page,
+                    clip,
+                    out_path,
+                    zoom=zoom,
+                    margin=16,
+                    prefer_bottom_band=False,
+                    run_trim_repair=True,
+                    compress_level=DEFAULT_PNG_COMPRESS_LEVEL,
+                )
 
             records.append(
                 {
@@ -381,8 +397,104 @@ def extract_all_embedded_images(
                     "clip_bbox": [round(clip.x0, 2), round(clip.y0, 2), round(clip.x1, 2), round(clip.y1, 2)],
                 }
             )
+    return records
 
-    doc.close()
+
+def _process_embedded_worker_batch(args: tuple) -> list[dict]:
+    (
+        pdf_path,
+        out_dir,
+        p_start,
+        p_end,
+        min_width,
+        min_height,
+        mode,
+        zoom,
+        pad,
+        force,
+        merge_gap,
+    ) = args
+    doc = get_worker_doc(pdf_path)
+    return _extract_embedded_page_range_in_doc(
+        doc,
+        out_dir,
+        p_start,
+        p_end,
+        min_width,
+        min_height,
+        mode,
+        zoom,
+        pad,
+        False,
+        force,
+        merge_gap,
+        set(),
+    )
+
+
+def extract_all_embedded_images(
+    pdf_path: str,
+    out_dir: str,
+    page_start: int = 0,
+    page_end: int | None = None,
+    min_width: int = 40,
+    min_height: int = 40,
+    mode: str = "render",
+    zoom: float = 3.0,
+    pad: float = 0.0,
+    dedupe_xref: bool = False,
+    force: bool = True,
+    merge_gap: float = 4.0,
+    workers: int | None = None,
+) -> list[dict]:
+    doc = pymupdf.open(pdf_path)
+    try:
+        start = max(0, page_start)
+        end = page_end if page_end is not None else len(doc)
+        end = min(end, len(doc))
+        os.makedirs(out_dir, exist_ok=True)
+
+        eff_workers = 1 if dedupe_xref else resolve_workers(max(0, end - start), workers=workers)
+        if eff_workers <= 1 or end - start <= 1:
+            records = _extract_embedded_page_range_in_doc(
+                doc,
+                out_dir,
+                start,
+                end,
+                min_width,
+                min_height,
+                mode,
+                zoom,
+                pad,
+                dedupe_xref,
+                force,
+                merge_gap,
+                set(),
+            )
+        else:
+            ranges = partition_pages(start, end, eff_workers)
+            task_args = [
+                (
+                    pdf_path,
+                    out_dir,
+                    s,
+                    e,
+                    min_width,
+                    min_height,
+                    mode,
+                    zoom,
+                    pad,
+                    force,
+                    merge_gap,
+                )
+                for s, e in ranges
+            ]
+            records = []
+            for batch in run_page_tasks(task_args, _process_embedded_worker_batch, workers=eff_workers):
+                records.extend(batch)
+    finally:
+        evict_doc_context_cache(doc)
+        doc.close()
 
     manifest_path = os.path.join(out_dir, "embedded_images_manifest.json")
     with open(manifest_path, "w", encoding="utf-8") as f:
@@ -423,6 +535,11 @@ def main():
         help="Keep only first occurrence of each image xref",
     )
     parser.add_argument("--no-force", action="store_true", help="Do not overwrite existing files")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Parallel worker processes (default: auto, 1 below 12 pages)",
+    )
     args = parser.parse_args()
 
     if not os.path.exists(args.pdf_path):
@@ -441,6 +558,7 @@ def main():
         pad=args.pad,
         dedupe_xref=args.dedupe_xref,
         force=not args.no_force,
+        workers=args.workers,
     )
     print(f"OK: Extracted {len(records)} embedded image(s) to '{args.out_dir}/'")
     print("OK: Wrote embedded_images_manifest.json")

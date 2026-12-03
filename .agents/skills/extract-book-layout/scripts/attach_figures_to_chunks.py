@@ -15,7 +15,8 @@ import sys
 
 import pymupdf
 
-from caption_clip_figure_extractor import content_page_limit
+from caption_clip_figure_extractor import _evict_doc_cache, content_page_limit
+from extract_perf import LayoutCache, attach_doc_layout_cache
 from remap_chunk_figures import (
     chapter_key_from_chunk,
     find_chapter_page_range,
@@ -126,98 +127,126 @@ def insert_figures(
     return "\n\n".join(out).rstrip() + "\n"
 
 
-def process_book(book: str, pdf_path: str, repo_root: str, chapters: set[str] | None = None) -> None:
+def process_book(
+    book: str,
+    pdf_path: str,
+    repo_root: str,
+    chapters: set[str] | None = None,
+    use_cache: bool = True,
+) -> None:
     chunks_dir = os.path.join(repo_root, "output", book, "chunks")
     images_root = os.path.join(repo_root, "output", book, "images")
     doc = pymupdf.open(pdf_path)
-    page_limit = content_page_limit(doc)
+    try:
+        attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+        page_limit = content_page_limit(doc, use_cache=use_cache)
+        toc = doc.get_toc() or []
+        page_caps_cache: dict[int, dict[str, pymupdf.Rect]] = {}
 
-    md_files = sorted(glob.glob(os.path.join(chunks_dir, "*.md")))
-    by_key: dict[str, list[str]] = {}
-    for path in md_files:
-        key = chapter_key_from_chunk(os.path.basename(path))
-        if chapters and key not in chapters:
-            continue
-        by_key.setdefault(key, []).append(path)
-
-    manifest = os.path.join(images_root, "figure_attach_manifest.json")
-    log: dict[str, dict] = (
-        json.load(open(manifest, encoding="utf-8"))
-        if (chapters and os.path.isfile(manifest))
-        else {}
-    )
-
-    for key, paths in by_key.items():
-        texts = {p: open(p, encoding="utf-8").read() for p in paths}
-        needed_ordered: list[str] = []
-        seen: set[str] = set()
-        for p in paths:
-            for n in prose_fig_nums(texts[p]):
-                if n not in seen:
-                    seen.add(n)
-                    needed_ordered.append(n)
-        if not needed_ordered:
-            continue
-
-        page_range = find_chapter_page_range(doc, key)
-        if page_range is None:
-            print(f"WARN: No TOC match for {key}; skip")
-            log[key] = {"error": "no_toc_match", "needed": needed_ordered}
-            continue
-
-        start, end = page_range
-        end = min(end, page_limit)
-        caps = collect_figure_captions(doc, start, end)
-        wider = collect_figure_captions(doc, max(0, start - 3), min(page_limit, end + 5))
-        used: set[int] = set()
-        out_dir = os.path.join(images_root, key)
-        os.makedirs(out_dir, exist_ok=True)
-
-        fig_files: dict[str, str] = {}
-        for num in needed_ordered:
-            existing = None
-            for ext in ("png", "jpeg", "jpg", "jpx"):
-                cand = os.path.join(out_dir, f"fig_{num}.{ext}")
-                if os.path.isfile(cand):
-                    existing = cand
-                    break
-
-            hit = caps.get(num) or wider.get(num)
-            if hit is None and num.isdigit():
-                hit = caps.get(str(int(num))) or wider.get(str(int(num)))
-            if hit is None:
-                if existing:
-                    fig_files[num] = existing
-                    print(f"WARN: {key}: FIGURE {num} reuse {os.path.basename(existing)}")
-                else:
-                    print(f"WARN: {key}: FIGURE {num} not found (pages {start+1}-{end})")
+        md_files = sorted(glob.glob(os.path.join(chunks_dir, "*.md")))
+        by_key: dict[str, list[str]] = {}
+        for path in md_files:
+            key = chapter_key_from_chunk(os.path.basename(path))
+            if chapters and key not in chapters:
                 continue
-            pno, cap = hit
-            written = save_figure_for_caption(
-                doc, pno, cap, os.path.join(out_dir, f"fig_{num}"), used
+            by_key.setdefault(key, []).append(path)
+
+        manifest = os.path.join(images_root, "figure_attach_manifest.json")
+        if chapters and os.path.isfile(manifest):
+            with open(manifest, encoding="utf-8") as fh:
+                log: dict[str, dict] = json.load(fh)
+        else:
+            log = {}
+
+        for key, paths in by_key.items():
+            texts: dict[str, str] = {}
+            for p in paths:
+                with open(p, encoding="utf-8") as fh:
+                    texts[p] = fh.read()
+            needed_ordered: list[str] = []
+            seen: set[str] = set()
+            for p in paths:
+                for n in prose_fig_nums(texts[p]):
+                    if n not in seen:
+                        seen.add(n)
+                        needed_ordered.append(n)
+            if not needed_ordered:
+                continue
+
+            page_range = find_chapter_page_range(doc, key, toc=toc)
+            if page_range is None:
+                print(f"WARN: No TOC match for {key}; skip")
+                log[key] = {"error": "no_toc_match", "needed": needed_ordered}
+                continue
+
+            start, end = page_range
+            end = min(end, page_limit)
+            caps = collect_figure_captions(doc, start, end, page_caps_cache=page_caps_cache)
+            missing_in_caps = any(
+                (n not in caps) and not (n.isdigit() and str(int(n)) in caps)
+                for n in needed_ordered
             )
-            fig_files[num] = written
-
-        for path in paths:
-            local_nums = prose_fig_nums(texts[path])
-            existing_caps = extract_existing_captions(texts[path])
-            cleaned = strip_all_figure_artifacts(texts[path])
-            local_files = {n: fig_files[n] for n in local_nums if n in fig_files}
-            new_text = insert_figures(cleaned, key, local_files, local_nums, existing_caps)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(new_text)
-            print(
-                f"OK: {os.path.basename(path)} -> {len(local_files)}/{len(local_nums)} "
-                f"figure(s) [{', '.join(local_nums[:12])}{'…' if len(local_nums) > 12 else ''}]"
+            wider = (
+                collect_figure_captions(
+                    doc,
+                    max(0, start - 3),
+                    min(page_limit, end + 5),
+                    page_caps_cache=page_caps_cache,
+                )
+                if missing_in_caps
+                else {}
             )
+            used: set[int] = set()
+            out_dir = os.path.join(images_root, key)
+            os.makedirs(out_dir, exist_ok=True)
 
-        log[key] = {
-            "pages": [start + 1, end],
-            "needed": needed_ordered,
-            "attached": {n: os.path.basename(p) for n, p in fig_files.items()},
-        }
+            fig_files: dict[str, str] = {}
+            for num in needed_ordered:
+                existing = None
+                for ext in ("png", "jpeg", "jpg", "jpx"):
+                    cand = os.path.join(out_dir, f"fig_{num}.{ext}")
+                    if os.path.isfile(cand):
+                        existing = cand
+                        break
 
-    doc.close()
+                hit = caps.get(num) or wider.get(num)
+                if hit is None and num.isdigit():
+                    hit = caps.get(str(int(num))) or wider.get(str(int(num)))
+                if hit is None:
+                    if existing:
+                        fig_files[num] = existing
+                        print(f"WARN: {key}: FIGURE {num} reuse {os.path.basename(existing)}")
+                    else:
+                        print(f"WARN: {key}: FIGURE {num} not found (pages {start+1}-{end})")
+                    continue
+                pno, cap = hit
+                written = save_figure_for_caption(
+                    doc, pno, cap, os.path.join(out_dir, f"fig_{num}"), used
+                )
+                fig_files[num] = written
+
+            for path in paths:
+                local_nums = prose_fig_nums(texts[path])
+                existing_caps = extract_existing_captions(texts[path])
+                cleaned = strip_all_figure_artifacts(texts[path])
+                local_files = {n: fig_files[n] for n in local_nums if n in fig_files}
+                new_text = insert_figures(cleaned, key, local_files, local_nums, existing_caps)
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new_text)
+                print(
+                    f"OK: {os.path.basename(path)} -> {len(local_files)}/{len(local_nums)} "
+                    f"figure(s) [{', '.join(local_nums[:12])}{'…' if len(local_nums) > 12 else ''}]"
+                )
+
+            log[key] = {
+                "pages": [start + 1, end],
+                "needed": needed_ordered,
+                "attached": {n: os.path.basename(p) for n, p in fig_files.items()},
+            }
+    finally:
+        _evict_doc_cache(doc)
+        doc.close()
+
     manifest = os.path.join(images_root, "figure_attach_manifest.json")
     with open(manifest, "w", encoding="utf-8") as f:
         json.dump(log, f, indent=2, ensure_ascii=False)
@@ -229,6 +258,7 @@ def main():
     parser.add_argument("--book", required=True)
     parser.add_argument("--pdf", required=True)
     parser.add_argument("--chapters", nargs="*", help="Optional chapter keys to process")
+    parser.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     args = parser.parse_args()
 
     scripts_dir = os.path.dirname(os.path.abspath(__file__))
@@ -236,7 +266,13 @@ def main():
     if not os.path.exists(args.pdf):
         print(f"ERROR: PDF not found: {args.pdf}")
         sys.exit(1)
-    process_book(args.book, args.pdf, repo_root, set(args.chapters) if args.chapters else None)
+    process_book(
+        args.book,
+        args.pdf,
+        repo_root,
+        set(args.chapters) if args.chapters else None,
+        use_cache=not args.no_cache,
+    )
 
 
 if __name__ == "__main__":

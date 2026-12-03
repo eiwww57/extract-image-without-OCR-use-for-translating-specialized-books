@@ -8,6 +8,10 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 
+_WS_RE = re.compile(r"\s+")
+_MULTI_NL_RE = re.compile(r"\n{3,}")
+
+
 class HtmlToMarkdownParser(HTMLParser):
     def __init__(self, image_map: dict[str, str] | None = None, base_dir: str = ""):
         super().__init__()
@@ -80,12 +84,12 @@ class HtmlToMarkdownParser(HTMLParser):
         if self.in_pre:
             self.output.append(data)
         else:
-            cleaned = re.sub(r"\s+", " ", data)
+            cleaned = _WS_RE.sub(" ", data)
             self.output.append(cleaned)
 
     def get_markdown(self):
         raw = "".join(self.output)
-        raw = re.sub(r"\n{3,}", "\n\n", raw)
+        raw = _MULTI_NL_RE.sub("\n\n", raw)
         return raw.strip()
 
 

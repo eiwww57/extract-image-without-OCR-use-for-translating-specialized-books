@@ -6,6 +6,7 @@ Uses Pillow + NumPy. Typical flow: obstacle-clamped PDF clip → render PNG → 
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import glob
 import os
 import sys
@@ -16,6 +17,7 @@ import numpy as np
 DEFAULT_MARGIN = 24
 DEFAULT_MARGIN_LEFT = 28
 DEFAULT_THRESHOLD = 28
+DEFAULT_PNG_COMPRESS_LEVEL = 6
 MIN_FIGURE_BAND_HEIGHT = 48
 BAND_MERGE_GAP = 24
 PROSE_BAND_MAX_HEIGHT = 72
@@ -24,14 +26,22 @@ PROSE_BAND_MIN_WIDTH_FRAC = 0.55
 
 def _ink_mask(img: Image.Image, threshold: int = DEFAULT_THRESHOLD) -> np.ndarray:
     """Boolean HxW mask: True where pixel differs from corner-estimated background."""
-    rgb = img.convert("RGB")
-    arr = np.asarray(rgb, dtype=np.int16)
+    rgb = img if img.mode == "RGB" else img.convert("RGB")
+    arr = np.asarray(rgb)
     h, w, _ = arr.shape
     corners = np.stack(
         [arr[0, 0], arr[0, w - 1], arr[h - 1, 0], arr[h - 1, w - 1]]
-    )
+    ).astype(np.int16)
     bg = np.median(corners, axis=0).astype(np.int16)
-    diff = np.max(np.abs(arr - bg), axis=2)
+    if (
+        0 < threshold <= 255
+        and bg[0] == 255
+        and bg[1] == 255
+        and bg[2] == 255
+    ):
+        cutoff = 255 - threshold
+        return np.any(arr <= cutoff, axis=2)
+    diff = np.max(np.abs(arr.astype(np.int16) - bg), axis=2)
     return diff >= threshold
 
 
@@ -40,17 +50,19 @@ def _row_bands(rows: np.ndarray, min_gap: int = 12) -> list[tuple[int, int]]:
     idx = np.flatnonzero(rows)
     if idx.size == 0:
         return []
-    bands: list[tuple[int, int]] = []
-    start = int(idx[0])
-    prev = int(idx[0])
-    for i in idx[1:]:
-        i = int(i)
-        if i - prev > min_gap:
-            bands.append((start, prev))
-            start = i
-        prev = i
-    bands.append((start, prev))
-    return bands
+    if idx.size == 1:
+        v = int(idx[0])
+        return [(v, v)]
+    splits = np.flatnonzero(np.diff(idx) > min_gap)
+    if splits.size == 0:
+        return [(int(idx[0]), int(idx[-1]))]
+    starts = np.empty(splits.size + 1, dtype=idx.dtype)
+    ends = np.empty(splits.size + 1, dtype=idx.dtype)
+    starts[0] = idx[0]
+    starts[1:] = idx[splits + 1]
+    ends[:-1] = idx[splits]
+    ends[-1] = idx[-1]
+    return list(zip(starts.tolist(), ends.tolist()))
 
 
 def _band_looks_like_prose(
@@ -129,29 +141,21 @@ def vector_xy_bbox(
     return int(x_idx[0]), int(y0), int(x_idx[-1]), int(y1)
 
 
-def crop_image_file(
-    path: str,
-    out_path: str | None = None,
+def crop_pil_image(
+    img: Image.Image,
     margin: int = DEFAULT_MARGIN,
     threshold: int = DEFAULT_THRESHOLD,
     prefer_bottom_band: bool = True,
     margin_left: int | None = None,
-    write_vectors: bool = False,
-) -> tuple[str, tuple[int, int, int, int] | None]:
-    """Trim whitespace around ink and ensure uniform margin padding.
+) -> tuple[Image.Image, tuple[int, int, int, int] | None]:
+    """In-memory trim whitespace around ink and ensure uniform margin padding.
 
-    ``write_vectors`` is kept as a no-op parameter for caller compatibility.
-    Returns (output_path, content_box_xyxy_exclusive) or (path, None) if no ink.
+    Returns ``(result_image, content_box_xyxy_exclusive)`` or ``(img, None)`` if no ink.
     """
-    _ = write_vectors
-    img = Image.open(path)
     mask = _ink_mask(img, threshold=threshold)
     bbox = vector_xy_bbox(mask, prefer_bottom_band=prefer_bottom_band)
     if bbox is None:
-        dest = out_path or path
-        if out_path and out_path != path:
-            img.save(dest)
-        return dest, None
+        return img, None
 
     x0, y0, x1, y1 = bbox
     m_left_target = DEFAULT_MARGIN_LEFT if margin_left is None else margin_left
@@ -179,19 +183,59 @@ def crop_image_file(
     else:
         canvas = cropped if cropped.mode == "RGB" else cropped.convert("RGB")
 
-    dest = out_path or path
-    ext = os.path.splitext(dest)[1].lower()
-    if ext in (".jpg", ".jpeg"):
-        canvas.save(dest, quality=95)
-    else:
-        canvas.save(dest)
-
     content_box = (
         use_left + need_left,
         use_top + need_top,
         use_left + need_left + (x1 - x0 + 1),
         use_top + need_top + (y1 - y0 + 1),
     )
+    return canvas, content_box
+
+
+def save_image_lossless(
+    img: Image.Image,
+    dest: str,
+    compress_level: int = DEFAULT_PNG_COMPRESS_LEVEL,
+) -> None:
+    ext = os.path.splitext(dest)[1].lower()
+    if ext in (".jpg", ".jpeg"):
+        img.save(dest, quality=95)
+    elif ext == ".png":
+        img.save(dest, format="PNG", compress_level=compress_level)
+    else:
+        img.save(dest)
+
+
+def crop_image_file(
+    path: str,
+    out_path: str | None = None,
+    margin: int = DEFAULT_MARGIN,
+    threshold: int = DEFAULT_THRESHOLD,
+    prefer_bottom_band: bool = True,
+    margin_left: int | None = None,
+    write_vectors: bool = False,
+) -> tuple[str, tuple[int, int, int, int] | None]:
+    """Trim whitespace around ink and ensure uniform margin padding.
+
+    ``write_vectors`` is kept as a no-op parameter for caller compatibility.
+    Returns (output_path, content_box_xyxy_exclusive) or (path, None) if no ink.
+    """
+    _ = write_vectors
+    with Image.open(path) as raw_img:
+        raw_img.load()
+        canvas, content_box = crop_pil_image(
+            raw_img,
+            margin=margin,
+            threshold=threshold,
+            prefer_bottom_band=prefer_bottom_band,
+            margin_left=margin_left,
+        )
+        dest = out_path or path
+        if content_box is None:
+            if out_path and out_path != path:
+                save_image_lossless(raw_img, dest)
+            return dest, None
+        save_image_lossless(canvas, dest)
     return dest, content_box
 
 
@@ -217,20 +261,25 @@ def crop_path_or_dir(
     files = sorted(glob.glob(os.path.join(target, pattern)))
     files += sorted(glob.glob(os.path.join(target, "*", pattern)))
     seen: set[str] = set()
-    results: list[tuple[str, tuple[int, int, int, int] | None]] = []
+    unique_files: list[str] = []
     for f in files:
-        if f in seen:
-            continue
-        seen.add(f)
-        results.append(
-            crop_image_file(
-                f,
-                margin=margin,
-                threshold=threshold,
-                prefer_bottom_band=prefer_bottom_band,
-            )
+        if f not in seen:
+            seen.add(f)
+            unique_files.append(f)
+
+    def _run_one(f: str) -> tuple[str, tuple[int, int, int, int] | None]:
+        return crop_image_file(
+            f,
+            margin=margin,
+            threshold=threshold,
+            prefer_bottom_band=prefer_bottom_band,
         )
-    return results
+
+    if len(unique_files) >= 4:
+        max_w = min(8, os.cpu_count() or 4, len(unique_files))
+        with ThreadPoolExecutor(max_workers=max_w) as pool:
+            return list(pool.map(_run_one, unique_files))
+    return [_run_one(f) for f in unique_files]
 
 
 def main() -> None:

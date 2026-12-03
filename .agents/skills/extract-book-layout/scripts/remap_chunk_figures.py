@@ -28,6 +28,7 @@ import pymupdf
 
 # Reuse caption-clip helpers when embedded raster is missing (vector figures).
 from caption_clip_figure_extractor import (
+    _evict_doc_cache,
     _pick_caption,
     _caption_rects,
     _union_drawing_bbox,
@@ -36,6 +37,12 @@ from caption_clip_figure_extractor import (
     content_page_limit,
     find_figure_captions_on_page,
     fig_id as make_fig_id,
+)
+from extract_perf import (
+    DEFAULT_PNG_COMPRESS_LEVEL,
+    LayoutCache,
+    attach_doc_layout_cache,
+    polish_raster_bytes_and_save,
 )
 
 # Accept both ../images/fig_N.ext and ../images/<chapter_key>/fig_N.ext
@@ -62,9 +69,13 @@ def slug_tokens(key: str) -> list[str]:
     return [p.lower() for p in parts if p]
 
 
-def find_chapter_page_range(doc: pymupdf.Document, key: str) -> tuple[int, int] | None:
+def find_chapter_page_range(
+    doc: pymupdf.Document,
+    key: str,
+    toc: list | None = None,
+) -> tuple[int, int] | None:
     """Best-effort TOC match: return (start, end) 0-based exclusive end."""
-    toc = doc.get_toc() or []
+    toc = (doc.get_toc() or []) if toc is None else toc
     tokens = slug_tokens(key)
     if not tokens:
         return None
@@ -108,7 +119,12 @@ def find_chapter_page_range(doc: pymupdf.Document, key: str) -> tuple[int, int] 
     return start, end
 
 
-def collect_figure_captions(doc: pymupdf.Document, start: int, end: int) -> dict[str, tuple[int, pymupdf.Rect]]:
+def collect_figure_captions(
+    doc: pymupdf.Document,
+    start: int,
+    end: int,
+    page_caps_cache: dict[int, dict[str, pymupdf.Rect]] | None = None,
+) -> dict[str, tuple[int, pymupdf.Rect]]:
     """Map local figure id string -> (page_index, caption_rect), first occurrence.
 
     Uses Stewart-safe caption detection (MyriadPro-Bold FIGURE \\x03N), not inline
@@ -116,8 +132,13 @@ def collect_figure_captions(doc: pymupdf.Document, start: int, end: int) -> dict
     """
     found: dict[str, tuple[int, pymupdf.Rect]] = {}
     for pno in range(start, end):
-        page = doc[pno]
-        for fid, cap in find_figure_captions_on_page(page).items():
+        if page_caps_cache is not None and pno in page_caps_cache:
+            page_caps = page_caps_cache[pno]
+        else:
+            page_caps = find_figure_captions_on_page(doc[pno])
+            if page_caps_cache is not None:
+                page_caps_cache[pno] = page_caps
+        for fid, cap in page_caps.items():
             local = fid.replace(".", "_")
             if local in found:
                 continue
@@ -149,14 +170,13 @@ def save_figure_for_caption(
         data, ext, xref = raster
         used_xrefs.add(xref)
         path = os.path.splitext(out_path)[0] + f".{ext}"
-        with open(path, "wb") as f:
-            f.write(data)
-        try:
-            from vector_bbox_crop import crop_image_file
-
-            crop_image_file(path, margin=10)
-        except Exception:
-            pass
+        polish_raster_bytes_and_save(
+            data,
+            path,
+            margin=10,
+            prefer_bottom_band=True,
+            compress_level=DEFAULT_PNG_COMPRESS_LEVEL,
+        )
         return path
 
     # Band fallback (generous; vector_bbox_crop trims via _render_clip)
@@ -186,7 +206,13 @@ def rewrite_md_links(text: str, chapter_key: str, available: dict[str, str]) -> 
     return new_text, n
 
 
-def process_book(book: str, pdf_path: str, repo_root: str, dry_run: bool = False) -> None:
+def process_book(
+    book: str,
+    pdf_path: str,
+    repo_root: str,
+    dry_run: bool = False,
+    use_cache: bool = True,
+) -> None:
     chunks_dir = os.path.join(repo_root, "output", book, "chunks")
     images_root = os.path.join(repo_root, "output", book, "images")
     if not os.path.isdir(chunks_dir):
@@ -194,82 +220,88 @@ def process_book(book: str, pdf_path: str, repo_root: str, dry_run: bool = False
         sys.exit(1)
 
     doc = pymupdf.open(pdf_path)
-    page_limit = content_page_limit(doc)
+    try:
+        attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+        page_limit = content_page_limit(doc, use_cache=use_cache)
+        toc = doc.get_toc() or []
+        page_caps_cache: dict[int, dict[str, pymupdf.Rect]] = {}
 
-    md_files = sorted(glob.glob(os.path.join(chunks_dir, "*.md")))
-    mapping_log: dict[str, dict] = {}
-    total_links = 0
-    total_written = 0
+        md_files = sorted(glob.glob(os.path.join(chunks_dir, "*.md")))
+        mapping_log: dict[str, dict] = {}
+        total_links = 0
+        total_written = 0
 
-    # Group by chapter key so p01/p02 share the same figure folder
-    by_key: dict[str, list[str]] = {}
-    for path in md_files:
-        key = chapter_key_from_chunk(os.path.basename(path))
-        by_key.setdefault(key, []).append(path)
+        # Group by chapter key so p01/p02 share the same figure folder
+        by_key: dict[str, list[str]] = {}
+        for path in md_files:
+            key = chapter_key_from_chunk(os.path.basename(path))
+            by_key.setdefault(key, []).append(path)
 
-    for key, paths in by_key.items():
-        # Collect needed fig numbers from all parts
-        needed: set[str] = set()
-        texts: dict[str, str] = {}
-        for path in paths:
-            text = open(path, encoding="utf-8").read()
-            texts[path] = text
-            for m in IMG_LINK_RE.finditer(text):
-                needed.add(m.group(5))
+        for key, paths in by_key.items():
+            # Collect needed fig numbers from all parts
+            needed: set[str] = set()
+            texts: dict[str, str] = {}
+            for path in paths:
+                with open(path, encoding="utf-8") as fh:
+                    text = fh.read()
+                texts[path] = text
+                for m in IMG_LINK_RE.finditer(text):
+                    needed.add(m.group(5))
 
-        if not needed:
-            continue
-
-        page_range = find_chapter_page_range(doc, key)
-        if page_range is None:
-            print(f"WARN: No TOC match for '{key}', skip figure extract (links unchanged)")
-            mapping_log[key] = {"error": "no_toc_match", "needed": sorted(needed)}
-            continue
-
-        start, end = page_range
-        end = min(end, page_limit)
-        caps = collect_figure_captions(doc, start, end)
-        used_xrefs: set[int] = set()
-        available: dict[str, str] = {}  # fig num -> relative file under images/
-
-        out_dir = os.path.join(images_root, key)
-        if not dry_run:
-            os.makedirs(out_dir, exist_ok=True)
-
-        for num in sorted(needed, key=lambda x: int(x.split("_")[0]) if x.split("_")[0].isdigit() else 0):
-            # Match caption: prefer exact, then plain digit
-            hit = caps.get(num) or caps.get(num.replace("_", "."))
-            if hit is None and num.isdigit():
-                # try leading zeros stripped already
-                hit = caps.get(str(int(num)))
-            if hit is None:
-                print(f"WARN: {key}: FIGURE {num} not found on pages {start+1}-{end}")
+            if not needed:
                 continue
-            pno, cap = hit
-            dest_base = os.path.join(out_dir, f"fig_{num}")
-            if dry_run:
-                available[num] = f"{key}/fig_{num}.png"
+
+            page_range = find_chapter_page_range(doc, key, toc=toc)
+            if page_range is None:
+                print(f"WARN: No TOC match for '{key}', skip figure extract (links unchanged)")
+                mapping_log[key] = {"error": "no_toc_match", "needed": sorted(needed)}
                 continue
-            written = save_figure_for_caption(doc, pno, cap, dest_base, used_xrefs)
-            rel = f"{key}/{os.path.basename(written)}"
-            available[num] = rel
-            total_written += 1
 
-        for path in paths:
-            new_text, n = rewrite_md_links(texts[path], key, available)
-            total_links += n
-            if not dry_run and new_text != texts[path]:
-                with open(path, "w", encoding="utf-8") as f:
-                    f.write(new_text)
+            start, end = page_range
+            end = min(end, page_limit)
+            caps = collect_figure_captions(doc, start, end, page_caps_cache=page_caps_cache)
+            used_xrefs: set[int] = set()
+            available: dict[str, str] = {}  # fig num -> relative file under images/
 
-        mapping_log[key] = {
-            "pages": [start + 1, end],
-            "needed": sorted(needed),
-            "mapped": available,
-        }
-        print(f"OK: {key}: mapped {len(available)}/{len(needed)} figure(s) (pages {start+1}-{end})")
+            out_dir = os.path.join(images_root, key)
+            if not dry_run:
+                os.makedirs(out_dir, exist_ok=True)
 
-    doc.close()
+            for num in sorted(needed, key=lambda x: int(x.split("_")[0]) if x.split("_")[0].isdigit() else 0):
+                # Match caption: prefer exact, then plain digit
+                hit = caps.get(num) or caps.get(num.replace("_", "."))
+                if hit is None and num.isdigit():
+                    # try leading zeros stripped already
+                    hit = caps.get(str(int(num)))
+                if hit is None:
+                    print(f"WARN: {key}: FIGURE {num} not found on pages {start+1}-{end}")
+                    continue
+                pno, cap = hit
+                dest_base = os.path.join(out_dir, f"fig_{num}")
+                if dry_run:
+                    available[num] = f"{key}/fig_{num}.png"
+                    continue
+                written = save_figure_for_caption(doc, pno, cap, dest_base, used_xrefs)
+                rel = f"{key}/{os.path.basename(written)}"
+                available[num] = rel
+                total_written += 1
+
+            for path in paths:
+                new_text, n = rewrite_md_links(texts[path], key, available)
+                total_links += n
+                if not dry_run and new_text != texts[path]:
+                    with open(path, "w", encoding="utf-8") as f:
+                        f.write(new_text)
+
+            mapping_log[key] = {
+                "pages": [start + 1, end],
+                "needed": sorted(needed),
+                "mapped": available,
+            }
+            print(f"OK: {key}: mapped {len(available)}/{len(needed)} figure(s) (pages {start+1}-{end})")
+    finally:
+        _evict_doc_cache(doc)
+        doc.close()
 
     manifest = os.path.join(images_root, "figure_remap_manifest.json")
     if not dry_run:
@@ -285,6 +317,7 @@ def main():
     parser.add_argument("--book", required=True)
     parser.add_argument("--pdf", required=True)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     args = parser.parse_args()
 
     scripts_dir = os.path.dirname(os.path.abspath(__file__))
@@ -293,7 +326,7 @@ def main():
         print(f"ERROR: PDF not found: {args.pdf}")
         sys.exit(1)
 
-    process_book(args.book, args.pdf, repo_root, dry_run=args.dry_run)
+    process_book(args.book, args.pdf, repo_root, dry_run=args.dry_run, use_cache=not args.no_cache)
 
 
 if __name__ == "__main__":

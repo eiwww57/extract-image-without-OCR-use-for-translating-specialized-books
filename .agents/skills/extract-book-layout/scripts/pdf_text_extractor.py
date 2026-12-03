@@ -5,11 +5,24 @@ import sys
 
 import pymupdf
 
+from extract_perf import get_worker_doc, resolve_workers, run_page_tasks
+
+_RE_SLUG_CLEAN = re.compile(r"[^\w\s-]", flags=re.ASCII)
+_RE_SLUG_SEP = re.compile(r"[-\s]+")
+_RE_HDR_NUM = re.compile(r"^(?:\d+|[ivxlcdm]+)$", re.IGNORECASE)
+_RE_HDR_PIPE_L = re.compile(r"^(?:\d+|[ivxlcdm]+)\s*\|\s*.+$", re.IGNORECASE)
+_RE_HDR_PIPE_R = re.compile(r"^.+?\s*\|\s*(?:\d+|[ivxlcdm]+)$", re.IGNORECASE)
+_RE_HDR_CH = re.compile(r"^(?:\d+\s+)?(?:CHAPTER\s+\d+|SECTION\s+\d+(?:\.\d+)?)\b.*$")
+_RE_MULTI_WS = re.compile(r"\s{2,}")
+_RE_FIG_CAP = re.compile(r"^Figure\s+(?:\d+|I+)-\d+\.")
+_RE_BULLET = re.compile(r"^[•☐]\s*")
+_RE_HEADING = re.compile(r"^(?:CHAPTER\s+\d+|PART\s+[IVX]+|Preface|Index)\b")
+
 
 def slugify(title: str, max_len: int = 48) -> str:
     """Convert chapter title into a safe ASCII filename slug."""
-    cleaned = re.sub(r"[^\w\s-]", "", title, flags=re.ASCII)
-    cleaned = re.sub(r"[-\s]+", "_", cleaned.strip())
+    cleaned = _RE_SLUG_CLEAN.sub("", title)
+    cleaned = _RE_SLUG_SEP.sub("_", cleaned.strip())
     return cleaned[:max_len].strip("_") or "Section"
 
 
@@ -18,13 +31,13 @@ def is_running_header_or_footer(line: str) -> bool:
     s = line.strip()
     if not s:
         return False
-    if re.match(r"^(?:\d+|[ivxlcdm]+)$", s, re.IGNORECASE):
+    if _RE_HDR_NUM.match(s):
         return True
-    if re.match(r"^(?:\d+|[ivxlcdm]+)\s*\|\s*.+$", s, re.IGNORECASE):
+    if _RE_HDR_PIPE_L.match(s):
         return True
-    if re.match(r"^.+?\s*\|\s*(?:\d+|[ivxlcdm]+)$", s, re.IGNORECASE):
+    if _RE_HDR_PIPE_R.match(s):
         return True
-    if re.match(r"^(?:\d+\s+)?(?:CHAPTER\s+\d+|SECTION\s+\d+(?:\.\d+)?)\b.*$", s):
+    if _RE_HDR_CH.match(s):
         return True
     return False
 
@@ -129,9 +142,9 @@ def clean_page_text(raw_text: str, filter_headers: bool = True) -> str:
     def flush_buf():
         if buf:
             text = " ".join(buf)
-            text = re.sub(r"\s{2,}", " ", text).strip()
+            text = _RE_MULTI_WS.sub(" ", text).strip()
             if text:
-                if re.match(r"^Figure\s+(?:\d+|I+)-\d+\.", text):
+                if _RE_FIG_CAP.match(text):
                     text = f"*{text}*"
                 paragraphs.append(text)
             buf.clear()
@@ -143,10 +156,10 @@ def clean_page_text(raw_text: str, filter_headers: bool = True) -> str:
             continue
         if stripped.startswith("•") or stripped.startswith("☐"):
             flush_buf()
-            item = re.sub(r"^[•☐]\s*", "- ", stripped)
+            item = _RE_BULLET.sub("- ", stripped)
             buf.append(item)
             continue
-        if re.match(r"^(?:CHAPTER\s+\d+|PART\s+[IVX]+|Preface|Index)\b", stripped):
+        if _RE_HEADING.match(stripped):
             flush_buf()
             paragraphs.append(f"# {stripped}")
             continue
@@ -217,42 +230,80 @@ def get_chapter_ranges_fallback(doc: pymupdf.Document) -> list[tuple[str, int, i
     return ranges
 
 
-def extract_pdf_text(pdf_path: str, out_dir: str, skip_front_matter: bool = True) -> list[str]:
+def _extract_text_pages_worker(args: tuple) -> list[tuple[int, str]]:
+    pdf_path, page_indices = args
+    doc = get_worker_doc(pdf_path)
+    return [(pno, extract_page_raw_text(doc[pno])) for pno in page_indices]
+
+
+def extract_pdf_text(
+    pdf_path: str,
+    out_dir: str,
+    skip_front_matter: bool = True,
+    workers: int | None = None,
+) -> list[str]:
     """Extract PDF chapters to Markdown files in out_dir and return created file paths."""
     doc = pymupdf.open(pdf_path)
-    os.makedirs(out_dir, exist_ok=True)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
 
-    ranges = get_chapter_ranges_from_toc(doc)
-    if not ranges:
-        ranges = get_chapter_ranges_fallback(doc)
+        ranges = get_chapter_ranges_from_toc(doc)
+        if not ranges:
+            ranges = get_chapter_ranges_fallback(doc)
 
-    created_files: list[str] = []
-    idx = 0
-    for title, start_p, end_p in ranges:
-        lower_t = title.lower()
-        if skip_front_matter and any(
-            k in lower_t for k in ("cover", "copyright", "table of contents", "colophon")
-        ):
-            continue
+        active_ranges: list[tuple[str, int, int]] = []
+        for title, start_p, end_p in ranges:
+            lower_t = title.lower()
+            if skip_front_matter and any(
+                k in lower_t for k in ("cover", "copyright", "table of contents", "colophon")
+            ):
+                continue
+            active_ranges.append((title, start_p, end_p))
 
-        page_chunks = []
-        for pno in range(start_p, end_p):
-            cleaned = extract_page_raw_text(doc[pno])
-            if cleaned:
-                page_chunks.append(cleaned)
+        needed_pages = sorted(
+            {pno for _, sp, ep in active_ranges for pno in range(sp, ep)}
+        )
+        eff_workers = resolve_workers(len(needed_pages), workers=workers)
+        page_texts: dict[int, str] = {}
+        if eff_workers <= 1 or len(needed_pages) <= 1:
+            for pno in needed_pages:
+                page_texts[pno] = extract_page_raw_text(doc[pno])
+        else:
+            n_chunks = min(len(needed_pages), eff_workers * 2)
+            base, rem = divmod(len(needed_pages), n_chunks)
+            task_args: list[tuple] = []
+            cur = 0
+            for i in range(n_chunks):
+                sz = base + (1 if i < rem else 0)
+                task_args.append((pdf_path, needed_pages[cur : cur + sz]))
+                cur += sz
+            for batch in run_page_tasks(task_args, _extract_text_pages_worker, workers=eff_workers):
+                for pno, txt in batch:
+                    page_texts[pno] = txt
 
-        body = "\n\n".join(page_chunks).strip()
-        if len(body) < 80:
-            continue
+        created_files: list[str] = []
+        idx = 0
+        for title, start_p, end_p in active_ranges:
+            page_chunks = [
+                page_texts[pno]
+                for pno in range(start_p, end_p)
+                if page_texts.get(pno)
+            ]
 
-        fname = f"{idx:02d}_{slugify(title)}.md"
-        out_path = os.path.join(out_dir, fname)
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(f"# {title}\n\n{body}\n")
-        created_files.append(out_path)
-        idx += 1
+            body = "\n\n".join(page_chunks).strip()
+            if len(body) < 80:
+                continue
 
-    return created_files
+            fname = f"{idx:02d}_{slugify(title)}.md"
+            out_path = os.path.join(out_dir, fname)
+            with open(out_path, "w", encoding="utf-8") as f:
+                f.write(f"# {title}\n\n{body}\n")
+            created_files.append(out_path)
+            idx += 1
+
+        return created_files
+    finally:
+        doc.close()
 
 
 def main():
@@ -264,6 +315,11 @@ def main():
         action="store_true",
         help="Include Cover, Copyright, Table of Contents, and Colophon sections",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Parallel worker processes (default: auto, 1 below 12 pages)",
+    )
     args = parser.parse_args()
 
     if not os.path.exists(args.pdf_path):
@@ -274,6 +330,7 @@ def main():
         args.pdf_path,
         args.out_dir,
         skip_front_matter=not args.include_front_matter,
+        workers=args.workers,
     )
     print(f"OK: Extracted {len(files)} chapter file(s) to '{args.out_dir}/'")
 

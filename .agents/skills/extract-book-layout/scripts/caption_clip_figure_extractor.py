@@ -17,6 +17,19 @@ import sys
 
 import pymupdf
 
+from extract_perf import (
+    DEFAULT_PNG_COMPRESS_LEVEL,
+    LayoutCache,
+    attach_doc_layout_cache,
+    evict_doc_context_cache,
+    get_page_context,
+    get_worker_doc,
+    polish_raster_bytes_and_save,
+    render_and_polish_png,
+    resolve_workers,
+    run_page_tasks,
+)
+
 
 CAPTION_RE = re.compile(
     r"(?i)\b(?:FIGURE|Figure)\s+(\d+(?:\.\d+)?)(?:-(\d+))?(?:\s*[\.:])?",
@@ -25,17 +38,36 @@ CAPTION_RE = re.compile(
 APPEND_TAIL_MARKER = re.compile(r"First published in July 2021", re.IGNORECASE)
 
 
-def content_page_limit(doc: pymupdf.Document) -> int:
+def content_page_limit(doc: pymupdf.Document, use_cache: bool = True) -> int:
     """Return exclusive end page index (skip appended foreign PDF tail / Index)."""
+    doc_name = getattr(doc, "name", "") or ""
+    cache = LayoutCache(doc_name, enabled=use_cache) if doc_name else None
+    if cache is not None:
+        cached_limit = cache.get_content_limit()
+        if cached_limit is not None and 0 < cached_limit <= len(doc):
+            return cached_limit
+
+    limit = len(doc)
+    found_tail = False
     for pno in range(len(doc) - 1, max(0, len(doc) // 3), -1):
-        if APPEND_TAIL_MARKER.search(doc[pno].get_text("text") or ""):
-            return pno
-    toc = doc.get_toc()
-    if toc:
-        starts = [max(0, page - 1) for _, title, page in toc if re.match(r"(?i)^index\b", title.strip())]
-        if starts:
-            return starts[0]
-    return len(doc)
+        if APPEND_TAIL_MARKER.search(doc[pno].get_text("text", flags=0) or ""):
+            limit = pno
+            found_tail = True
+            break
+    if not found_tail:
+        toc = doc.get_toc()
+        if toc:
+            starts = [
+                max(0, page - 1)
+                for _, title, page in toc
+                if re.match(r"(?i)^index\b", title.strip())
+            ]
+            if starts:
+                limit = starts[0]
+
+    if cache is not None:
+        cache.set_content_limit(limit)
+    return limit
 
 
 def fig_id(ch: str, sub: str | None) -> str:
@@ -70,9 +102,14 @@ def _caption_quality(fonts: str, norm: str, bbox: tuple, page_width: float) -> t
 
 def find_figure_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
     """Map fig id -> caption rect for real FIGURE labels (not inline references)."""
+    ctx = get_page_context(page)
+    cached = ctx.get_extra("fig_captions")
+    if cached is not None:
+        return cached
+
     found: dict[str, tuple[tuple, pymupdf.Rect]] = {}
     page_w = page.rect.width
-    for block in page.get_text("dict").get("blocks", []):
+    for block in ctx.text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -104,7 +141,9 @@ def find_figure_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
             rect = pymupdf.Rect(line["bbox"])
             if fid not in found or quality > found[fid][0]:
                 found[fid] = (quality, rect)
-    return {fid: rect for fid, (_, rect) in found.items()}
+    result = {fid: rect for fid, (_, rect) in found.items()}
+    ctx.set_extra("fig_captions", result)
+    return result
 
 
 def _caption_rects(page: pymupdf.Page, fid: str) -> list[pymupdf.Rect]:
@@ -151,6 +190,8 @@ def _cluster_rects(rects: list[pymupdf.Rect], gap: float = 18.0) -> list[list[py
 
 # After ")" there is often a space (not a word-boundary), so do not use \b.
 _PANEL_LABEL_RE = re.compile(r"(?i)^\([a-d]\)(?=\s|$|[A-Za-z“\"])")
+_EXERCISE_PROSE_RE = re.compile(r"^(?:\d+(?:[-–]\d+)?\.\s+\S|\([a-h]\)\s+f\s*['′9])", re.I)
+_EXERCISE_NUM_ONLY_RE = re.compile(r"^\d+\.\s*$")
 
 
 def _is_panel_label_line(raw: str, rect: pymupdf.Rect) -> bool:
@@ -167,21 +208,23 @@ def _is_panel_label_line(raw: str, rect: pymupdf.Rect) -> bool:
 
 
 def _is_callout_frame(item: dict) -> bool:
-    """Tip/callout boxes: large stroked red rectangles, not figure artwork."""
+    """Tip/callout boxes: large stroked red or green rectangles, not figure artwork."""
     r = item.get("rect")
     if not r:
         return False
     rr = pymupdf.Rect(r)
-    if rr.width < 140 or rr.height < 36:
+    if rr.width < 120 or rr.height < 36:
         return False
-    # Filled shapes are usually artwork; tip boxes are stroke-only.
+    # Filled shapes are handled separately from stroke-only callout frames.
     if item.get("fill"):
         return False
     color = item.get("color")
     if not color or len(color) < 3:
         return False
     red, green, blue = float(color[0]), float(color[1]), float(color[2])
-    if not (red > 0.7 and green < 0.45 and blue < 0.45):
+    is_red = red > 0.7 and green < 0.45 and blue < 0.45
+    is_green = green > 0.45 and red < 0.35 and blue < 0.45
+    if not (is_red or is_green):
         return False
     ops = [op[0] for op in (item.get("items") or [])]
     if "c" in ops or "qu" in ops:
@@ -191,10 +234,34 @@ def _is_callout_frame(item: dict) -> bool:
     return len(ops) >= 4 and all(op == "l" for op in ops)
 
 
+def _is_decorative_box_or_bar(item: dict, page_w: float) -> bool:
+    """True for large filled background/PS/banner boxes or thin vertical margin bars."""
+    r = item.get("rect")
+    if not r:
+        return False
+    rr = pymupdf.Rect(r)
+    if item.get("fill"):
+        ops = [op[0] for op in (item.get("items") or [])]
+        is_rect_like = ("re" in ops) or (len(ops) >= 4 and all(op == "l" for op in ops))
+        if is_rect_like:
+            # Large tinted background panel (e.g. PS box, section header banner, theorem/bio box)
+            if rr.width >= 120.0 and rr.height >= 28.0:
+                return True
+            # Thin vertical margin bar (e.g. blue bar beside Problems Plus boxes)
+            if rr.width <= 16.0 and rr.height >= 48.0:
+                return True
+    # Wide horizontal decorative rules near section headers
+    if rr.height <= 2.0 and rr.width > page_w * 0.25 and not item.get("fill"):
+        ops = [op[0] for op in (item.get("items") or [])]
+        if ops and all(op == "l" for op in ops):
+            return True
+    return False
+
+
 def _panel_labels_above_caption(page: pymupdf.Page, caption: pymupdf.Rect) -> list[pymupdf.Rect]:
     """Collect (a)/(b)/… labels stacked above a FIGURE caption (multi-panel)."""
     found: list[pymupdf.Rect] = []
-    for block in page.get_text("dict").get("blocks", []):
+    for block in get_page_context(page).text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -284,7 +351,7 @@ def _figure_x_window(
 
 def _rect_has_curves(page: pymupdf.Page, rect: pymupdf.Rect) -> bool:
     """True if rect contains curved graph paths or diagonal segments (i.e. a plot, not a table)."""
-    for item in page.get_drawings() or []:
+    for item in get_page_context(page).drawings:
         r = item.get("rect")
         if not r:
             continue
@@ -304,7 +371,12 @@ def _rect_has_curves(page: pymupdf.Page, rect: pymupdf.Rect) -> bool:
 
 def _rect_has_tabular_rows(page: pymupdf.Page, rect: pymupdf.Rect, min_rows: int = 3) -> bool:
     """True if rect contains >= min_rows horizontally multi-column text rows."""
-    words = page.get_text("words", clip=rect) or []
+    rx0, ry0, rx1, ry1 = rect.x0, rect.y0, rect.x1, rect.y1
+    words = [
+        w
+        for w in get_page_context(page).text_words
+        if w[2] > rx0 and w[0] < rx1 and w[3] > ry0 and w[1] < ry1
+    ]
     if len(words) < min_rows * 2:
         return False
     words_sorted = sorted(words, key=lambda w: (w[1], w[0]))
@@ -324,18 +396,18 @@ def _rect_has_tabular_rows(page: pymupdf.Page, rect: pymupdf.Rect, min_rows: int
 
 def _detect_margin_tables(page: pymupdf.Page) -> list[pymupdf.Rect]:
     """Detect both PyMuPDF grid tables and Stewart-style vertical-border margin tables."""
-    tables: list[pymupdf.Rect] = []
-    try:
-        tabs = page.find_tables()
-        if tabs and tabs.tables:
-            for t in tabs.tables:
-                tables.append(pymupdf.Rect(t.bbox))
-    except Exception:
-        pass
+    ctx = get_page_context(page)
+    cached = ctx.get_extra("margin_tables")
+    if cached is not None:
+        return cached
+
+    tables: list[pymupdf.Rect] = [
+        pymupdf.Rect(t.bbox) for t in ctx.find_tables(extract_cells=False)
+    ]
 
     # Group vertical rule segments (width <= 1.5, height >= 8) by x coordinate
     by_x: dict[float, list[pymupdf.Rect]] = {}
-    for item in page.get_drawings() or []:
+    for item in ctx.drawings:
         r = item.get("rect")
         if not r or _is_callout_frame(item):
             continue
@@ -377,14 +449,32 @@ def _detect_margin_tables(page: pymupdf.Page) -> list[pymupdf.Rect]:
                     used_cols.add(k)
             if not any(t.intersects(t_rect) for t in tables):
                 tables.append(t_rect)
+    ctx.set_extra("margin_tables", tables)
     return tables
+
+
+def _is_bold_heading_line(raw: str, lr: pymupdf.Rect, fonts: str) -> bool:
+    """True for multi-word bold section/margin headings (not math equations or FIGURE captions)."""
+    if len(raw) < 18 or lr.width < 60.0 or "=" in raw:
+        return False
+    if not re.search(r"Bold", fonts, re.I):
+        return False
+    if re.search(r"Semibold", fonts, re.I) and not re.search(r"(?<!Semi)Bold", fonts, re.I):
+        return False
+    alpha_words = re.findall(r"[A-Za-z]{2,}", raw)
+    return len(alpha_words) >= 2
 
 
 def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
     """Build a 2D map of non-figure obstacles: tables, callouts, captions+subtitles, prose."""
+    ctx = get_page_context(page)
+    cached = ctx.get_extra("obstacles")
+    if cached is not None:
+        return cached
+
     tables = _detect_margin_tables(page)
     callouts: list[pymupdf.Rect] = []
-    for item in page.get_drawings() or []:
+    for item in ctx.drawings:
         if _is_callout_frame(item) and item.get("rect"):
             callouts.append(pymupdf.Rect(item["rect"]))
 
@@ -393,7 +483,7 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
     prose: list[pymupdf.Rect] = []
     page_w = page.rect.width
 
-    for block in page.get_text("dict").get("blocks", []):
+    for block in ctx.text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         block_lines = block.get("lines") or []
@@ -446,28 +536,38 @@ def _build_page_obstacles(page: pymupdf.Page) -> dict[str, list[pymupdf.Rect]]:
             if is_subtitle:
                 captions.append(lr)
                 continue
-            # Prose detection: long lines, wide lines, or trailing wrapped lines in a prose block
+            # Prose detection: long lines, wide lines, exercise prompts/numbers, bold headings, or trailing wrapped lines
             is_prose = (
                 len(raw) >= 48
                 or lr.width >= 165
+                or bool(_EXERCISE_PROSE_RE.match(raw))
+                or bool(_EXERCISE_NUM_ONLY_RE.match(raw))
+                or _is_bold_heading_line(raw, lr, fonts)
                 or (block_has_long_prose and len(raw) >= 4 and lr.width >= 18 and not re.search(r"Myriad", fonts, re.I))
                 or (len(raw) >= 28 and lr.width >= 100 and lr.x0 < page_w * 0.65 and not re.search(r"Myriad", fonts, re.I))
             )
             if is_prose:
                 prose.append(lr)
 
-    return {
+    result = {
         "tables": tables,
         "callouts": callouts,
         "captions": captions,
         "prose": prose,
     }
+    ctx.set_extra("obstacles", result)
+    return result
 
 
 def _collect_panel_labels(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
     """Collect valid short (a)-(d) panel sub-caption lines on the page."""
+    ctx = get_page_context(page)
+    cached = ctx.get_extra("panel_labels")
+    if cached is not None:
+        return cached
+
     labels: list[tuple[pymupdf.Rect, str]] = []
-    for block in page.get_text("dict").get("blocks", []):
+    for block in ctx.text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -480,6 +580,7 @@ def _collect_panel_labels(page: pymupdf.Page) -> list[tuple[pymupdf.Rect, str]]:
             lr = pymupdf.Rect(line["bbox"])
             if _is_panel_label_line(raw, lr):
                 labels.append((lr, raw))
+    ctx.set_extra("panel_labels", labels)
     return labels
 
 
@@ -512,7 +613,7 @@ def _drawing_subpath_rects(item: dict, page_rect: pymupdf.Rect) -> list[pymupdf.
     if not op_rects:
         return [rr]
 
-    # Merge contiguous ops (within 3pt) back into connected subpaths
+    # Merge contiguous ops (within 3pt) back into connected subpaths via x0 sweep-line
     n = len(op_rects)
     parent = list(range(n))
 
@@ -522,11 +623,19 @@ def _drawing_subpath_rects(item: dict, page_rect: pymupdf.Rect) -> list[pymupdf.
             i = parent[i]
         return i
 
-    for i in range(n):
+    order = sorted(range(n), key=lambda k: op_rects[k].x0)
+    for ii in range(n):
+        i = order[ii]
         a = op_rects[i]
-        for j in range(i + 1, n):
+        ax1_lim = a.x1 + 3.0
+        ay0_lim = a.y0 - 3.0
+        ay1_lim = a.y1 + 3.0
+        for jj in range(ii + 1, n):
+            j = order[jj]
             b = op_rects[j]
-            if a.x0 - 3.0 <= b.x1 and b.x0 - 3.0 <= a.x1 and a.y0 - 3.0 <= b.y1 and b.y0 - 3.0 <= a.y1:
+            if b.x0 > ax1_lim:
+                break
+            if ay0_lim <= b.y1 and b.y0 <= ay1_lim:
                 ri, rj = find(i), find(j)
                 if ri != rj:
                     parent[rj] = ri
@@ -565,14 +674,15 @@ def _collect_artwork_primitives(
     obstacles: dict[str, list[pymupdf.Rect]],
 ) -> list[pymupdf.Rect]:
     """Extract non-obstacle vector drawings and non-background embedded rasters."""
+    ctx = get_page_context(page)
     page_w = page.rect.width
     page_h = page.rect.height
     tables = obstacles.get("tables", [])
     callouts = obstacles.get("callouts", [])
     prims: list[pymupdf.Rect] = []
 
-    for item in page.get_drawings() or []:
-        if _is_callout_frame(item):
+    for item in ctx.drawings:
+        if _is_callout_frame(item) or _is_decorative_box_or_bar(item, page_w):
             continue
         for sub in _drawing_subpath_rects(item, page.rect):
             rr = _clamp_rect_to_page(sub, page.rect)
@@ -589,7 +699,7 @@ def _collect_artwork_primitives(
                 continue
             prims.append(rr)
 
-    for im in page.get_image_info(xrefs=True) or []:
+    for im in ctx.image_info:
         bbox = im.get("bbox")
         if not bbox:
             continue
@@ -660,16 +770,19 @@ def _cluster_rects_2d(
         if ri != rj:
             parent[rj] = ri
 
-    for i in range(n):
+    order = sorted(range(n), key=lambda k: rects[k].x0)
+    for ii in range(n):
+        i = order[ii]
         a = rects[i]
-        for j in range(i + 1, n):
+        ax1_lim = a.x1 + gap_x
+        ay0_lim = a.y0 - gap_y
+        ay1_lim = a.y1 + gap_y
+        for jj in range(ii + 1, n):
+            j = order[jj]
             b = rects[j]
-            if (
-                a.x0 - gap_x <= b.x1
-                and b.x0 - gap_x <= a.x1
-                and a.y0 - gap_y <= b.y1
-                and b.y0 - gap_y <= a.y1
-            ):
+            if b.x0 > ax1_lim:
+                break
+            if ay0_lim <= b.y1 and b.y0 <= ay1_lim:
                 if not _bridge_blocked_by_obstacles(a, b, blockers):
                     union(i, j)
 
@@ -909,7 +1022,7 @@ def _clamp_to_obstacles(
 def _left_table_border_x(page: pymupdf.Page, art: pymupdf.Rect) -> float | None:
     """Detect a vertical table border line just left of the artwork so labels don't cross into a table."""
     by_x: dict[float, list[pymupdf.Rect]] = {}
-    for item in page.get_drawings() or []:
+    for item in get_page_context(page).drawings:
         r = item.get("rect")
         if not r:
             continue
@@ -957,13 +1070,13 @@ def _expand_for_labels(
     else:
         y1 = max(caption.y0 - 1, art.y1 + 56)
         ox_y_hi = art.y1 + 40
-    for block in page.get_text("dict").get("blocks", []):
+    for block in get_page_context(page).text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
             spans = line.get("spans") or []
             raw = _normalize_caption_text("".join(s.get("text", "") for s in spans))
-            if _CAPTION_START_RE.match(raw):
+            if _CAPTION_START_RE.match(raw) or _EXERCISE_NUM_ONLY_RE.match(raw) or _EXERCISE_PROSE_RE.match(raw):
                 continue
             line_r = pymupdf.Rect(line["bbox"])
             if prose_obstacles and any(line_r.intersects(pr) for pr in prose_obstacles):
@@ -1043,7 +1156,7 @@ def _body_text_below_y0(
 ) -> float:
     """Y0 of the first long body line below the caption in the figure column."""
     limit = page.rect.y1
-    for block in page.get_text("dict").get("blocks", []):
+    for block in get_page_context(page).text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -1071,7 +1184,7 @@ def _stop_before_body_text(
 ) -> pymupdf.Rect:
     """Cut the right edge before a long text line that shares the figure's vertical band."""
     limit = clip.x1
-    for block in page.get_text("dict").get("blocks", []):
+    for block in get_page_context(page).text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -1083,7 +1196,7 @@ def _stop_before_body_text(
             raw = _normalize_caption_text(
                 "".join(s.get("text", "") for s in line.get("spans") or [])
             )
-            if _CAPTION_START_RE.match(raw):
+            if _CAPTION_START_RE.match(raw) or _EXERCISE_NUM_ONLY_RE.match(raw) or _EXERCISE_PROSE_RE.match(raw):
                 continue
             if _is_panel_label_line(raw, r):
                 continue
@@ -1107,6 +1220,7 @@ def _evict_doc_cache(doc: pymupdf.Document) -> None:
     doc_id = id(doc)
     for key in [k for k in _PAGE_CLIPS_CACHE if k[1] == doc_id]:
         _PAGE_CLIPS_CACHE.pop(key, None)
+    evict_doc_context_cache(doc)
 
 
 def _finalize_clip_from_art(
@@ -1127,9 +1241,13 @@ def _finalize_clip_from_art(
         if ov_y <= 0:
             continue
         if other.x1 <= art_rect.x0 + 2.0:
-            sib_x_min = max(sib_x_min, (other.x1 + art_rect.x0) * 0.5)
+            gap = art_rect.x0 - other.x1
+            bound = (other.x1 + art_rect.x0) * 0.5 if gap <= 40.0 else (other.x1 + 6.0)
+            sib_x_min = max(sib_x_min, bound)
         elif other.x0 >= art_rect.x1 - 2.0:
-            sib_x_max = min(sib_x_max, (art_rect.x1 + other.x0) * 0.5)
+            gap = other.x0 - art_rect.x1
+            bound = (art_rect.x1 + other.x0) * 0.5 if gap <= 40.0 else min((art_rect.x1 + other.x0) * 0.5, art_rect.x1 + 24.0)
+            sib_x_max = min(sib_x_max, bound)
 
     u = _expand_for_labels(
         page,
@@ -1187,19 +1305,28 @@ def _compute_page_figure_clips(
     page: pymupdf.Page,
 ) -> dict[str, tuple[pymupdf.Rect, str]]:
     """Compute and cache 2D ray-probed (clip_rect, probe_mode) for all FIGURE captions on page."""
+    ctx = get_page_context(page)
     doc_name = getattr(page.parent, "name", "") or ""
     cache_key = (doc_name, id(page.parent), page.number)
-    if cache_key in _PAGE_CLIPS_CACHE:
-        return _PAGE_CLIPS_CACHE[cache_key]
+    cached_in_ctx = ctx.get_extra("page_clips")
+    if cached_in_ctx is not None and cache_key in _PAGE_CLIPS_CACHE:
+        return cached_in_ctx
 
     captions = find_figure_captions_on_page(page)
     if not captions:
         _PAGE_CLIPS_CACHE[cache_key] = {}
+        ctx.set_extra("page_clips", {})
         return {}
 
     obstacles = _build_page_obstacles(page)
-    prims = _collect_artwork_primitives(page, obstacles)
-    clusters = _cluster_rects_2d(prims, obstacles)
+    prims = ctx.get_extra("art_prims")
+    if prims is None:
+        prims = _collect_artwork_primitives(page, obstacles)
+        ctx.set_extra("art_prims", prims)
+    clusters = ctx.get_extra("art_clusters")
+    if clusters is None:
+        clusters = _cluster_rects_2d(prims, obstacles)
+        ctx.set_extra("art_clusters", clusters)
     panel_labels = _collect_panel_labels(page)
     assigned = _assign_clusters_to_captions(page, captions, clusters, obstacles, panel_labels)
 
@@ -1216,6 +1343,7 @@ def _compute_page_figure_clips(
     if len(_PAGE_CLIPS_CACHE) > 256:
         _PAGE_CLIPS_CACHE.clear()
     _PAGE_CLIPS_CACHE[cache_key] = results
+    ctx.set_extra("page_clips", results)
     return results
 
 
@@ -1226,19 +1354,42 @@ def _extract_unlabeled_vector_clips(
     panel_labels: list[tuple[pymupdf.Rect, str]] | None = None,
 ) -> list[pymupdf.Rect]:
     """Find 2D vector graph clusters on page not claimed by any FIGURE caption or raster."""
+    ctx = get_page_context(page)
+    use_default_obs = obstacles is None
     obs = obstacles if obstacles is not None else _build_page_obstacles(page)
     panels = panel_labels if panel_labels is not None else _collect_panel_labels(page)
-    prims = _collect_artwork_primitives(page, obs)
-    clusters = _cluster_rects_2d(prims, obs)
+
+    if use_default_obs and ctx.get_extra("art_clusters") is not None:
+        clusters = ctx.get_extra("art_clusters")
+    else:
+        prims = _collect_artwork_primitives(page, obs)
+        clusters = _cluster_rects_2d(prims, obs)
+        if use_default_obs:
+            ctx.set_extra("art_prims", prims)
+            ctx.set_extra("art_clusters", clusters)
 
     raster_rects = [
         pymupdf.Rect(im["bbox"])
-        for im in (page.get_image_info(xrefs=True) or [])
+        for im in ctx.image_info
         if im.get("bbox")
         and pymupdf.Rect(im["bbox"]).width < page.rect.width * 0.92
     ]
 
+    axis_rects = [
+        pymupdf.Rect(d["rect"])
+        for d in ctx.drawings
+        if d.get("rect")
+        and not _is_callout_frame(d)
+        and max(
+            float(d["rect"][2]) - float(d["rect"][0]),
+            float(d["rect"][3]) - float(d["rect"][1]),
+        )
+        >= 24.0
+    ]
+
     unclaimed: list[pymupdf.Rect] = []
+    prose_obs = obs.get("prose", [])
+    callout_obs = obs.get("callouts", [])
     for cl in clusters:
         if cl.width < 32.0 or cl.height < 24.0:
             continue
@@ -1246,20 +1397,52 @@ def _extract_unlabeled_vector_clips(
             continue
         if any(cl.intersects(rr) for rr in raster_rects):
             continue
-        # Require at least one curve/diagonal or axis-like drawing inside the cluster
+        if any(cl.intersects(co) for co in callout_obs):
+            continue
+
+        # Reject clusters dominated by inline math radicals or prose (e.g. sqrt(x) inside Example 3)
+        cl_area = max(cl.width * cl.height, 1.0)
+        prose_overlap = sum((cl & pr).get_area() for pr in prose_obs if cl.intersects(pr))
+        if prose_overlap > 0.15 * cl_area:
+            continue
+
+        # Require at least one curve/diagonal OR perpendicular x+y axes (not banner horizontal rules)
         if not _rect_has_curves(page, cl):
-            has_axis = any(
-                (max(pymupdf.Rect(d["rect"]).width, pymupdf.Rect(d["rect"]).height) >= 24.0)
-                and pymupdf.Rect(d["rect"]).intersects(cl)
-                for d in (page.get_drawings() or [])
-                if d.get("rect") and not _is_callout_frame(d)
-            )
-            if not has_axis:
+            has_h_axis = False
+            has_v_axis = False
+            for d in ctx.drawings:
+                dr = d.get("rect")
+                if not dr or _is_callout_frame(d) or _is_decorative_box_or_bar(d, page.rect.width):
+                    continue
+                drr = pymupdf.Rect(dr)
+                if not drr.intersects(cl):
+                    continue
+                if drr.width >= 24.0 and drr.height <= 3.0:
+                    has_h_axis = True
+                elif drr.height >= 24.0 and drr.width <= 3.0:
+                    has_v_axis = True
+            if not (has_h_axis and has_v_axis):
                 continue
+
+        # Reject text-heavy non-graph regions (PS boxes, theorem/bio boxes, section banners)
+        inner_txt = page.get_text("text", clip=cl) or ""
+        if re.search(r"\b(?:Theorem|Exercises|The Derivative as a Function)\b", inner_txt):
+            continue
+        if inner_txt.lstrip().startswith("PS\n") or inner_txt.lstrip().startswith("PS "):
+            continue
         unclaimed.append(cl)
 
     if not unclaimed:
         return []
+
+    # Deduplicate nested/heavily-overlapping clusters (e.g., curves inside their own axes bbox)
+    deduped: list[pymupdf.Rect] = []
+    for cl in sorted(unclaimed, key=lambda r: r.get_area(), reverse=True):
+        cl_area = max(cl.get_area(), 1.0)
+        if any(((cl & kept).get_area() / cl_area) >= 0.80 for kept in deduped):
+            continue
+        deduped.append(cl)
+    unclaimed = deduped
 
     clips: list[pymupdf.Rect] = []
     all_peers = unclaimed + claimed_rects
@@ -1312,11 +1495,13 @@ def _union_drawing_bbox(
     y_top = max(page.rect.y0 + 40, caption.y0 - y_pad)
     y_bot = caption.y0 + y_below_caption
 
+    ctx = get_page_context(page)
+    drawings = ctx.drawings
     # Do not grow upward into a red tip box sitting *above* the figure.
     # Ignore side-margin tip boxes that only overlap the figure vertically.
     callout_ceiling = (panels[0].y0 - 8) if panels else (caption.y0 - 100)
     callout_bottom = None
-    for item in page.get_drawings() or []:
+    for item in drawings:
         if not _is_callout_frame(item):
             continue
         rr = pymupdf.Rect(item["rect"])
@@ -1338,14 +1523,14 @@ def _union_drawing_bbox(
                     and pymupdf.Rect(it["rect"]).y1 <= y_bot
                     and pymupdf.Rect(it["rect"]).x1 >= x_min + 4
                     and pymupdf.Rect(it["rect"]).x0 <= x_max - 4
-                    for it in (page.get_drawings() or [])
+                    for it in drawings
                     if it.get("rect") and not _is_callout_frame(it)
                     and (pymupdf.Rect(it["rect"]).width * pymupdf.Rect(it["rect"]).height >= 120 or max(pymupdf.Rect(it["rect"]).width, pymupdf.Rect(it["rect"]).height) >= 24)
                 )
                 if has_art_below:
                     y_top = max(y_top, pr.y1 + 2)
     bands: list[pymupdf.Rect] = []
-    for item in page.get_drawings() or []:
+    for item in drawings:
         r = item.get("rect")
         if not r:
             continue
@@ -1453,19 +1638,20 @@ def _union_drawing_bbox(
 
 
 def _render_clip(page: pymupdf.Page, clip: pymupdf.Rect, out_path: str, zoom: float = 2.5) -> None:
-    mat = pymupdf.Matrix(zoom, zoom)
-    pix = page.get_pixmap(matrix=mat, clip=clip, alpha=False)
-    pix.save(out_path)
     try:
-        from vector_bbox_crop import DEFAULT_MARGIN, crop_image_file
-        from clipped_text_repair import trim_clipped_body_bands
-
-        # Keep full multi-panel vertical ink span (clip is already obstacle-clamped).
-        crop_image_file(out_path, margin=DEFAULT_MARGIN, prefer_bottom_band=False)
-        trim_clipped_body_bands(out_path, margin=DEFAULT_MARGIN, prefer_bottom_band=False)
+        from vector_bbox_crop import DEFAULT_MARGIN
     except Exception:
-        # Keep rendered file even if trim deps fail
-        pass
+        DEFAULT_MARGIN = 24
+    render_and_polish_png(
+        page,
+        clip,
+        out_path,
+        zoom=zoom,
+        margin=DEFAULT_MARGIN,
+        prefer_bottom_band=False,
+        run_trim_repair=True,
+        compress_level=DEFAULT_PNG_COMPRESS_LEVEL,
+    )
 
 
 def _extract_raster_near_caption(
@@ -1476,7 +1662,7 @@ def _extract_raster_near_caption(
 ) -> tuple[bytes, str, int] | None:
     imgs = [
         im
-        for im in page.get_image_info(xrefs=True)
+        for im in get_page_context(page).image_info
         if im["width"] > 60 and im["height"] > 40 and im["xref"] not in used_xrefs
     ]
     cands = [im for im in imgs if im["bbox"][3] <= caption.y0 + 40]
@@ -1528,6 +1714,182 @@ def _save_debug_overlay(
         tmp_doc.close()
 
 
+def _process_figure_page_batch(args: tuple) -> list[dict]:
+    """Worker entrypoint: process a batch of (pno, owned_caps) deterministically."""
+    (
+        pdf_path,
+        page_jobs,
+        images_dir,
+        zoom,
+        force,
+        debug_overlay,
+        include_unlabeled,
+        use_cache,
+    ) = args
+    doc = get_worker_doc(pdf_path)
+    attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+
+    batch_out: list[dict] = []
+    for pno, cap_tuples in page_jobs:
+        page = doc[pno]
+        ctx = get_page_context(page)
+        page_caps = [(fid, pymupdf.Rect(cb)) for fid, cb in cap_tuples]
+        page_clips = _compute_page_figure_clips(page) if page_caps else {}
+        overlay_items: list[tuple[str, pymupdf.Rect | None, pymupdf.Rect | None, str]] = []
+        claimed_on_page: list[pymupdf.Rect] = []
+        extracted_items: list[tuple[str, str, dict]] = []
+        clip_used_xrefs: list[int] = []
+        pending_fallbacks: list[tuple[str, tuple[float, float, float, float]]] = []
+
+        for fid, caption in sorted(page_caps, key=lambda x: x[1].y0):
+            key = fid.replace(".", "-")
+            fname_png = f"fig_{fid}.png"
+            out_png = os.path.join(images_dir, fname_png)
+
+            probe_mode = "up"
+            clip: pymupdf.Rect | None = None
+            if fid in page_clips:
+                clip, probe_mode = page_clips[fid]
+            else:
+                clip = _union_drawing_bbox(page, caption)
+
+            if clip is not None:
+                claimed_on_page.append(clip)
+                if force or not os.path.exists(out_png):
+                    _render_clip(page, clip, out_png, zoom=zoom)
+                for im in ctx.image_info:
+                    xref = int(im.get("xref") or 0)
+                    ibbox = im.get("bbox")
+                    if xref > 0 and ibbox and pymupdf.Rect(ibbox).intersects(clip):
+                        clip_used_xrefs.append(xref)
+                detail = {
+                    "file": fname_png,
+                    "page": pno + 1,
+                    "caption_bbox": [round(v, 2) for v in caption],
+                    "clip_bbox": [round(v, 2) for v in clip],
+                    "probe": probe_mode,
+                }
+                extracted_items.append((key, fname_png, detail))
+                overlay_items.append((fid, caption, clip, probe_mode))
+            else:
+                pending_fallbacks.append((fid, (caption.x0, caption.y0, caption.x1, caption.y1)))
+
+        if include_unlabeled and not pending_fallbacks:
+            unlabeled_clips = _extract_unlabeled_vector_clips(page, claimed_on_page)
+            for idx, uclip in enumerate(unlabeled_clips, 1):
+                ukey = f"vec_p{pno + 1:04d}_i{idx:03d}"
+                ufname = f"{ukey}.png"
+                uout = os.path.join(images_dir, ufname)
+                if force or not os.path.exists(uout):
+                    _render_clip(page, uclip, uout, zoom=zoom)
+                detail = {
+                    "file": ufname,
+                    "page": pno + 1,
+                    "caption_bbox": None,
+                    "clip_bbox": [round(v, 2) for v in uclip],
+                    "probe": "unlabeled_vector",
+                }
+                extracted_items.append((ukey, ufname, detail))
+                overlay_items.append((ukey, None, uclip, "unlabeled_vector"))
+
+        if debug_overlay and overlay_items and not pending_fallbacks:
+            _save_debug_overlay(
+                page,
+                os.path.join(images_dir, f"debug_p{pno + 1:04d}.png"),
+                overlay_items,
+            )
+
+        batch_out.append(
+            {
+                "pno": pno,
+                "extracted_items": extracted_items,
+                "clip_used_xrefs": clip_used_xrefs,
+                "pending_fallbacks": pending_fallbacks,
+                "claimed_on_page": [(r.x0, r.y0, r.x1, r.y1) for r in claimed_on_page],
+                "overlay_items": [
+                    (
+                        fid,
+                        (cap.x0, cap.y0, cap.x1, cap.y1) if cap is not None else None,
+                        (cl.x0, cl.y0, cl.x1, cl.y1) if cl is not None else None,
+                        prb,
+                    )
+                    for fid, cap, cl, prb in overlay_items
+                ],
+            }
+        )
+    return batch_out
+
+
+def _resolve_caption_fallback(
+    doc: pymupdf.Document,
+    page: pymupdf.Page,
+    pno: int,
+    fid: str,
+    caption: pymupdf.Rect,
+    images_dir: str,
+    zoom: float,
+    force: bool,
+    used_xrefs: set[int],
+    claimed_on_page: list[pymupdf.Rect],
+    extracted: dict[str, str],
+    details_out: dict[str, dict] | None,
+    overlay_items: list[tuple[str, pymupdf.Rect | None, pymupdf.Rect | None, str]],
+) -> None:
+    key = fid.replace(".", "-")
+    fname_png = f"fig_{fid}.png"
+    out_png = os.path.join(images_dir, fname_png)
+
+    raster = _extract_raster_near_caption(doc, page, caption, used_xrefs)
+    if raster is None:
+        band = pymupdf.Rect(
+            max(page.rect.x0 + 10, caption.x0 - 80),
+            max(page.rect.y0 + 20, caption.y0 - 220),
+            min(page.rect.x1 - 10, caption.x1 + 280),
+            caption.y1 + 2,
+        )
+        claimed_on_page.append(band)
+        if force or not os.path.exists(out_png):
+            _render_clip(page, band, out_png, zoom=zoom)
+        extracted[key] = fname_png
+        if details_out is not None:
+            details_out[key] = {
+                "file": fname_png,
+                "page": pno + 1,
+                "caption_bbox": [round(v, 2) for v in caption],
+                "clip_bbox": [round(v, 2) for v in band],
+                "probe": "band_fallback",
+            }
+        overlay_items.append((fid, caption, band, "band_fallback"))
+        return
+
+    data, ext, xref = raster
+    used_xrefs.add(xref)
+    fname = f"fig_{fid}.{ext}"
+    out_path = os.path.join(images_dir, fname)
+    if force or not os.path.exists(out_path):
+        try:
+            from vector_bbox_crop import DEFAULT_MARGIN
+        except Exception:
+            DEFAULT_MARGIN = 24
+        polish_raster_bytes_and_save(
+            data,
+            out_path,
+            margin=DEFAULT_MARGIN,
+            prefer_bottom_band=False,
+            compress_level=DEFAULT_PNG_COMPRESS_LEVEL,
+        )
+    extracted[key] = fname
+    if details_out is not None:
+        details_out[key] = {
+            "file": fname,
+            "page": pno + 1,
+            "caption_bbox": [round(v, 2) for v in caption],
+            "clip_bbox": None,
+            "probe": "raster_fallback",
+        }
+    overlay_items.append((fid, caption, None, "raster_fallback"))
+
+
 def extract_caption_clip_figures(
     pdf_path: str,
     images_dir: str,
@@ -1538,135 +1900,202 @@ def extract_caption_clip_figures(
     debug_overlay: bool = False,
     details_out: dict[str, dict] | None = None,
     include_unlabeled: bool = False,
+    workers: int | None = None,
+    use_cache: bool = True,
 ) -> dict[str, str]:
     doc = pymupdf.open(pdf_path)
     try:
-        end = page_end if page_end is not None else content_page_limit(doc)
+        attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+        end = page_end if page_end is not None else content_page_limit(doc, use_cache=use_cache)
+        end = min(end, len(doc))
         os.makedirs(images_dir, exist_ok=True)
         extracted: dict[str, str] = {}
         used_xrefs: set[int] = set()
 
-        for pno in range(page_start, end):
+        # Pre-scan captions in strict ascending page order to lock first-occurrence ownership
+        seen_fids: set[str] = set()
+        work_jobs: list[tuple[int, list[tuple[str, tuple[float, float, float, float]]]]] = []
+        for pno in range(max(0, page_start), end):
             page = doc[pno]
-            page_caps: list[tuple[str, pymupdf.Rect]] = []
+            owned: list[tuple[str, tuple[float, float, float, float]]] = []
             for fid, cap in find_figure_captions_on_page(page).items():
-                if fid in extracted:
+                if fid in seen_fids:
                     continue
-                page_caps.append((fid, cap))
+                seen_fids.add(fid)
+                owned.append((fid, (cap.x0, cap.y0, cap.x1, cap.y1)))
+            if owned or include_unlabeled:
+                work_jobs.append((pno, owned))
 
-            if not page_caps and not include_unlabeled:
-                continue
+        eff_workers = resolve_workers(len(work_jobs), workers=workers)
+        if eff_workers <= 1 or len(work_jobs) <= 1:
+            for pno, cap_tuples in work_jobs:
+                page = doc[pno]
+                ctx = get_page_context(page)
+                page_caps = [(fid, pymupdf.Rect(cb)) for fid, cb in cap_tuples]
+                page_clips = _compute_page_figure_clips(page) if page_caps else {}
+                overlay_items: list[tuple[str, pymupdf.Rect | None, pymupdf.Rect | None, str]] = []
+                claimed_on_page: list[pymupdf.Rect] = []
 
-            page_clips = _compute_page_figure_clips(page) if page_caps else {}
-            overlay_items: list[tuple[str, pymupdf.Rect | None, pymupdf.Rect | None, str]] = []
-            claimed_on_page: list[pymupdf.Rect] = []
+                for fid, caption in sorted(page_caps, key=lambda x: x[1].y0):
+                    key = fid.replace(".", "-")
+                    fname_png = f"fig_{fid}.png"
+                    out_png = os.path.join(images_dir, fname_png)
 
-            for fid, caption in sorted(page_caps, key=lambda x: x[1].y0):
-                key = fid.replace(".", "-")
-                fname_png = f"fig_{fid}.png"
-                out_png = os.path.join(images_dir, fname_png)
+                    probe_mode = "up"
+                    clip: pymupdf.Rect | None = None
+                    if fid in page_clips:
+                        clip, probe_mode = page_clips[fid]
+                    else:
+                        clip = _union_drawing_bbox(page, caption)
 
-                probe_mode = "up"
-                clip: pymupdf.Rect | None = None
-                if fid in page_clips:
-                    clip, probe_mode = page_clips[fid]
-                else:
-                    clip = _union_drawing_bbox(page, caption)
+                    if clip is not None:
+                        claimed_on_page.append(clip)
+                        if force or not os.path.exists(out_png):
+                            _render_clip(page, clip, out_png, zoom=zoom)
+                        for im in ctx.image_info:
+                            xref = int(im.get("xref") or 0)
+                            ibbox = im.get("bbox")
+                            if xref > 0 and ibbox and pymupdf.Rect(ibbox).intersects(clip):
+                                used_xrefs.add(xref)
+                        extracted[key] = fname_png
+                        if details_out is not None:
+                            details_out[key] = {
+                                "file": fname_png,
+                                "page": pno + 1,
+                                "caption_bbox": [round(v, 2) for v in caption],
+                                "clip_bbox": [round(v, 2) for v in clip],
+                                "probe": probe_mode,
+                            }
+                        overlay_items.append((fid, caption, clip, probe_mode))
+                        continue
 
-                if clip is not None:
-                    claimed_on_page.append(clip)
-                    if force or not os.path.exists(out_png):
-                        _render_clip(page, clip, out_png, zoom=zoom)
-                    for im in page.get_image_info(xrefs=True) or []:
-                        xref = int(im.get("xref") or 0)
-                        ibbox = im.get("bbox")
-                        if xref > 0 and ibbox and pymupdf.Rect(ibbox).intersects(clip):
-                            used_xrefs.add(xref)
-                    extracted[key] = fname_png
-                    if details_out is not None:
-                        details_out[key] = {
-                            "file": fname_png,
-                            "page": pno + 1,
-                            "caption_bbox": [round(v, 2) for v in caption],
-                            "clip_bbox": [round(v, 2) for v in clip],
-                            "probe": probe_mode,
-                        }
-                    overlay_items.append((fid, caption, clip, probe_mode))
-                    continue
-
-                raster = _extract_raster_near_caption(doc, page, caption, used_xrefs)
-                if raster is None:
-                    # Last resort: clip a band above the caption
-                    band = pymupdf.Rect(
-                        max(page.rect.x0 + 10, caption.x0 - 80),
-                        max(page.rect.y0 + 20, caption.y0 - 220),
-                        min(page.rect.x1 - 10, caption.x1 + 280),
-                        caption.y1 + 2,
+                    _resolve_caption_fallback(
+                        doc,
+                        page,
+                        pno,
+                        fid,
+                        caption,
+                        images_dir,
+                        zoom,
+                        force,
+                        used_xrefs,
+                        claimed_on_page,
+                        extracted,
+                        details_out,
+                        overlay_items,
                     )
-                    claimed_on_page.append(band)
-                    if force or not os.path.exists(out_png):
-                        _render_clip(page, band, out_png, zoom=zoom)
-                    extracted[key] = fname_png
-                    if details_out is not None:
-                        details_out[key] = {
-                            "file": fname_png,
-                            "page": pno + 1,
-                            "caption_bbox": [round(v, 2) for v in caption],
-                            "clip_bbox": [round(v, 2) for v in band],
-                            "probe": "band_fallback",
-                        }
-                    overlay_items.append((fid, caption, band, "band_fallback"))
-                    continue
 
-                data, ext, xref = raster
-                used_xrefs.add(xref)
-                fname = f"fig_{fid}.{ext}"
-                out_path = os.path.join(images_dir, fname)
-                if force or not os.path.exists(out_path):
-                    with open(out_path, "wb") as f:
-                        f.write(data)
-                    try:
-                        from vector_bbox_crop import DEFAULT_MARGIN, crop_image_file
+                if include_unlabeled:
+                    unlabeled_clips = _extract_unlabeled_vector_clips(page, claimed_on_page)
+                    for idx, uclip in enumerate(unlabeled_clips, 1):
+                        ukey = f"vec_p{pno + 1:04d}_i{idx:03d}"
+                        ufname = f"{ukey}.png"
+                        uout = os.path.join(images_dir, ufname)
+                        if force or not os.path.exists(uout):
+                            _render_clip(page, uclip, uout, zoom=zoom)
+                        extracted[ukey] = ufname
+                        if details_out is not None:
+                            details_out[ukey] = {
+                                "file": ufname,
+                                "page": pno + 1,
+                                "caption_bbox": None,
+                                "clip_bbox": [round(v, 2) for v in uclip],
+                                "probe": "unlabeled_vector",
+                            }
+                        overlay_items.append((ukey, None, uclip, "unlabeled_vector"))
 
-                        crop_image_file(out_path, margin=DEFAULT_MARGIN, prefer_bottom_band=False)
-                    except Exception:
-                        pass
-                extracted[key] = fname
-                if details_out is not None:
-                    details_out[key] = {
-                        "file": fname,
-                        "page": pno + 1,
-                        "caption_bbox": [round(v, 2) for v in caption],
-                        "clip_bbox": None,
-                        "probe": "raster_fallback",
-                    }
-                overlay_items.append((fid, caption, None, "raster_fallback"))
+                if debug_overlay and overlay_items:
+                    _save_debug_overlay(
+                        page,
+                        os.path.join(images_dir, f"debug_p{pno + 1:04d}.png"),
+                        overlay_items,
+                    )
+            return extracted
 
-            if include_unlabeled:
-                unlabeled_clips = _extract_unlabeled_vector_clips(page, claimed_on_page)
-                for idx, uclip in enumerate(unlabeled_clips, 1):
-                    ukey = f"vec_p{pno + 1:04d}_i{idx:03d}"
-                    ufname = f"{ukey}.png"
-                    uout = os.path.join(images_dir, ufname)
-                    if force or not os.path.exists(uout):
-                        _render_clip(page, uclip, uout, zoom=zoom)
-                    extracted[ukey] = ufname
-                    if details_out is not None:
-                        details_out[ukey] = {
-                            "file": ufname,
-                            "page": pno + 1,
-                            "caption_bbox": None,
-                            "clip_bbox": [round(v, 2) for v in uclip],
-                            "probe": "unlabeled_vector",
-                        }
-                    overlay_items.append((ukey, None, uclip, "unlabeled_vector"))
-
-            if debug_overlay and overlay_items:
-                _save_debug_overlay(
-                    page,
-                    os.path.join(images_dir, f"debug_p{pno + 1:04d}.png"),
-                    overlay_items,
+        # Parallel multi-process execution with deterministic ascending page merge
+        n_chunks = min(len(work_jobs), eff_workers * 2)
+        base, rem = divmod(len(work_jobs), n_chunks)
+        task_args: list[tuple] = []
+        idx_cur = 0
+        for i in range(n_chunks):
+            sz = base + (1 if i < rem else 0)
+            chunk = work_jobs[idx_cur : idx_cur + sz]
+            idx_cur += sz
+            task_args.append(
+                (
+                    pdf_path,
+                    chunk,
+                    images_dir,
+                    zoom,
+                    force,
+                    debug_overlay,
+                    include_unlabeled,
+                    use_cache,
                 )
+            )
+
+        batch_results = run_page_tasks(task_args, _process_figure_page_batch, workers=eff_workers)
+        for batch in batch_results:
+            for item in batch:
+                pno = item["pno"]
+                for key, fname, detail in item["extracted_items"]:
+                    extracted[key] = fname
+                    if details_out is not None:
+                        details_out[key] = detail
+                used_xrefs.update(item["clip_used_xrefs"])
+
+                if item["pending_fallbacks"]:
+                    page = doc[pno]
+                    claimed_on_page = [pymupdf.Rect(r) for r in item["claimed_on_page"]]
+                    overlay_items = [
+                        (
+                            fid,
+                            pymupdf.Rect(cap) if cap is not None else None,
+                            pymupdf.Rect(cl) if cl is not None else None,
+                            prb,
+                        )
+                        for fid, cap, cl, prb in item["overlay_items"]
+                    ]
+                    for fid, cap_t in item["pending_fallbacks"]:
+                        _resolve_caption_fallback(
+                            doc,
+                            page,
+                            pno,
+                            fid,
+                            pymupdf.Rect(cap_t),
+                            images_dir,
+                            zoom,
+                            force,
+                            used_xrefs,
+                            claimed_on_page,
+                            extracted,
+                            details_out,
+                            overlay_items,
+                        )
+                    if include_unlabeled:
+                        unlabeled_clips = _extract_unlabeled_vector_clips(page, claimed_on_page)
+                        for idx, uclip in enumerate(unlabeled_clips, 1):
+                            ukey = f"vec_p{pno + 1:04d}_i{idx:03d}"
+                            ufname = f"{ukey}.png"
+                            uout = os.path.join(images_dir, ufname)
+                            if force or not os.path.exists(uout):
+                                _render_clip(page, uclip, uout, zoom=zoom)
+                            extracted[ukey] = ufname
+                            if details_out is not None:
+                                details_out[ukey] = {
+                                    "file": ufname,
+                                    "page": pno + 1,
+                                    "caption_bbox": None,
+                                    "clip_bbox": [round(v, 2) for v in uclip],
+                                    "probe": "unlabeled_vector",
+                                }
+                            overlay_items.append((ukey, None, uclip, "unlabeled_vector"))
+                    if debug_overlay and overlay_items:
+                        _save_debug_overlay(
+                            page,
+                            os.path.join(images_dir, f"debug_p{pno + 1:04d}.png"),
+                            overlay_items,
+                        )
 
         return extracted
     finally:
@@ -1707,6 +2136,16 @@ def main():
         action="store_true",
         help="Also extract unlabeled vector graphs (e.g. exercise plots without FIGURE captions)",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Parallel worker processes (default: auto, 1 below 12 pages)",
+    )
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="Disable disk layout cache for this run",
+    )
     args = parser.parse_args()
 
     if not os.path.exists(args.pdf_path):
@@ -1724,6 +2163,8 @@ def main():
         debug_overlay=args.debug_overlay,
         details_out=details,
         include_unlabeled=args.include_unlabeled,
+        workers=args.workers,
+        use_cache=not args.no_cache,
     )
     write_manifest(args.out_dir, extracted, details=details)
     print(f"OK: Extracted {len(extracted)} figure(s) to '{args.out_dir}/'")

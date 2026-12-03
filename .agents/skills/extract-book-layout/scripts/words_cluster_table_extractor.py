@@ -15,6 +15,16 @@ import sys
 import pymupdf
 
 from caption_clip_figure_extractor import _is_callout_frame, content_page_limit
+from extract_perf import (
+    LayoutCache,
+    attach_doc_layout_cache,
+    evict_doc_context_cache,
+    get_page_context,
+    get_worker_doc,
+    partition_pages,
+    resolve_workers,
+    run_page_tasks,
+)
 
 TABLE_CAPTION_RE = re.compile(r"(?i)\bTable\s+(\d+)\b")
 
@@ -99,7 +109,7 @@ def extract_table_words_near_caption(
     page: pymupdf.Page, caption_rect: pymupdf.Rect, max_height: float = 280.0
 ) -> list[list[str]] | None:
     """Method B: cluster words below a Table N caption into a grid."""
-    words = page.get_text("words") or []
+    words = get_page_context(page).text_words
     y0 = caption_rect.y1
     y1 = min(page.rect.y1, y0 + max_height)
     # Narrow margin tables are typically ~110–140 pt wide
@@ -154,15 +164,12 @@ def normalize_find_tables_extract(raw: list[list[str | None]]) -> list[list[str]
 
 
 def _best_find_table(page: pymupdf.Page, caption_rect: pymupdf.Rect):
-    try:
-        tabs = page.find_tables()
-    except Exception:
-        return None
-    if not tabs or not tabs.tables:
+    tabs = get_page_context(page).find_tables(extract_cells=True)
+    if not tabs:
         return None
     best = None
     best_dist = 1e9
-    for tab in tabs.tables:
+    for tab in tabs:
         bb = tab.bbox
         if bb[1] < caption_rect.y0 - 10:
             continue
@@ -176,7 +183,7 @@ def _best_find_table(page: pymupdf.Page, caption_rect: pymupdf.Rect):
 def _callout_rects_on_page(page: pymupdf.Page) -> list[pymupdf.Rect]:
     return [
         pymupdf.Rect(item["rect"])
-        for item in (page.get_drawings() or [])
+        for item in get_page_context(page).drawings
         if _is_callout_frame(item) and item.get("rect")
     ]
 
@@ -186,7 +193,8 @@ def extract_tables_from_page(
     include_unlabeled: bool = False,
 ) -> dict[str, tuple[list[list[str]], str, list[float] | None]]:
     """Return map table_id -> (matrix, method, bbox_or_none)."""
-    text = page.get_text("text") or ""
+    ctx = get_page_context(page)
+    text = ctx.text_plain
     found: dict[str, tuple[list[list[str]], str, list[float] | None]] = {}
     seen_ids: set[str] = set()
     claimed_rects: list[pymupdf.Rect] = []
@@ -223,12 +231,7 @@ def extract_tables_from_page(
 
     if include_unlabeled:
         callouts = _callout_rects_on_page(page)
-        try:
-            tabs = page.find_tables()
-            raw_tabs = list(tabs.tables) if tabs and tabs.tables else []
-        except Exception:
-            raw_tabs = []
-
+        raw_tabs = list(ctx.find_tables(extract_cells=True))
         raw_tabs.sort(key=lambda t: (t.bbox[1], t.bbox[0]))
         idx = 0
         for tab in raw_tabs:
@@ -285,36 +288,74 @@ def matrix_to_markdown(matrix: list[list[str]], align: str = ":---") -> str:
     return "\n".join(lines)
 
 
+def _process_table_json_range(args: tuple) -> list[tuple[int, dict]]:
+    pdf_path, p_start, p_end, include_unlabeled, use_cache = args
+    doc = get_worker_doc(pdf_path)
+    attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+    out: list[tuple[int, dict]] = []
+    for pno in range(p_start, p_end):
+        page = doc[pno]
+        found = extract_tables_from_page(page, include_unlabeled=include_unlabeled)
+        if found:
+            out.append((pno, found))
+    return out
+
+
 def extract_words_cluster_tables(
     pdf_path: str,
     page_end: int | None = None,
     page_start: int = 0,
     include_unlabeled: bool = False,
+    workers: int | None = None,
+    use_cache: bool = True,
 ) -> dict[str, dict]:
     doc = pymupdf.open(pdf_path)
     try:
-        end = page_end if page_end is not None else content_page_limit(doc)
+        attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+        end = page_end if page_end is not None else content_page_limit(doc, use_cache=use_cache)
+        end = min(end, len(doc))
+        start = max(0, page_start)
         tables: dict[str, dict] = {}
 
-        for pno in range(page_start, end):
-            page = doc[pno]
-            for tid, (matrix, method, bbox) in extract_tables_from_page(
-                page, include_unlabeled=include_unlabeled
-            ).items():
-                if tid in tables:
-                    continue
-                entry: dict = {
-                    "page": pno + 1,
-                    "method": method,
-                    "matrix": matrix,
-                    "markdown": matrix_to_markdown(matrix),
-                }
-                if bbox is not None:
-                    entry["bbox"] = bbox
-                tables[tid] = entry
+        eff_workers = resolve_workers(max(0, end - start), workers=workers)
+        if eff_workers <= 1 or end - start <= 1:
+            for pno in range(start, end):
+                page = doc[pno]
+                for tid, (matrix, method, bbox) in extract_tables_from_page(
+                    page, include_unlabeled=include_unlabeled
+                ).items():
+                    if tid in tables:
+                        continue
+                    entry: dict = {
+                        "page": pno + 1,
+                        "method": method,
+                        "matrix": matrix,
+                        "markdown": matrix_to_markdown(matrix),
+                    }
+                    if bbox is not None:
+                        entry["bbox"] = bbox
+                    tables[tid] = entry
+            return tables
 
+        ranges = partition_pages(start, end, eff_workers)
+        task_args = [(pdf_path, s, e, include_unlabeled, use_cache) for s, e in ranges]
+        for batch in run_page_tasks(task_args, _process_table_json_range, workers=eff_workers):
+            for pno, found in batch:
+                for tid, (matrix, method, bbox) in found.items():
+                    if tid in tables:
+                        continue
+                    entry = {
+                        "page": pno + 1,
+                        "method": method,
+                        "matrix": matrix,
+                        "markdown": matrix_to_markdown(matrix),
+                    }
+                    if bbox is not None:
+                        entry["bbox"] = bbox
+                    tables[tid] = entry
         return tables
     finally:
+        evict_doc_context_cache(doc)
         doc.close()
 
 
@@ -332,6 +373,16 @@ def main():
         action="store_true",
         help="Also extract unlabeled grid tables via find_tables (e.g. exercise tables)",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Parallel worker processes (default: auto, 1 below 12 pages)",
+    )
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="Disable disk layout cache for this run",
+    )
     args = parser.parse_args()
 
     tables = extract_words_cluster_tables(
@@ -339,6 +390,8 @@ def main():
         args.page_end,
         args.page_start,
         include_unlabeled=args.include_unlabeled,
+        workers=args.workers,
+        use_cache=not args.no_cache,
     )
     if args.ids:
         tables = {k: v for k, v in tables.items() if k in args.ids}

@@ -7,50 +7,56 @@ import sys
 import pymupdf
 
 
+_FIG_BLOCK_RE = re.compile(r"^\s*Figure\s+((?:\d+|I+)-\d+)\.")
+
+
 def extract_pdf_figures(pdf_path: str, images_dir: str) -> dict[str, str]:
     """Extract embedded raster figures from a PDF matched to 'Figure X-Y.' captions."""
     doc = pymupdf.open(pdf_path)
-    os.makedirs(images_dir, exist_ok=True)
-    extracted: dict[str, str] = {}
+    try:
+        os.makedirs(images_dir, exist_ok=True)
+        extracted: dict[str, str] = {}
 
-    for page in doc:
-        caps = []
-        for block in page.get_text("blocks"):
-            match = re.match(r"^\s*Figure\s+((?:\d+|I+)-\d+)\.", block[4].strip())
-            if match:
-                caps.append((match.group(1), block[:4]))
+        for page in doc:
+            caps = []
+            for block in page.get_text("blocks"):
+                match = _FIG_BLOCK_RE.match(block[4].strip())
+                if match:
+                    caps.append((match.group(1), block[:4]))
 
-        if not caps:
-            continue
-
-        imgs = [
-            im
-            for im in page.get_image_info(xrefs=True)
-            if im["width"] > 80 and im["height"] > 50
-        ]
-        used_xrefs: set[int] = set()
-
-        for fig_id, cb in sorted(caps, key=lambda item: item[1][1]):
-            cands = [
-                im
-                for im in imgs
-                if im["bbox"][3] <= cb[3] + 20 and im["xref"] not in used_xrefs
-            ]
-            if not cands:
-                cands = [im for im in imgs if im["bbox"][3] <= cb[3] + 20]
-            if not cands:
+            if not caps:
                 continue
 
-            best = min(cands, key=lambda im: abs(cb[1] - im["bbox"][3]))
-            used_xrefs.add(best["xref"])
-            info = doc.extract_image(best["xref"])
-            fid_clean = fig_id.replace("-", "_")
-            fname = f"fig_{fid_clean}.{info['ext']}"
-            with open(os.path.join(images_dir, fname), "wb") as f:
-                f.write(info["image"])
-            extracted[fig_id] = fname
+            imgs = [
+                im
+                for im in page.get_image_info(xrefs=True)
+                if im["width"] > 80 and im["height"] > 50
+            ]
+            used_xrefs: set[int] = set()
 
-    return extracted
+            for fig_id, cb in sorted(caps, key=lambda item: item[1][1]):
+                cands = [
+                    im
+                    for im in imgs
+                    if im["bbox"][3] <= cb[3] + 20 and im["xref"] not in used_xrefs
+                ]
+                if not cands:
+                    cands = [im for im in imgs if im["bbox"][3] <= cb[3] + 20]
+                if not cands:
+                    continue
+
+                best = min(cands, key=lambda im: abs(cb[1] - im["bbox"][3]))
+                used_xrefs.add(best["xref"])
+                info = doc.extract_image(best["xref"])
+                fid_clean = fig_id.replace("-", "_")
+                fname = f"fig_{fid_clean}.{info['ext']}"
+                with open(os.path.join(images_dir, fname), "wb") as f:
+                    f.write(info["image"])
+                extracted[fig_id] = fname
+
+        return extracted
+    finally:
+        doc.close()
 
 
 def insert_figures_into_md(md_dir: str, extracted: dict[str, str]) -> tuple[int, list[str]]:

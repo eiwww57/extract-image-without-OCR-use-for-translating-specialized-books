@@ -29,6 +29,17 @@ from caption_clip_figure_extractor import (
     _normalize_caption_text,
     content_page_limit,
 )
+from extract_perf import (
+    DEFAULT_PNG_COMPRESS_LEVEL,
+    LayoutCache,
+    attach_doc_layout_cache,
+    evict_doc_context_cache,
+    get_page_context,
+    get_worker_doc,
+    render_and_polish_png,
+    resolve_workers,
+    run_page_tasks,
+)
 
 
 # Real captions: "Table 1", "TABLE 2.3", "Bảng 1" — not mid-sentence "Table 1 gives…"
@@ -56,9 +67,14 @@ def _caption_quality(fonts: str, norm: str, bbox: tuple, page_width: float) -> t
 
 def find_table_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
     """Map table id -> caption rect for real TABLE/Bảng labels (not inline refs)."""
+    ctx = get_page_context(page)
+    cached = ctx.get_extra("table_captions")
+    if cached is not None:
+        return cached
+
     found: dict[str, tuple[tuple, pymupdf.Rect]] = {}
     page_w = page.rect.width
-    for block in page.get_text("dict").get("blocks", []):
+    for block in ctx.text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -87,22 +103,21 @@ def find_table_captions_on_page(page: pymupdf.Page) -> dict[str, pymupdf.Rect]:
             rect = pymupdf.Rect(line["bbox"])
             if tid not in found or quality > found[tid][0]:
                 found[tid] = (quality, rect)
-    return {tid: rect for tid, (_, rect) in found.items()}
+    result = {tid: rect for tid, (_, rect) in found.items()}
+    ctx.set_extra("table_captions", result)
+    return result
 
 
 def _best_find_table(
     page: pymupdf.Page, caption: pymupdf.Rect
 ) -> pymupdf.Rect | None:
     """Nearest find_tables bbox whose top sits at/below the caption."""
-    try:
-        tabs = page.find_tables()
-    except Exception:
-        return None
-    if not tabs or not tabs.tables:
+    tabs = get_page_context(page).find_tables(extract_cells=False)
+    if not tabs:
         return None
     best: pymupdf.Rect | None = None
     best_dist = 1e9
-    for tab in tabs.tables:
+    for tab in tabs:
         bb = pymupdf.Rect(tab.bbox)
         # Grid is below (or barely overlapping) the caption title line.
         if bb.y1 < caption.y0 - 4:
@@ -131,7 +146,7 @@ def _union_drawing_bbox_below(
     y_bot = min(page.rect.y1 - 20, caption.y1 + y_pad_below)
 
     bands: list[pymupdf.Rect] = []
-    for item in page.get_drawings() or []:
+    for item in get_page_context(page).drawings:
         r = item.get("rect")
         if not r:
             continue
@@ -195,7 +210,7 @@ def _words_cluster_bbox(
     max_width: float = 160.0,
 ) -> pymupdf.Rect | None:
     """Fallback: bbox of word glyphs clustered below a narrow margin table caption."""
-    words = page.get_text("words") or []
+    words = get_page_context(page).text_words
     y0 = caption.y1
     y1 = min(page.rect.y1, y0 + max_height)
     x0 = max(page.rect.x0, caption.x0 - 16)
@@ -225,7 +240,7 @@ def _stop_before_body_text_below(
 ) -> pymupdf.Rect:
     """Cut the right edge before a long body-text column beside the table."""
     limit = clip.x1
-    for block in page.get_text("dict").get("blocks", []):
+    for block in get_page_context(page).text_dict.get("blocks", []):
         if block.get("type") != 0:
             continue
         for line in block.get("lines", []):
@@ -287,17 +302,136 @@ def _union_table_bbox(
 
 
 def _render_clip(page: pymupdf.Page, clip: pymupdf.Rect, out_path: str, zoom: float = 2.5) -> None:
-    mat = pymupdf.Matrix(zoom, zoom)
-    pix = page.get_pixmap(matrix=mat, clip=clip, alpha=False)
-    pix.save(out_path)
     try:
-        from vector_bbox_crop import DEFAULT_MARGIN, crop_image_file
-        from clipped_text_repair import trim_clipped_body_bands
-
-        crop_image_file(out_path, margin=DEFAULT_MARGIN, write_vectors=True, prefer_bottom_band=False)
-        trim_clipped_body_bands(out_path, margin=DEFAULT_MARGIN, prefer_bottom_band=False)
+        from vector_bbox_crop import DEFAULT_MARGIN
     except Exception:
-        pass
+        DEFAULT_MARGIN = 24
+    render_and_polish_png(
+        page,
+        clip,
+        out_path,
+        zoom=zoom,
+        margin=DEFAULT_MARGIN,
+        prefer_bottom_band=False,
+        run_trim_repair=True,
+        compress_level=DEFAULT_PNG_COMPRESS_LEVEL,
+    )
+
+
+def _extract_tables_on_single_page(
+    page: pymupdf.Page,
+    pno: int,
+    page_caps: list[tuple[str, pymupdf.Rect]],
+    images_dir: str,
+    zoom: float,
+    force: bool,
+    include_caption: bool,
+    include_unlabeled: bool,
+) -> list[tuple[str, dict]]:
+    ctx = get_page_context(page)
+    out_items: list[tuple[str, dict]] = []
+    claimed_rects: list[pymupdf.Rect] = []
+
+    for tid, caption in sorted(page_caps, key=lambda x: x[1].y0):
+        key = tid.replace(".", "-")
+        fname_png = f"table_{tid}.png"
+        out_png = os.path.join(images_dir, fname_png)
+
+        clip = _union_table_bbox(page, caption, include_caption=include_caption)
+        if clip is None:
+            clip = pymupdf.Rect(
+                max(page.rect.x0 + 8, caption.x0 - 20),
+                max(page.rect.y0 + 8, caption.y0 - 4),
+                min(page.rect.x1 - 8, caption.x1 + 140),
+                min(page.rect.y1 - 16, caption.y1 + 260),
+            )
+            method = "band"
+        else:
+            method = getattr(clip, "_table_method", "bbox") or "bbox"
+
+        claimed_rects.append(clip)
+        if force or not os.path.exists(out_png):
+            _render_clip(page, clip, out_png, zoom=zoom)
+        out_items.append(
+            (
+                key,
+                {
+                    "file": fname_png,
+                    "page": pno + 1,
+                    "method": method,
+                    "bbox": [round(v, 2) for v in clip],
+                },
+            )
+        )
+
+    if include_unlabeled:
+        callouts = [
+            pymupdf.Rect(item["rect"])
+            for item in ctx.drawings
+            if _is_callout_frame(item) and item.get("rect")
+        ]
+        raw_tabs = list(ctx.find_tables(extract_cells=True))
+        raw_tabs.sort(key=lambda t: (t.bbox[1], t.bbox[0]))
+        idx = 0
+        for tab in raw_tabs:
+            tb = pymupdf.Rect(tab.bbox)
+            if tb.width < 36.0 or tb.height < 24.0:
+                continue
+            if any(tb.intersects(cr) for cr in claimed_rects):
+                continue
+            if any(tb.intersects(co) for co in callouts):
+                continue
+            raw = tab.extract() or []
+            if len(raw) < 2 or max((len(r) for r in raw), default=0) < 2:
+                continue
+            idx += 1
+            claimed_rects.append(tb)
+            key = f"tbl_p{pno + 1:04d}_i{idx:03d}"
+            fname_png = f"{key}.png"
+            out_png = os.path.join(images_dir, fname_png)
+            clip = pymupdf.Rect(
+                max(page.rect.x0, tb.x0 - 4.0),
+                max(page.rect.y0, tb.y0 - 4.0),
+                min(page.rect.x1, tb.x1 + 4.0),
+                min(page.rect.y1, tb.y1 + 4.0),
+            )
+            if force or not os.path.exists(out_png):
+                _render_clip(page, clip, out_png, zoom=zoom)
+            out_items.append(
+                (
+                    key,
+                    {
+                        "file": fname_png,
+                        "page": pno + 1,
+                        "method": "find_tables_unlabeled",
+                        "bbox": [round(v, 2) for v in tb],
+                    },
+                )
+            )
+    return out_items
+
+
+def _process_table_img_batch(args: tuple) -> list[tuple[str, dict]]:
+    pdf_path, page_jobs, images_dir, zoom, force, include_caption, include_unlabeled, use_cache = args
+    doc = get_worker_doc(pdf_path)
+    attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+    items: list[tuple[str, dict]] = []
+    for pno, cap_tuples in page_jobs:
+        page = doc[pno]
+        page_caps = [(tid, pymupdf.Rect(cb)) for tid, cb in cap_tuples]
+        items.extend(
+            _extract_tables_on_single_page(
+                page,
+                pno,
+                page_caps,
+                images_dir,
+                zoom,
+                force,
+                include_caption,
+                include_unlabeled,
+            )
+        )
+    return items
 
 
 def extract_caption_clip_tables(
@@ -310,100 +444,78 @@ def extract_caption_clip_tables(
     include_caption: bool = True,
     ids: set[str] | None = None,
     include_unlabeled: bool = False,
+    workers: int | None = None,
+    use_cache: bool = True,
 ) -> dict[str, dict]:
     """Extract table PNGs. Returns map key -> {file, page, method}."""
     doc = pymupdf.open(pdf_path)
     try:
-        end = page_end if page_end is not None else content_page_limit(doc)
+        attach_doc_layout_cache(doc, LayoutCache(pdf_path, enabled=use_cache))
+        end = page_end if page_end is not None else content_page_limit(doc, use_cache=use_cache)
+        end = min(end, len(doc))
         os.makedirs(images_dir, exist_ok=True)
         extracted: dict[str, dict] = {}
 
-        for pno in range(page_start, end):
+        seen_tids: set[str] = set()
+        work_jobs: list[tuple[int, list[tuple[str, tuple[float, float, float, float]]]]] = []
+        for pno in range(max(0, page_start), end):
             page = doc[pno]
-            page_caps: list[tuple[str, pymupdf.Rect]] = []
+            owned: list[tuple[str, tuple[float, float, float, float]]] = []
             for tid, cap in find_table_captions_on_page(page).items():
-                if tid in extracted:
+                if tid in seen_tids:
                     continue
                 if ids is not None and tid not in ids:
                     continue
-                page_caps.append((tid, cap))
+                seen_tids.add(tid)
+                owned.append((tid, (cap.x0, cap.y0, cap.x1, cap.y1)))
+            if owned or include_unlabeled:
+                work_jobs.append((pno, owned))
 
-            claimed_rects: list[pymupdf.Rect] = []
-            for tid, caption in sorted(page_caps, key=lambda x: x[1].y0):
-                key = tid.replace(".", "-")
-                fname_png = f"table_{tid}.png"
-                out_png = os.path.join(images_dir, fname_png)
+        eff_workers = resolve_workers(len(work_jobs), workers=workers)
+        if eff_workers <= 1 or len(work_jobs) <= 1:
+            for pno, cap_tuples in work_jobs:
+                page = doc[pno]
+                page_caps = [(tid, pymupdf.Rect(cb)) for tid, cb in cap_tuples]
+                for key, info in _extract_tables_on_single_page(
+                    page,
+                    pno,
+                    page_caps,
+                    images_dir,
+                    zoom,
+                    force,
+                    include_caption,
+                    include_unlabeled,
+                ):
+                    extracted[key] = info
+            return extracted
 
-                clip = _union_table_bbox(page, caption, include_caption=include_caption)
-                if clip is None:
-                    # Last resort: band below caption
-                    clip = pymupdf.Rect(
-                        max(page.rect.x0 + 8, caption.x0 - 20),
-                        max(page.rect.y0 + 8, caption.y0 - 4),
-                        min(page.rect.x1 - 8, caption.x1 + 140),
-                        min(page.rect.y1 - 16, caption.y1 + 260),
-                    )
-                    method = "band"
-                else:
-                    method = getattr(clip, "_table_method", "bbox") or "bbox"
+        n_chunks = min(len(work_jobs), eff_workers * 2)
+        base, rem = divmod(len(work_jobs), n_chunks)
+        task_args: list[tuple] = []
+        cur = 0
+        for i in range(n_chunks):
+            sz = base + (1 if i < rem else 0)
+            chunk = work_jobs[cur : cur + sz]
+            cur += sz
+            task_args.append(
+                (
+                    pdf_path,
+                    chunk,
+                    images_dir,
+                    zoom,
+                    force,
+                    include_caption,
+                    include_unlabeled,
+                    use_cache,
+                )
+            )
 
-                claimed_rects.append(clip)
-                if force or not os.path.exists(out_png):
-                    _render_clip(page, clip, out_png, zoom=zoom)
-                extracted[key] = {
-                    "file": fname_png,
-                    "page": pno + 1,
-                    "method": method,
-                    "bbox": [round(v, 2) for v in clip],
-                }
-
-            if include_unlabeled:
-                callouts = [
-                    pymupdf.Rect(item["rect"])
-                    for item in (page.get_drawings() or [])
-                    if _is_callout_frame(item) and item.get("rect")
-                ]
-                try:
-                    tabs = page.find_tables()
-                    raw_tabs = list(tabs.tables) if tabs and tabs.tables else []
-                except Exception:
-                    raw_tabs = []
-
-                raw_tabs.sort(key=lambda t: (t.bbox[1], t.bbox[0]))
-                idx = 0
-                for tab in raw_tabs:
-                    tb = pymupdf.Rect(tab.bbox)
-                    if tb.width < 36.0 or tb.height < 24.0:
-                        continue
-                    if any(tb.intersects(cr) for cr in claimed_rects):
-                        continue
-                    if any(tb.intersects(co) for co in callouts):
-                        continue
-                    raw = tab.extract() or []
-                    if len(raw) < 2 or max((len(r) for r in raw), default=0) < 2:
-                        continue
-                    idx += 1
-                    claimed_rects.append(tb)
-                    key = f"tbl_p{pno + 1:04d}_i{idx:03d}"
-                    fname_png = f"{key}.png"
-                    out_png = os.path.join(images_dir, fname_png)
-                    clip = pymupdf.Rect(
-                        max(page.rect.x0, tb.x0 - 4.0),
-                        max(page.rect.y0, tb.y0 - 4.0),
-                        min(page.rect.x1, tb.x1 + 4.0),
-                        min(page.rect.y1, tb.y1 + 4.0),
-                    )
-                    if force or not os.path.exists(out_png):
-                        _render_clip(page, clip, out_png, zoom=zoom)
-                    extracted[key] = {
-                        "file": fname_png,
-                        "page": pno + 1,
-                        "method": "find_tables_unlabeled",
-                        "bbox": [round(v, 2) for v in tb],
-                    }
-
+        for batch in run_page_tasks(task_args, _process_table_img_batch, workers=eff_workers):
+            for key, info in batch:
+                extracted[key] = info
         return extracted
     finally:
+        evict_doc_context_cache(doc)
         doc.close()
 
 
@@ -471,6 +583,16 @@ def main() -> None:
         action="store_true",
         help="Also extract unlabeled grid tables via find_tables (e.g. exercise tables)",
     )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        help="Parallel worker processes (default: auto, 1 below 12 pages)",
+    )
+    parser.add_argument(
+        "--no-cache",
+        action="store_true",
+        help="Disable disk layout cache for this run",
+    )
     args = parser.parse_args()
 
     if not os.path.exists(args.pdf_path):
@@ -488,6 +610,8 @@ def main() -> None:
         include_caption=not args.no_caption,
         ids=id_set,
         include_unlabeled=args.include_unlabeled,
+        workers=args.workers,
+        use_cache=not args.no_cache,
     )
     write_manifest(args.out_dir, extracted)
     print(f"OK: Extracted {len(extracted)} table(s) to '{args.out_dir}/'")

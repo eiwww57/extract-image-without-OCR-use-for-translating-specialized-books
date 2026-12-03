@@ -19,6 +19,15 @@ import sys
 
 import pymupdf
 
+from extract_perf import (
+    evict_doc_context_cache,
+    get_page_context,
+    get_worker_doc,
+    partition_pages,
+    resolve_workers,
+    run_page_tasks,
+)
+
 
 RED_BOX_START_MARKER = "<!-- red-callout-box -->"
 RED_BOX_END_MARKER = "<!-- /red-callout-box -->"
@@ -37,7 +46,7 @@ def detect_red_boxes_on_page(page: pymupdf.Page) -> list[dict]:
     """Find red-bordered callout frames on a PDF page and extract text inside each."""
     boxes: list[dict] = []
     seen_rects: list[pymupdf.Rect] = []
-    for item in page.get_drawings() or []:
+    for item in get_page_context(page).drawings:
         if not is_red_stroke(item):
             continue
         r = item.get("rect")
@@ -59,16 +68,41 @@ def detect_red_boxes_on_page(page: pymupdf.Page) -> list[dict]:
     return boxes
 
 
-def detect_red_boxes(pdf_path: str, start_page: int = 1, end_page: int | None = None) -> list[dict]:
+def _detect_red_boxes_range_worker(args: tuple) -> list[dict]:
+    pdf_path, s, e = args
+    doc = get_worker_doc(pdf_path)
+    out: list[dict] = []
+    for pno in range(s, e):
+        out.extend(detect_red_boxes_on_page(doc[pno]))
+    return out
+
+
+def detect_red_boxes(
+    pdf_path: str,
+    start_page: int = 1,
+    end_page: int | None = None,
+    workers: int | None = None,
+) -> list[dict]:
     """Scan a page range in PDF for red-bordered callout boxes."""
     doc = pymupdf.open(pdf_path)
-    s = max(0, start_page - 1)
-    e = min(len(doc), end_page) if end_page is not None else len(doc)
-    results: list[dict] = []
-    for pno in range(s, e):
-        results.extend(detect_red_boxes_on_page(doc[pno]))
-    doc.close()
-    return results
+    try:
+        s = max(0, start_page - 1)
+        e = min(len(doc), end_page) if end_page is not None else len(doc)
+        eff_workers = resolve_workers(max(0, e - s), workers=workers)
+        if eff_workers <= 1 or e - s <= 1:
+            results: list[dict] = []
+            for pno in range(s, e):
+                results.extend(detect_red_boxes_on_page(doc[pno]))
+            return results
+        ranges = partition_pages(s, e, eff_workers)
+        task_args = [(pdf_path, rs, re_) for rs, re_ in ranges]
+        results = []
+        for batch in run_page_tasks(task_args, _detect_red_boxes_range_worker, workers=eff_workers):
+            results.extend(batch)
+        return results
+    finally:
+        evict_doc_context_cache(doc)
+        doc.close()
 
 
 def _render_red_box_html(lines: list[str]) -> str:
@@ -169,6 +203,7 @@ def main() -> None:
     p_det.add_argument("--pdf", required=True)
     p_det.add_argument("--pages", default="1-9999", help="1-based page range, e.g. 129-141")
     p_det.add_argument("--out", help="Optional JSON output path")
+    p_det.add_argument("--workers", type=int, help="Parallel worker processes (default: auto)")
 
     p_app = sub.add_parser("apply", help="Wrap translated callout blockquotes in Markdown into red boxes")
     p_app.add_argument("md_file", help="Translated Markdown file")
@@ -185,7 +220,7 @@ def main() -> None:
             print("ERROR: --pages must be START-END (e.g. 129-141)")
             sys.exit(1)
         s, e = int(m.group(1)), int(m.group(2))
-        boxes = detect_red_boxes(args.pdf, s, e)
+        boxes = detect_red_boxes(args.pdf, s, e, workers=args.workers)
         payload = json.dumps(boxes, indent=2, ensure_ascii=False)
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:

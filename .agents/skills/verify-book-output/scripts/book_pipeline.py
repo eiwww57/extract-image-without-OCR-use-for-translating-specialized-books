@@ -47,6 +47,38 @@ def chunk_output_dir(book: str) -> str:
     return os.path.join(REPO_ROOT, "output", book, "chunks")
 
 
+def run_steps_parallel(cmds: list[list[str]]) -> None:
+    """Run independent child scripts concurrently and exit on first non-zero returncode."""
+    procs = [subprocess.Popen(cmd, cwd=REPO_ROOT) for cmd in cmds]
+    codes = [p.wait() for p in procs]
+    for code in codes:
+        if code != 0:
+            sys.exit(code)
+
+
+def _verify_in_process(raw_path: str, out_path: str) -> int:
+    """Verify raw/translated pair in-process to avoid spawning Python per chunk."""
+    if str(VERIFY_SCRIPTS) not in sys.path:
+        sys.path.insert(0, str(VERIFY_SCRIPTS))
+    import verify_translation
+
+    passed, issues, summary = verify_translation.verify_pair(raw_path, out_path)
+    if passed:
+        print(summary)
+        return 0
+    print("FAIL:")
+    for issue in issues:
+        print(f"- {issue}")
+    return 1
+
+
+def _append_perf_flags(cmd: list[str], args, allow_cache: bool = True) -> None:
+    if getattr(args, "workers", None) is not None:
+        cmd.extend(["--workers", str(args.workers)])
+    if allow_cache and getattr(args, "no_cache", False):
+        cmd.append("--no-cache")
+
+
 def cmd_prepare(args):
     src = args.source
     if not os.path.exists(src):
@@ -77,14 +109,15 @@ def cmd_prepare(args):
         ]
         if args.include_front_matter:
             pdf_cmd.append("--include-front-matter")
-        run_step(pdf_cmd)
-        run_step([
+        _append_perf_flags(pdf_cmd, args, allow_cache=False)
+        fig_cmd = [
             sys.executable,
             str(EXTRACT_SCRIPTS / "pdf_figure_extractor.py"),
             src,
             "--out-dir",
             images_dir,
-        ])
+        ]
+        run_steps_parallel([pdf_cmd, fig_cmd])
     else:
         print(f"ERROR: Unsupported file format '{ext}'. Expected .epub or .pdf.")
         sys.exit(1)
@@ -172,32 +205,40 @@ def cmd_postprocess(args):
             ]
             if args.chapters:
                 attach_cmd.extend(["--chapters", *args.chapters])
+            if getattr(args, "no_cache", False):
+                attach_cmd.append("--no-cache")
             run_step(attach_cmd)
             if not chapter_filter:
-                run_step([
+                tab_cmd = [
                     sys.executable,
                     str(EXTRACT_SCRIPTS / "caption_clip_table_extractor.py"),
                     args.pdf,
                     "--out-dir",
                     os.path.join("output", args.book, "images", "tables"),
-                ])
+                ]
+                _append_perf_flags(tab_cmd, args, allow_cache=True)
+                run_step(tab_cmd)
         else:
-            run_step([
+            fig_cmd = [
                 sys.executable,
                 str(EXTRACT_SCRIPTS / "caption_clip_figure_extractor.py"),
                 args.pdf,
                 "--out-dir",
                 os.path.join("output", args.book, "images"),
-            ])
-            run_step([
+            ]
+            _append_perf_flags(fig_cmd, args, allow_cache=True)
+            run_step(fig_cmd)
+            tab_cmd = [
                 sys.executable,
                 str(EXTRACT_SCRIPTS / "caption_clip_table_extractor.py"),
                 args.pdf,
                 "--out-dir",
                 os.path.join("output", args.book, "images", "tables"),
-            ])
+            ]
+            _append_perf_flags(tab_cmd, args, allow_cache=True)
+            run_step(tab_cmd)
 
-    # 2. Verify translations
+    # 2. Verify translations (in-process — avoids spawning Python per chunk)
     if manifest and os.path.isdir(out_chunks):
         raw_chunks = os.path.join(REPO_ROOT, "raw", args.book, "chunks")
         for entry in manifest["chunks"]:
@@ -208,15 +249,7 @@ def cmd_postprocess(args):
             if not os.path.isfile(out_path):
                 continue
             print(f"Verifying {fname}...")
-            rc = run_step(
-                [
-                    sys.executable,
-                    str(VERIFY_SCRIPTS / "verify_translation.py"),
-                    os.path.join(raw_chunks, fname),
-                    out_path,
-                ],
-                allow_fail=True,
-            )
+            rc = _verify_in_process(os.path.join(raw_chunks, fname), out_path)
             if rc != 0:
                 failed.append(fname)
     else:
@@ -234,14 +267,9 @@ def cmd_postprocess(args):
             if fname not in raw_files:
                 continue
             print(f"Verifying {fname}...")
-            rc = run_step(
-                [
-                    sys.executable,
-                    str(VERIFY_SCRIPTS / "verify_translation.py"),
-                    os.path.join("raw", args.book, fname),
-                    os.path.join("output", args.book, fname),
-                ],
-                allow_fail=True,
+            rc = _verify_in_process(
+                os.path.join(raw_dir, fname),
+                os.path.join(out_dir, fname),
             )
             if rc != 0:
                 failed.append(fname)
@@ -258,6 +286,7 @@ def cmd_postprocess(args):
         ]
         if args.chapters:
             audit_cmd.extend(["--chapters", *args.chapters])
+        _append_perf_flags(audit_cmd, args, allow_cache=True)
         rc_audit = run_step(audit_cmd, allow_fail=True)
         if rc_audit != 0:
             failed.append("audit_figures")
@@ -279,6 +308,7 @@ def cmd_audit_figures(args):
     ]
     if args.chapters:
         cmd.extend(["--chapters", *args.chapters])
+    _append_perf_flags(cmd, args, allow_cache=True)
     run_step(cmd)
 
 
@@ -299,6 +329,7 @@ def cmd_figures(args):
         cmd.append("--include-unlabeled")
     if getattr(args, "debug_overlay", False):
         cmd.append("--debug-overlay")
+    _append_perf_flags(cmd, args, allow_cache=True)
     run_step(cmd)
 
 
@@ -324,6 +355,7 @@ def cmd_table_images(args):
         cmd.extend(["--zoom", str(args.zoom)])
     if getattr(args, "include_unlabeled", False):
         cmd.append("--include-unlabeled")
+    _append_perf_flags(cmd, args, allow_cache=True)
     run_step(cmd)
 
 
@@ -344,6 +376,7 @@ def cmd_tables(args):
         cmd.extend(["--ids", *args.ids])
     if getattr(args, "include_unlabeled", False):
         cmd.append("--include-unlabeled")
+    _append_perf_flags(cmd, args, allow_cache=True)
     run_step(cmd)
 
 
@@ -372,6 +405,7 @@ def cmd_embedded_images(args):
         cmd.extend(["--page-end", str(args.page_end)])
     if args.dedupe_xref:
         cmd.append("--dedupe-xref")
+    _append_perf_flags(cmd, args, allow_cache=False)
     run_step(cmd)
 
 
@@ -409,7 +443,7 @@ def cmd_merge(args):
     run_step(cmd)
 
 
-def main():
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Automated book translation pipeline orchestrator.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -417,6 +451,7 @@ def main():
     p_prep.add_argument("source", help="Path to .epub or .pdf file")
     p_prep.add_argument("--book", required=True, help="Book folder slug (e.g. beyond-vibe-coding)")
     p_prep.add_argument("--include-front-matter", action="store_true", help="Include Cover/Copyright/TOC in PDF extraction")
+    p_prep.add_argument("--workers", type=int, help="Parallel worker processes for PDF text extraction")
     p_prep.set_defaults(func=cmd_prepare)
 
     p_stat = subparsers.add_parser("status", help="Show translated vs pending chapters")
@@ -441,6 +476,8 @@ def main():
         help="Optional source .pdf: run figure attachment, table extraction, and figure audit",
     )
     p_post.add_argument("--chapters", nargs="*", help="Optional chapter keys for audit_figures")
+    p_post.add_argument("--workers", type=int, help="Parallel worker processes for PDF steps")
+    p_post.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     p_post.set_defaults(func=cmd_postprocess)
 
     p_aud = subparsers.add_parser(
@@ -450,6 +487,8 @@ def main():
     p_aud.add_argument("--book", required=True, help="Book folder slug")
     p_aud.add_argument("--pdf", required=True, help="Path to source .pdf")
     p_aud.add_argument("--chapters", nargs="*", help="Optional chapter keys to audit")
+    p_aud.add_argument("--workers", type=int, help="Parallel worker processes")
+    p_aud.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     p_aud.set_defaults(func=cmd_audit_figures)
 
     p_fig = subparsers.add_parser(
@@ -470,6 +509,8 @@ def main():
         action="store_true",
         help="Write debug_pXXXX.png overlays with caption/clip boxes",
     )
+    p_fig.add_argument("--workers", type=int, help="Parallel worker processes (default: auto)")
+    p_fig.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     p_fig.set_defaults(func=cmd_figures)
 
     p_tab_img = subparsers.add_parser(
@@ -499,6 +540,8 @@ def main():
         action="store_true",
         help="Also extract unlabeled grid tables (e.g. exercise tables without Table N)",
     )
+    p_tab_img.add_argument("--workers", type=int, help="Parallel worker processes (default: auto)")
+    p_tab_img.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     p_tab_img.set_defaults(func=cmd_table_images)
 
     p_tab = subparsers.add_parser(
@@ -516,6 +559,8 @@ def main():
         action="store_true",
         help="Also extract unlabeled grid tables (e.g. exercise tables without Table N)",
     )
+    p_tab.add_argument("--workers", type=int, help="Parallel worker processes (default: auto)")
+    p_tab.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")
     p_tab.set_defaults(func=cmd_tables)
 
     p_emb = subparsers.add_parser(
@@ -541,6 +586,7 @@ def main():
         help="Padding (pt) around embedded image bbox when rendering",
     )
     p_emb.add_argument("--dedupe-xref", action="store_true")
+    p_emb.add_argument("--workers", type=int, help="Parallel worker processes (default: auto)")
     p_emb.set_defaults(func=cmd_embedded_images)
 
     p_split = subparsers.add_parser("split", help="Split long raw chapters into raw/<book>/chunks/")
@@ -560,6 +606,11 @@ def main():
     p_merge.add_argument("--force", action="store_true", help="Force merge even if incomplete")
     p_merge.set_defaults(func=cmd_merge)
 
+    return parser
+
+
+def main():
+    parser = build_parser()
     args = parser.parse_args()
     args.func(args)
 
