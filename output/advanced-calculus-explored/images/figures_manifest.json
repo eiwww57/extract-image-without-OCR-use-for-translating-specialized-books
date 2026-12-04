@@ -1,0 +1,1790 @@
+{
+  "count": 99,
+  "figures": {
+    "1": "fig_1.png",
+    "2": "fig_2.png",
+    "1_1": "fig_1_1.png",
+    "1_2": "fig_1_2.png",
+    "1_3": "fig_1_3.png",
+    "1_4": "fig_1_4.png",
+    "1_5": "fig_1_5.png",
+    "1_6": "fig_1_6.png",
+    "1_7": "fig_1_7.png",
+    "2_1": "fig_2_1.png",
+    "2_2": "fig_2_2.png",
+    "2_3": "fig_2_3.png",
+    "2_4": "fig_2_4.png",
+    "2_5": "fig_2_5.png",
+    "2_6": "fig_2_6.png",
+    "2_7": "fig_2_7.png",
+    "2_8": "fig_2_8.png",
+    "2_9": "fig_2_9.png",
+    "2_10": "fig_2_10.png",
+    "2_11": "fig_2_11.png",
+    "2_12": "fig_2_12.png",
+    "2_13": "fig_2_13.png",
+    "2_14": "fig_2_14.png",
+    "2_15": "fig_2_15.png",
+    "2_16": "fig_2_16.png",
+    "2_17": "fig_2_17.png",
+    "3_1": "fig_3_1.png",
+    "3_2": "fig_3_2.png",
+    "3_3": "fig_3_3.png",
+    "3_4": "fig_3_4.png",
+    "3_5": "fig_3_5.png",
+    "3_6": "fig_3_6.png",
+    "3_7": "fig_3_7.png",
+    "3_8": "fig_3_8.png",
+    "3_9": "fig_3_9.png",
+    "3_10": "fig_3_10.png",
+    "3_11": "fig_3_11.png",
+    "4_1": "fig_4_1.png",
+    "4_2": "fig_4_2.png",
+    "4_3": "fig_4_3.png",
+    "4_4": "fig_4_4.png",
+    "4_5": "fig_4_5.png",
+    "4_6": "fig_4_6.png",
+    "4_7": "fig_4_7.png",
+    "4_8": "fig_4_8.png",
+    "5_1": "fig_5_1.png",
+    "5_2": "fig_5_2.png",
+    "6_1": "fig_6_1.png",
+    "6_2": "fig_6_2.png",
+    "6_3": "fig_6_3.png",
+    "6_4": "fig_6_4.png",
+    "6_5": "fig_6_5.png",
+    "6_6": "fig_6_6.png",
+    "6_7": "fig_6_7.png",
+    "6_8": "fig_6_8.png",
+    "7_1": "fig_7_1.png",
+    "7_2": "fig_7_2.png",
+    "7_3": "fig_7_3.png",
+    "7_4": "fig_7_4.png",
+    "7_5": "fig_7_5.png",
+    "8_1": "fig_8_1.png",
+    "8_2": "fig_8_2.png",
+    "8_3": "fig_8_3.png",
+    "8_4": "fig_8_4.png",
+    "8_5": "fig_8_5.png",
+    "8_6": "fig_8_6.png",
+    "8_7": "fig_8_7.png",
+    "8_8": "fig_8_8.png",
+    "8_9": "fig_8_9.png",
+    "8_10": "fig_8_10.png",
+    "9_1": "fig_9_1.png",
+    "9_2": "fig_9_2.png",
+    "9_3": "fig_9_3.png",
+    "9_4": "fig_9_4.png",
+    "10_1": "fig_10_1.png",
+    "10_2": "fig_10_2.png",
+    "10_3": "fig_10_3.png",
+    "10_4": "fig_10_4.png",
+    "10_5": "fig_10_5.png",
+    "10_6": "fig_10_6.png",
+    "10_7": "fig_10_7.png",
+    "11_1": "fig_11_1.png",
+    "11_2": "fig_11_2.png",
+    "11_3": "fig_11_3.png",
+    "11_4": "fig_11_4.png",
+    "12_1": "fig_12_1.png",
+    "12_2": "fig_12_2.png",
+    "12_3": "fig_12_3.png",
+    "12_4": "fig_12_4.png",
+    "12_5": "fig_12_5.png",
+    "14_1": "fig_14_1.png",
+    "14_2": "fig_14_2.png",
+    "14_3": "fig_14_3.png",
+    "15_1": "fig_15_1.png",
+    "15_2": "fig_15_2.png",
+    "16_1": "fig_16_1.png",
+    "17_1": "fig_17_1.png",
+    "17_2": "fig_17_2.png",
+    "17_3": "fig_17_3.png"
+  },
+  "layout": "flat",
+  "details": {
+    "1": {
+      "file": "fig_1.png",
+      "page": 18,
+      "caption_bbox": [
+        122.08,
+        426.04,
+        309.88,
+        436.95
+      ],
+      "clip_bbox": [
+        102.6,
+        265.54,
+        329.38,
+        415.32
+      ],
+      "probe": "standalone_raster"
+    },
+    "2": {
+      "file": "fig_2.png",
+      "page": 21,
+      "caption_bbox": [
+        112.71,
+        291.84,
+        223.61,
+        302.95
+      ],
+      "clip_bbox": [
+        54.0,
+        71.99,
+        378.01,
+        278.53
+      ],
+      "probe": "standalone_raster"
+    },
+    "1_1": {
+      "file": "fig_1_1.png",
+      "page": 32,
+      "caption_bbox": [
+        54.0,
+        251.36,
+        354.6,
+        262.27
+      ],
+      "clip_bbox": [
+        121.89,
+        61.04,
+        253.67,
+        249.36
+      ],
+      "probe": "up"
+    },
+    "1_2": {
+      "file": "fig_1_2.png",
+      "page": 35,
+      "caption_bbox": [
+        60.09,
+        352.28,
+        371.92,
+        363.41
+      ],
+      "clip_bbox": [
+        91.83,
+        57.79,
+        365.07,
+        350.28
+      ],
+      "probe": "up"
+    },
+    "1_3": {
+      "file": "fig_1_3.png",
+      "page": 35,
+      "caption_bbox": [
+        110.52,
+        563.21,
+        321.45,
+        574.32
+      ],
+      "clip_bbox": [
+        135.0,
+        391.85,
+        297.0,
+        552.49
+      ],
+      "probe": "standalone_raster"
+    },
+    "1_4": {
+      "file": "fig_1_4.png",
+      "page": 39,
+      "caption_bbox": [
+        54.0,
+        338.99,
+        373.25,
+        349.9
+      ],
+      "clip_bbox": [
+        54.0,
+        123.09,
+        377.97,
+        328.27
+      ],
+      "probe": "standalone_raster"
+    },
+    "1_5": {
+      "file": "fig_1_5.png",
+      "page": 41,
+      "caption_bbox": [
+        122.42,
+        392.05,
+        250.41,
+        403.16
+      ],
+      "clip_bbox": [
+        54.0,
+        172.4,
+        377.97,
+        377.59
+      ],
+      "probe": "standalone_raster"
+    },
+    "1_6": {
+      "file": "fig_1_6.png",
+      "page": 43,
+      "caption_bbox": [
+        54.0,
+        416.54,
+        371.97,
+        427.45
+      ],
+      "clip_bbox": [
+        54.0,
+        214.39,
+        377.97,
+        405.82
+      ],
+      "probe": "standalone_raster"
+    },
+    "1_7": {
+      "file": "fig_1_7.png",
+      "page": 51,
+      "caption_bbox": [
+        146.74,
+        289.32,
+        284.27,
+        303.15
+      ],
+      "clip_bbox": [
+        54.0,
+        71.99,
+        378.01,
+        281.32
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_1": {
+      "file": "fig_2_1.png",
+      "page": 61,
+      "caption_bbox": [
+        54.0,
+        249.89,
+        297.26,
+        260.8
+      ],
+      "clip_bbox": [
+        199.8,
+        152.73,
+        232.2,
+        233.81
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_2": {
+      "file": "fig_2_2.png",
+      "page": 62,
+      "caption_bbox": [
+        119.3,
+        434.71,
+        312.7,
+        449.78
+      ],
+      "clip_bbox": [
+        54.0,
+        222.64,
+        378.01,
+        427.95
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_3": {
+      "file": "fig_2_3.png",
+      "page": 63,
+      "caption_bbox": [
+        54.0,
+        317.44,
+        361.77,
+        332.51
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.99,
+        310.68
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_4": {
+      "file": "fig_2_4.png",
+      "page": 64,
+      "caption_bbox": [
+        54.0,
+        282.79,
+        361.77,
+        297.86
+      ],
+      "clip_bbox": [
+        78.3,
+        72.0,
+        353.7,
+        276.03
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_5": {
+      "file": "fig_2_5.png",
+      "page": 67,
+      "caption_bbox": [
+        137.38,
+        288.06,
+        256.71,
+        299.17
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_6": {
+      "file": "fig_2_6.png",
+      "page": 69,
+      "caption_bbox": [
+        134.4,
+        283.02,
+        297.6,
+        294.14
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        272.3
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_7": {
+      "file": "fig_2_7.png",
+      "page": 71,
+      "caption_bbox": [
+        131.06,
+        288.06,
+        250.39,
+        299.17
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_8": {
+      "file": "fig_2_8.png",
+      "page": 73,
+      "caption_bbox": [
+        129.26,
+        287.9,
+        302.75,
+        299.01
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_9": {
+      "file": "fig_2_9.png",
+      "page": 75,
+      "caption_bbox": [
+        101.01,
+        287.9,
+        330.49,
+        300.45
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_10": {
+      "file": "fig_2_10.png",
+      "page": 77,
+      "caption_bbox": [
+        125.44,
+        291.27,
+        250.2,
+        302.38
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        272.3
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_11": {
+      "file": "fig_2_11.png",
+      "page": 81,
+      "caption_bbox": [
+        137.51,
+        364.12,
+        262.27,
+        375.23
+      ],
+      "clip_bbox": [
+        54.0,
+        152.75,
+        377.97,
+        353.06
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_12": {
+      "file": "fig_2_12.png",
+      "page": 85,
+      "caption_bbox": [
+        128.75,
+        286.34,
+        302.75,
+        299.01
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_13": {
+      "file": "fig_2_13.png",
+      "page": 88,
+      "caption_bbox": [
+        71.53,
+        288.66,
+        214.97,
+        299.77
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_14": {
+      "file": "fig_2_14.png",
+      "page": 90,
+      "caption_bbox": [
+        97.2,
+        391.53,
+        221.96,
+        402.64
+      ],
+      "clip_bbox": [
+        54.0,
+        179.39,
+        377.98,
+        380.81
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_15": {
+      "file": "fig_2_15.png",
+      "page": 93,
+      "caption_bbox": [
+        134.87,
+        305.47,
+        259.63,
+        316.58
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        281.36
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_16": {
+      "file": "fig_2_16.png",
+      "page": 95,
+      "caption_bbox": [
+        124.32,
+        432.7,
+        249.08,
+        443.81
+      ],
+      "clip_bbox": [
+        54.0,
+        208.55,
+        377.97,
+        413.73
+      ],
+      "probe": "standalone_raster"
+    },
+    "2_17": {
+      "file": "fig_2_17.png",
+      "page": 99,
+      "caption_bbox": [
+        139.13,
+        288.95,
+        290.25,
+        304.74
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        281.36
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_1": {
+      "file": "fig_3_1.png",
+      "page": 105,
+      "caption_bbox": [
+        143.26,
+        284.89,
+        287.54,
+        300.68
+      ],
+      "clip_bbox": [
+        54.0,
+        71.99,
+        378.01,
+        277.31
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_2": {
+      "file": "fig_3_2.png",
+      "page": 107,
+      "caption_bbox": [
+        130.79,
+        301.05,
+        250.13,
+        312.16
+      ],
+      "clip_bbox": [
+        54.0,
+        71.99,
+        378.01,
+        277.31
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_3": {
+      "file": "fig_3_3.png",
+      "page": 110,
+      "caption_bbox": [
+        145.88,
+        292.04,
+        286.12,
+        303.15
+      ],
+      "clip_bbox": [
+        54.0,
+        71.99,
+        378.01,
+        281.32
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_4": {
+      "file": "fig_3_4.png",
+      "page": 112,
+      "caption_bbox": [
+        116.58,
+        443.13,
+        267.01,
+        457.11
+      ],
+      "clip_bbox": [
+        54.0,
+        231.59,
+        378.01,
+        433.41
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_5": {
+      "file": "fig_3_5.png",
+      "page": 115,
+      "caption_bbox": [
+        125.98,
+        520.37,
+        306.02,
+        538.05
+      ],
+      "clip_bbox": [
+        54.0,
+        314.82,
+        378.01,
+        515.08
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_6": {
+      "file": "fig_3_6.png",
+      "page": 118,
+      "caption_bbox": [
+        112.46,
+        295.45,
+        250.48,
+        306.57
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        279.93
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_7": {
+      "file": "fig_3_7.png",
+      "page": 120,
+      "caption_bbox": [
+        102.74,
+        485.21,
+        329.17,
+        496.12
+      ],
+      "clip_bbox": [
+        54.0,
+        255.24,
+        378.01,
+        474.49
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_8": {
+      "file": "fig_3_8.png",
+      "page": 121,
+      "caption_bbox": [
+        127.03,
+        342.18,
+        304.91,
+        353.09
+      ],
+      "clip_bbox": [
+        86.4,
+        72.0,
+        345.58,
+        331.46
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_9": {
+      "file": "fig_3_9.png",
+      "page": 127,
+      "caption_bbox": [
+        113.8,
+        289.64,
+        317.0,
+        303.63
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        279.93
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_10": {
+      "file": "fig_3_10.png",
+      "page": 130,
+      "caption_bbox": [
+        111.49,
+        390.87,
+        236.25,
+        401.98
+      ],
+      "clip_bbox": [
+        54.0,
+        182.63,
+        377.97,
+        379.8
+      ],
+      "probe": "standalone_raster"
+    },
+    "3_11": {
+      "file": "fig_3_11.png",
+      "page": 132,
+      "caption_bbox": [
+        91.09,
+        283.19,
+        264.81,
+        294.3
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        272.21
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_1": {
+      "file": "fig_4_1.png",
+      "page": 141,
+      "caption_bbox": [
+        54.0,
+        319.51,
+        266.45,
+        341.1
+      ],
+      "clip_bbox": [
+        102.6,
+        72.0,
+        329.4,
+        311.43
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_2": {
+      "file": "fig_4_2.png",
+      "page": 144,
+      "caption_bbox": [
+        131.41,
+        420.27,
+        300.53,
+        431.18
+      ],
+      "clip_bbox": [
+        54.0,
+        206.59,
+        377.98,
+        409.55
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_3": {
+      "file": "fig_4_3.png",
+      "page": 149,
+      "caption_bbox": [
+        97.74,
+        416.02,
+        334.27,
+        427.14
+      ],
+      "clip_bbox": [
+        54.0,
+        210.57,
+        377.98,
+        405.3
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_4": {
+      "file": "fig_4_4.png",
+      "page": 154,
+      "caption_bbox": [
+        131.41,
+        279.85,
+        300.53,
+        290.76
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        269.13
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_5": {
+      "file": "fig_4_5.png",
+      "page": 155,
+      "caption_bbox": [
+        54.0,
+        365.41,
+        356.09,
+        376.32
+      ],
+      "clip_bbox": [
+        54.0,
+        157.56,
+        377.98,
+        354.69
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_6": {
+      "file": "fig_4_6.png",
+      "page": 157,
+      "caption_bbox": [
+        131.41,
+        282.76,
+        300.53,
+        293.67
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        272.04
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_7": {
+      "file": "fig_4_7.png",
+      "page": 160,
+      "caption_bbox": [
+        131.41,
+        429.52,
+        300.53,
+        440.43
+      ],
+      "clip_bbox": [
+        54.0,
+        215.84,
+        377.98,
+        418.8
+      ],
+      "probe": "standalone_raster"
+    },
+    "4_8": {
+      "file": "fig_4_8.png",
+      "page": 163,
+      "caption_bbox": [
+        131.41,
+        285.68,
+        300.53,
+        296.59
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        274.96
+      ],
+      "probe": "standalone_raster"
+    },
+    "5_1": {
+      "file": "fig_5_1.png",
+      "page": 178,
+      "caption_bbox": [
+        54.0,
+        403.97,
+        371.42,
+        415.09
+      ],
+      "clip_bbox": [
+        86.4,
+        204.26,
+        345.59,
+        393.24
+      ],
+      "probe": "standalone_raster"
+    },
+    "5_2": {
+      "file": "fig_5_2.png",
+      "page": 181,
+      "caption_bbox": [
+        54.0,
+        306.87,
+        375.77,
+        317.99
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        378.0,
+        296.15
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_1": {
+      "file": "fig_6_1.png",
+      "page": 194,
+      "caption_bbox": [
+        131.41,
+        519.83,
+        300.53,
+        530.74
+      ],
+      "clip_bbox": [
+        54.0,
+        303.75,
+        377.98,
+        509.11
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_2": {
+      "file": "fig_6_2.png",
+      "page": 196,
+      "caption_bbox": [
+        131.41,
+        276.93,
+        300.53,
+        287.84
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        266.21
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_3": {
+      "file": "fig_6_3.png",
+      "page": 198,
+      "caption_bbox": [
+        131.41,
+        467.63,
+        300.53,
+        478.54
+      ],
+      "clip_bbox": [
+        54.0,
+        260.8,
+        377.98,
+        456.91
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_4": {
+      "file": "fig_6_4.png",
+      "page": 200,
+      "caption_bbox": [
+        115.82,
+        356.42,
+        316.1,
+        367.32
+      ],
+      "clip_bbox": [
+        54.0,
+        156.96,
+        377.98,
+        345.7
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_5": {
+      "file": "fig_6_5.png",
+      "page": 202,
+      "caption_bbox": [
+        131.41,
+        503.06,
+        300.53,
+        513.97
+      ],
+      "clip_bbox": [
+        54.0,
+        298.12,
+        377.98,
+        492.34
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_6": {
+      "file": "fig_6_6.png",
+      "page": 205,
+      "caption_bbox": [
+        54.0,
+        455.1,
+        371.15,
+        466.01
+      ],
+      "clip_bbox": [
+        54.0,
+        235.25,
+        377.98,
+        444.38
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_7": {
+      "file": "fig_6_7.png",
+      "page": 209,
+      "caption_bbox": [
+        131.41,
+        364.8,
+        300.53,
+        375.71
+      ],
+      "clip_bbox": [
+        54.0,
+        159.86,
+        377.98,
+        354.08
+      ],
+      "probe": "standalone_raster"
+    },
+    "6_8": {
+      "file": "fig_6_8.png",
+      "page": 211,
+      "caption_bbox": [
+        147.73,
+        382.8,
+        284.26,
+        395.35
+      ],
+      "clip_bbox": [
+        54.0,
+        178.03,
+        377.98,
+        372.08
+      ],
+      "probe": "standalone_raster"
+    },
+    "7_1": {
+      "file": "fig_7_1.png",
+      "page": 217,
+      "caption_bbox": [
+        143.76,
+        562.39,
+        263.09,
+        573.5
+      ],
+      "clip_bbox": [
+        54.0,
+        351.11,
+        377.98,
+        551.33
+      ],
+      "probe": "standalone_raster"
+    },
+    "7_2": {
+      "file": "fig_7_2.png",
+      "page": 220,
+      "caption_bbox": [
+        116.4,
+        284.13,
+        315.6,
+        295.25
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        273.42
+      ],
+      "probe": "standalone_raster"
+    },
+    "7_3": {
+      "file": "fig_7_3.png",
+      "page": 225,
+      "caption_bbox": [
+        143.81,
+        286.71,
+        288.19,
+        297.82
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        275.99
+      ],
+      "probe": "standalone_raster"
+    },
+    "7_4": {
+      "file": "fig_7_4.png",
+      "page": 227,
+      "caption_bbox": [
+        125.83,
+        405.81,
+        306.18,
+        416.92
+      ],
+      "clip_bbox": [
+        54.0,
+        194.87,
+        377.98,
+        395.09
+      ],
+      "probe": "standalone_raster"
+    },
+    "7_5": {
+      "file": "fig_7_5.png",
+      "page": 229,
+      "caption_bbox": [
+        129.61,
+        353.61,
+        301.19,
+        369.11
+      ],
+      "clip_bbox": [
+        54.0,
+        144.25,
+        377.98,
+        344.46
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_1": {
+      "file": "fig_8_1.png",
+      "page": 236,
+      "caption_bbox": [
+        144.9,
+        406.11,
+        287.1,
+        417.22
+      ],
+      "clip_bbox": [
+        54.0,
+        191.06,
+        377.98,
+        395.39
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_2": {
+      "file": "fig_8_2.png",
+      "page": 237,
+      "caption_bbox": [
+        54.0,
+        523.44,
+        376.64,
+        534.35
+      ],
+      "clip_bbox": [
+        54.0,
+        304.78,
+        377.98,
+        512.72
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_3": {
+      "file": "fig_8_3.png",
+      "page": 239,
+      "caption_bbox": [
+        141.24,
+        286.03,
+        289.07,
+        301.35
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        276.33
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_4": {
+      "file": "fig_8_4.png",
+      "page": 240,
+      "caption_bbox": [
+        143.97,
+        332.04,
+        263.3,
+        343.15
+      ],
+      "clip_bbox": [
+        54.0,
+        113.93,
+        377.98,
+        318.26
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_5": {
+      "file": "fig_8_5.png",
+      "page": 242,
+      "caption_bbox": [
+        143.31,
+        533.6,
+        250.28,
+        544.72
+      ],
+      "clip_bbox": [
+        54.0,
+        312.22,
+        377.98,
+        516.55
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_6": {
+      "file": "fig_8_6.png",
+      "page": 245,
+      "caption_bbox": [
+        147.01,
+        321.35,
+        283.8,
+        335.44
+      ],
+      "clip_bbox": [
+        54.0,
+        110.32,
+        377.98,
+        311.74
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_7": {
+      "file": "fig_8_7.png",
+      "page": 246,
+      "caption_bbox": [
+        138.32,
+        390.47,
+        257.66,
+        401.58
+      ],
+      "clip_bbox": [
+        54.0,
+        172.36,
+        377.98,
+        376.69
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_8": {
+      "file": "fig_8_8.png",
+      "page": 248,
+      "caption_bbox": [
+        131.49,
+        421.29,
+        272.51,
+        435.38
+      ],
+      "clip_bbox": [
+        54.0,
+        202.89,
+        377.98,
+        407.22
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_9": {
+      "file": "fig_8_9.png",
+      "page": 250,
+      "caption_bbox": [
+        140.69,
+        287.07,
+        260.02,
+        298.18
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        272.21
+      ],
+      "probe": "standalone_raster"
+    },
+    "8_10": {
+      "file": "fig_8_10.png",
+      "page": 253,
+      "caption_bbox": [
+        127.75,
+        286.0,
+        252.51,
+        297.11
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        272.21
+      ],
+      "probe": "standalone_raster"
+    },
+    "9_1": {
+      "file": "fig_9_1.png",
+      "page": 263,
+      "caption_bbox": [
+        144.05,
+        419.62,
+        287.95,
+        430.74
+      ],
+      "clip_bbox": [
+        54.0,
+        201.49,
+        377.98,
+        408.9
+      ],
+      "probe": "standalone_raster"
+    },
+    "9_2": {
+      "file": "fig_9_2.png",
+      "page": 264,
+      "caption_bbox": [
+        54.0,
+        290.13,
+        365.86,
+        301.24
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        279.41
+      ],
+      "probe": "standalone_raster"
+    },
+    "9_3": {
+      "file": "fig_9_3.png",
+      "page": 272,
+      "caption_bbox": [
+        54.0,
+        377.3,
+        373.37,
+        395.18
+      ],
+      "clip_bbox": [
+        54.0,
+        167.88,
+        377.98,
+        372.21
+      ],
+      "probe": "standalone_raster"
+    },
+    "9_4": {
+      "file": "fig_9_4.png",
+      "page": 274,
+      "caption_bbox": [
+        109.33,
+        478.69,
+        238.51,
+        489.8
+      ],
+      "clip_bbox": [
+        54.0,
+        263.63,
+        377.98,
+        467.97
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_1": {
+      "file": "fig_10_1.png",
+      "page": 279,
+      "caption_bbox": [
+        141.0,
+        527.7,
+        291.0,
+        538.81
+      ],
+      "clip_bbox": [
+        54.0,
+        309.56,
+        377.98,
+        516.98
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_2": {
+      "file": "fig_10_2.png",
+      "page": 280,
+      "caption_bbox": [
+        78.54,
+        289.64,
+        353.46,
+        302.21
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        279.93
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_3": {
+      "file": "fig_10_3.png",
+      "page": 284,
+      "caption_bbox": [
+        129.2,
+        286.59,
+        275.84,
+        299.6
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        277.7
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_4": {
+      "file": "fig_10_4.png",
+      "page": 286,
+      "caption_bbox": [
+        144.94,
+        479.94,
+        286.56,
+        492.04
+      ],
+      "clip_bbox": [
+        54.0,
+        264.88,
+        377.98,
+        469.22
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_5": {
+      "file": "fig_10_5.png",
+      "page": 287,
+      "caption_bbox": [
+        135.37,
+        562.39,
+        260.12,
+        573.5
+      ],
+      "clip_bbox": [
+        54.0,
+        349.57,
+        377.98,
+        551.33
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_6": {
+      "file": "fig_10_6.png",
+      "page": 290,
+      "caption_bbox": [
+        128.31,
+        286.84,
+        302.49,
+        301.01
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        277.7
+      ],
+      "probe": "standalone_raster"
+    },
+    "10_7": {
+      "file": "fig_10_7.png",
+      "page": 292,
+      "caption_bbox": [
+        141.82,
+        287.05,
+        289.68,
+        299.15
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        276.33
+      ],
+      "probe": "standalone_raster"
+    },
+    "11_1": {
+      "file": "fig_11_1.png",
+      "page": 297,
+      "caption_bbox": [
+        135.71,
+        543.55,
+        296.29,
+        554.66
+      ],
+      "clip_bbox": [
+        54.0,
+        301.76,
+        377.98,
+        532.83
+      ],
+      "probe": "standalone_raster"
+    },
+    "11_2": {
+      "file": "fig_11_2.png",
+      "page": 303,
+      "caption_bbox": [
+        141.04,
+        358.83,
+        265.8,
+        369.94
+      ],
+      "clip_bbox": [
+        54.0,
+        150.63,
+        377.98,
+        347.77
+      ],
+      "probe": "standalone_raster"
+    },
+    "11_3": {
+      "file": "fig_11_3.png",
+      "page": 305,
+      "caption_bbox": [
+        123.9,
+        287.9,
+        248.66,
+        299.01
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "11_4": {
+      "file": "fig_11_4.png",
+      "page": 307,
+      "caption_bbox": [
+        131.14,
+        289.38,
+        255.9,
+        300.49
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.97,
+        277.18
+      ],
+      "probe": "standalone_raster"
+    },
+    "12_1": {
+      "file": "fig_12_1.png",
+      "page": 314,
+      "caption_bbox": [
+        54.0,
+        290.13,
+        368.0,
+        301.24
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        279.41
+      ],
+      "probe": "standalone_raster"
+    },
+    "12_2": {
+      "file": "fig_12_2.png",
+      "page": 328,
+      "caption_bbox": [
+        128.7,
+        285.68,
+        303.24,
+        296.59
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        274.96
+      ],
+      "probe": "standalone_raster"
+    },
+    "12_3": {
+      "file": "fig_12_3.png",
+      "page": 329,
+      "caption_bbox": [
+        128.7,
+        467.11,
+        303.24,
+        478.02
+      ],
+      "clip_bbox": [
+        54.0,
+        262.0,
+        377.98,
+        456.39
+      ],
+      "probe": "standalone_raster"
+    },
+    "12_4": {
+      "file": "fig_12_4.png",
+      "page": 332,
+      "caption_bbox": [
+        124.69,
+        282.68,
+        306.11,
+        295.59
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        273.42
+      ],
+      "probe": "standalone_raster"
+    },
+    "12_5": {
+      "file": "fig_12_5.png",
+      "page": 335,
+      "caption_bbox": [
+        139.38,
+        292.3,
+        264.13,
+        303.41
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        377.98,
+        280.1
+      ],
+      "probe": "standalone_raster"
+    },
+    "14_1": {
+      "file": "fig_14_1.png",
+      "page": 349,
+      "caption_bbox": [
+        54.0,
+        258.98,
+        357.39,
+        269.89
+      ],
+      "clip_bbox": [
+        125.13,
+        59.64,
+        306.87,
+        256.98
+      ],
+      "probe": "up"
+    },
+    "14_2": {
+      "file": "fig_14_2.png",
+      "page": 354,
+      "caption_bbox": [
+        54.0,
+        413.46,
+        346.31,
+        426.31
+      ],
+      "clip_bbox": [
+        54.0,
+        159.74,
+        378.01,
+        402.74
+      ],
+      "probe": "standalone_raster"
+    },
+    "14_3": {
+      "file": "fig_14_3.png",
+      "page": 356,
+      "caption_bbox": [
+        55.45,
+        403.18,
+        376.49,
+        414.29
+      ],
+      "clip_bbox": [
+        54.0,
+        220.43,
+        377.98,
+        392.46
+      ],
+      "probe": "standalone_raster"
+    },
+    "15_1": {
+      "file": "fig_15_1.png",
+      "page": 365,
+      "caption_bbox": [
+        73.15,
+        449.1,
+        358.77,
+        460.01
+      ],
+      "clip_bbox": [
+        94.5,
+        214.86,
+        337.5,
+        438.38
+      ],
+      "probe": "standalone_raster"
+    },
+    "15_2": {
+      "file": "fig_15_2.png",
+      "page": 371,
+      "caption_bbox": [
+        54.0,
+        480.62,
+        373.87,
+        491.53
+      ],
+      "clip_bbox": [
+        110.7,
+        275.48,
+        321.3,
+        469.9
+      ],
+      "probe": "standalone_raster"
+    },
+    "16_1": {
+      "file": "fig_16_1.png",
+      "page": 391,
+      "caption_bbox": [
+        54.0,
+        380.14,
+        371.19,
+        391.05
+      ],
+      "clip_bbox": [
+        54.0,
+        110.22,
+        378.0,
+        369.42
+      ],
+      "probe": "standalone_raster"
+    },
+    "17_1": {
+      "file": "fig_17_1.png",
+      "page": 406,
+      "caption_bbox": [
+        54.0,
+        510.29,
+        368.22,
+        525.33
+      ],
+      "clip_bbox": [
+        54.0,
+        298.66,
+        378.0,
+        503.4
+      ],
+      "probe": "standalone_raster"
+    },
+    "17_2": {
+      "file": "fig_17_2.png",
+      "page": 408,
+      "caption_bbox": [
+        139.32,
+        476.95,
+        292.68,
+        489.06
+      ],
+      "clip_bbox": [
+        70.2,
+        280.63,
+        361.79,
+        466.23
+      ],
+      "probe": "standalone_raster"
+    },
+    "17_3": {
+      "file": "fig_17_3.png",
+      "page": 409,
+      "caption_bbox": [
+        54.0,
+        276.76,
+        371.12,
+        287.87
+      ],
+      "clip_bbox": [
+        54.0,
+        72.0,
+        378.0,
+        266.04
+      ],
+      "probe": "standalone_raster"
+    }
+  }
+}

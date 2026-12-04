@@ -1,0 +1,19 @@
+{
+  "count": 1,
+  "tables": {
+    "tbl_p0373_i001": "tbl_p0373_i001.png"
+  },
+  "details": {
+    "tbl_p0373_i001": {
+      "file": "tbl_p0373_i001.png",
+      "page": 373,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        111.34,
+        83.77,
+        225.91,
+        228.71
+      ]
+    }
+  }
+}

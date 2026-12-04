@@ -1,8 +1,0 @@
-{
-  "image": "fig_3.png",
-  "action": "trim_band",
-  "reason": "clipped_body_prose_top",
-  "edge": "top",
-  "resolved": true,
-  "resolution": "A_trim"
-}

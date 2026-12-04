@@ -1,0 +1,157 @@
+{
+  "book": "advanced-calculus-explored",
+  "max_chars": 20000,
+  "chunk_count": 25,
+  "chunks": [
+    {
+      "source": "00_About_the_Author.md",
+      "part": 1,
+      "chunk_file": "00_About_the_Author__p01.md",
+      "chars": 4968
+    },
+    {
+      "source": "01_Preface.md",
+      "part": 1,
+      "chunk_file": "01_Preface__p01.md",
+      "chars": 4731
+    },
+    {
+      "source": "02_Differential_Calculus.md",
+      "part": 1,
+      "chunk_file": "02_Differential_Calculus__p01.md",
+      "chars": 20162
+    },
+    {
+      "source": "03_Basic_Integration.md",
+      "part": 1,
+      "chunk_file": "03_Basic_Integration__p01.md",
+      "chars": 24034
+    },
+    {
+      "source": "04_Feynmans_Trick.md",
+      "part": 1,
+      "chunk_file": "04_Feynmans_Trick__p01.md",
+      "chars": 16659
+    },
+    {
+      "source": "05_Sums_of_Simple_Series.md",
+      "part": 1,
+      "chunk_file": "05_Sums_of_Simple_Series__p01.md",
+      "chars": 17709
+    },
+    {
+      "source": "06_Prerequisites.md",
+      "part": 1,
+      "chunk_file": "06_Prerequisites__p01.md",
+      "chars": 17086
+    },
+    {
+      "source": "07_Evaluating_Series.md",
+      "part": 1,
+      "chunk_file": "07_Evaluating_Series__p01.md",
+      "chars": 11073
+    },
+    {
+      "source": "08_Series_and_Integrals.md",
+      "part": 1,
+      "chunk_file": "08_Series_and_Integrals__p01.md",
+      "chars": 8044
+    },
+    {
+      "source": "09_Fractional_Part_Integrals.md",
+      "part": 1,
+      "chunk_file": "09_Fractional_Part_Integrals__p01.md",
+      "chars": 12196
+    },
+    {
+      "source": "10_Gamma_Function.md",
+      "part": 1,
+      "chunk_file": "10_Gamma_Function__p01.md",
+      "chars": 7613
+    },
+    {
+      "source": "11_Polygamma_Functions.md",
+      "part": 1,
+      "chunk_file": "11_Polygamma_Functions__p01.md",
+      "chars": 7660
+    },
+    {
+      "source": "12_Beta_Function.md",
+      "part": 1,
+      "chunk_file": "12_Beta_Function__p01.md",
+      "chars": 7192
+    },
+    {
+      "source": "13_Zeta_Function.md",
+      "part": 1,
+      "chunk_file": "13_Zeta_Function__p01.md",
+      "chars": 15197
+    },
+    {
+      "source": "14_The_Big_Picture.md",
+      "part": 1,
+      "chunk_file": "14_The_Big_Picture__p01.md",
+      "chars": 2528
+    },
+    {
+      "source": "15_Classical_Mechanics.md",
+      "part": 1,
+      "chunk_file": "15_Classical_Mechanics__p01.md",
+      "chars": 10468
+    },
+    {
+      "source": "16_Physical_Chemistry.md",
+      "part": 1,
+      "chunk_file": "16_Physical_Chemistry__p01.md",
+      "chars": 15978
+    },
+    {
+      "source": "17_Statistical_Mechanics.md",
+      "part": 1,
+      "chunk_file": "17_Statistical_Mechanics__p01.md",
+      "chars": 17215
+    },
+    {
+      "source": "18_Miscellaneous.md",
+      "part": 1,
+      "chunk_file": "18_Miscellaneous__p01.md",
+      "chars": 7829
+    },
+    {
+      "source": "19_Appendix_A.md",
+      "part": 1,
+      "chunk_file": "19_Appendix_A__p01.md",
+      "chars": 5175
+    },
+    {
+      "source": "20_Appendix_B.md",
+      "part": 1,
+      "chunk_file": "20_Appendix_B__p01.md",
+      "chars": 2552
+    },
+    {
+      "source": "21_Acknowledgements.md",
+      "part": 1,
+      "chunk_file": "21_Acknowledgements__p01.md",
+      "chars": 2133
+    },
+    {
+      "source": "22_Answers.md",
+      "part": 1,
+      "chunk_file": "22_Answers__p01.md",
+      "chars": 1292
+    },
+    {
+      "source": "23_Integral_Table.md",
+      "part": 1,
+      "chunk_file": "23_Integral_Table__p01.md",
+      "chars": 666
+    },
+    {
+      "source": "24_Trigonometric_Identities.md",
+      "part": 1,
+      "chunk_file": "24_Trigonometric_Identities__p01.md",
+      "chars": 1411
+    }
+  ]
+}

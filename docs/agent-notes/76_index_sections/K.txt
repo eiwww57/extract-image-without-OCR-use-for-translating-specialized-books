@@ -1,0 +1,1 @@
+K Kahn, Bob, 375, 376 Kahn, Robert ARPAnet development and, 59–61 TCP/IP creation and, 228 Karels, Mike, 301 key, 611 key agreement 4G/5G cellular networks, 664–667 Kleinrock, Leonard, 59, 78–80, 375 known-plaintext attack, 613

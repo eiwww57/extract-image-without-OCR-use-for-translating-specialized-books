@@ -226,3 +226,6 @@ __marimo__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local test suite (keep on disk, exclude from GitHub)
+tests/

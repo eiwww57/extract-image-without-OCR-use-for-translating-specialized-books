@@ -109,15 +109,10 @@ def cmd_prepare(args):
         ]
         if args.include_front_matter:
             pdf_cmd.append("--include-front-matter")
+        if getattr(args, "toc_level", "auto") != "auto":
+            pdf_cmd.extend(["--toc-level", args.toc_level])
         _append_perf_flags(pdf_cmd, args, allow_cache=False)
-        fig_cmd = [
-            sys.executable,
-            str(EXTRACT_SCRIPTS / "pdf_figure_extractor.py"),
-            src,
-            "--out-dir",
-            images_dir,
-        ]
-        run_steps_parallel([pdf_cmd, fig_cmd])
+        run_step(pdf_cmd)
     else:
         print(f"ERROR: Unsupported file format '{ext}'. Expected .epub or .pdf.")
         sys.exit(1)
@@ -225,7 +220,12 @@ def cmd_postprocess(args):
                 args.pdf,
                 "--out-dir",
                 os.path.join("output", args.book, "images"),
+                "--layout",
+                "auto",
             ]
+            raw_dir_path = os.path.join(REPO_ROOT, "raw", args.book)
+            if os.path.isdir(raw_dir_path):
+                fig_cmd.extend(["--raw-dir", os.path.join("raw", args.book)])
             _append_perf_flags(fig_cmd, args, allow_cache=True)
             run_step(fig_cmd)
             tab_cmd = [
@@ -320,7 +320,14 @@ def cmd_figures(args):
         args.pdf,
         "--out-dir",
         images_dir,
+        "--layout",
+        getattr(args, "layout", "auto"),
+        "--embedded-fallback",
+        getattr(args, "embedded_fallback", "auto"),
     ]
+    raw_dir = os.path.join(REPO_ROOT, "raw", args.book)
+    if os.path.isdir(raw_dir):
+        cmd.extend(["--raw-dir", os.path.join("raw", args.book)])
     if args.page_start is not None:
         cmd.extend(["--page-start", str(args.page_start)])
     if args.page_end is not None:
@@ -447,10 +454,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Automated book translation pipeline orchestrator.")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    p_prep = subparsers.add_parser("prepare", help="Extract text to raw/<book>/ and images to output/<book>/images/")
+    p_prep = subparsers.add_parser(
+        "prepare",
+        help="Extract text to raw/<book>/ (for .epub also images; for .pdf run 'figures')",
+    )
     p_prep.add_argument("source", help="Path to .epub or .pdf file")
     p_prep.add_argument("--book", required=True, help="Book folder slug (e.g. beyond-vibe-coding)")
     p_prep.add_argument("--include-front-matter", action="store_true", help="Include Cover/Copyright/TOC in PDF extraction")
+    p_prep.add_argument(
+        "--toc-level",
+        choices=("auto", "1", "2"),
+        default="auto",
+        help="TOC split level for PDFs: auto (default), 1 (legacy level-1 only), or 2 (split by level-2)",
+    )
     p_prep.add_argument("--workers", type=int, help="Parallel worker processes for PDF text extraction")
     p_prep.set_defaults(func=cmd_prepare)
 
@@ -508,6 +524,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--debug-overlay",
         action="store_true",
         help="Write debug_pXXXX.png overlays with caption/clip boxes",
+    )
+    p_fig.add_argument(
+        "--layout",
+        choices=("auto", "flat", "per-section"),
+        default="auto",
+        help="Output layout: auto-detect section-reset numbering, flat, or per-section",
+    )
+    p_fig.add_argument(
+        "--embedded-fallback",
+        choices=("auto", "off"),
+        default="auto",
+        help="Auto-extract embedded rasters when a PDF has 0 Figure captions (default: auto; off for legacy 0-figure behavior)",
     )
     p_fig.add_argument("--workers", type=int, help="Parallel worker processes (default: auto)")
     p_fig.add_argument("--no-cache", action="store_true", help="Disable disk layout cache")

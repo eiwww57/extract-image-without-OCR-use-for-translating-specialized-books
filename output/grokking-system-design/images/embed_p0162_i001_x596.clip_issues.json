@@ -1,0 +1,17 @@
+{
+  "image": "embed_p0162_i001_x596.png",
+  "action": "A_trim",
+  "top_trim": 23,
+  "bottom_trim": null,
+  "left_trim": null,
+  "right_trim": null,
+  "resolved": true,
+  "crop_box_xyxy": [
+    0,
+    23,
+    989,
+    547
+  ],
+  "reason": "clipped_body_prose_edge",
+  "resolution": "A_trim"
+}

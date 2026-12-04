@@ -158,6 +158,19 @@ def normalize_find_tables_extract(raw: list[list[str | None]]) -> list[list[str]
                 return out
 
     cleaned = [[((c or "").replace("\n", " ")).strip() for c in row] for row in raw]
+    cleaned = [r for r in cleaned if any(cell for cell in r)]
+    if cleaned:
+        max_cols = max(len(r) for r in cleaned)
+        non_empty_cols = [
+            j
+            for j in range(max_cols)
+            if any(j < len(r) and r[j] for r in cleaned)
+        ]
+        if non_empty_cols and len(non_empty_cols) < max_cols:
+            cleaned = [
+                [r[j] if j < len(r) else "" for j in non_empty_cols]
+                for r in cleaned
+            ]
     if len(cleaned) >= 2 and all(len(r) >= 2 for r in cleaned[: min(3, len(cleaned))]):
         return cleaned
     return None

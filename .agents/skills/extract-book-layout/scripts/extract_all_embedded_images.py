@@ -203,6 +203,22 @@ def _obstacle_bounds(
     return wall_left, ceil_y, wall_right, floor_y
 
 
+def _is_tinted_banner_rect(item: dict, page_w: float, page_h: float) -> pymupdf.Rect | None:
+    """Detect wide non-white filled heading/section banner boxes (e.g. Educative green bars)."""
+    fill = item.get("fill")
+    r = item.get("rect")
+    if not fill or not r or len(fill) < 3:
+        return None
+    if min(float(c) for c in fill[:3]) >= 0.97:
+        return None
+    rr = pymupdf.Rect(r)
+    if rr.width < page_w * 0.50 or rr.width >= page_w * 0.98:
+        return None
+    if rr.height < 16.0 or rr.height > page_h * 0.35:
+        return None
+    return rr
+
+
 def _compute_render_clip(
     page: pymupdf.Page,
     base_rect: pymupdf.Rect,
@@ -211,14 +227,28 @@ def _compute_render_clip(
     pad: float = 12.0,
 ) -> pymupdf.Rect:
     """Expand base_rect for attached vector annotations/short labels, clamped against prose."""
-    wall_left, ceil_y, wall_right, floor_y = _obstacle_bounds(page, base_rect, obstacles)
+    page_w = float(page.rect.width)
+    page_h = float(page.rect.height)
+    drawings = get_page_context(page).drawings
+
+    # Clamp against wide non-white filled section banners sitting strictly above/below base_rect
+    external_banners: list[pymupdf.Rect] = []
+    for item in drawings:
+        br = _is_tinted_banner_rect(item, page_w, page_h)
+        if br is not None and (br.y1 <= base_rect.y0 + 3.0 or br.y0 >= base_rect.y1 - 3.0):
+            external_banners.append(br)
+    eff_obstacles = obstacles + external_banners if external_banners else obstacles
+
+    wall_left, ceil_y, wall_right, floor_y = _obstacle_bounds(page, base_rect, eff_obstacles)
     safe_box = pymupdf.Rect(wall_left, ceil_y, wall_right, floor_y)
 
     u = pymupdf.Rect(base_rect)
     # 1. Include vector drawings (e.g. dimension arrows) attached near base_rect
-    for item in get_page_context(page).drawings:
+    for item in drawings:
         r = item.get("rect")
         if not r or _is_callout_frame(item):
+            continue
+        if _is_tinted_banner_rect(item, page_w, page_h) is not None:
             continue
         rr = pymupdf.Rect(r)
         if rr.height <= 1.5 and rr.width > page.rect.width * 0.55:
@@ -247,8 +277,8 @@ def _compute_render_clip(
             continue
         u |= lr
 
-    # Re-clamp after expansion so pad never touches adjacent prose/captions
-    wall_left, ceil_y, wall_right, floor_y = _obstacle_bounds(page, u, obstacles)
+    # Re-clamp after expansion so pad never touches adjacent prose/captions/banners
+    wall_left, ceil_y, wall_right, floor_y = _obstacle_bounds(page, u, eff_obstacles)
     clip = pymupdf.Rect(
         max(page.rect.x0, wall_left, u.x0 - pad),
         max(page.rect.y0, ceil_y, u.y0 - pad),
@@ -446,6 +476,7 @@ def extract_all_embedded_images(
     force: bool = True,
     merge_gap: float = 4.0,
     workers: int | None = None,
+    write_manifest_file: bool = True,
 ) -> list[dict]:
     doc = pymupdf.open(pdf_path)
     try:
@@ -496,14 +527,15 @@ def extract_all_embedded_images(
         evict_doc_context_cache(doc)
         doc.close()
 
-    manifest_path = os.path.join(out_dir, "embedded_images_manifest.json")
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(
-            {"pdf": os.path.basename(pdf_path), "count": len(records), "images": records},
-            f,
-            indent=2,
-            ensure_ascii=False,
-        )
+    if write_manifest_file:
+        manifest_path = os.path.join(out_dir, "embedded_images_manifest.json")
+        with open(manifest_path, "w", encoding="utf-8") as f:
+            json.dump(
+                {"pdf": os.path.basename(pdf_path), "count": len(records), "images": records},
+                f,
+                indent=2,
+                ensure_ascii=False,
+            )
     return records
 
 
