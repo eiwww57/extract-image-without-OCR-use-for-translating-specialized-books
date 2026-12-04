@@ -1,0 +1,1172 @@
+{
+  "pdf": "Calculus Early Transcendentals, Metric Edition by Stewart J., Clegg D., Watson S (by Stewart J., Clegg D., Watson S.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+  "count": 39,
+  "images": [
+    {
+      "file": "embed_p0314_i001_x3244.png",
+      "page": 314,
+      "index_on_page": 1,
+      "xref": 3244,
+      "xrefs": [
+        3244
+      ],
+      "tile_count": 1,
+      "width": 540,
+      "height": 309,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        72.32,
+        0.0,
+        612.05,
+        309.22
+      ],
+      "clip_bbox": [
+        60.32,
+        0.0,
+        612.05,
+        311.76
+      ]
+    },
+    {
+      "file": "embed_p0320_i001_x3286.png",
+      "page": 320,
+      "index_on_page": 1,
+      "xref": 3286,
+      "xrefs": [
+        3286
+      ],
+      "tile_count": 1,
+      "width": 130,
+      "height": 138,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        78.61,
+        496.15,
+        208.36,
+        634.53
+      ],
+      "clip_bbox": [
+        59.29,
+        484.15,
+        220.36,
+        646.53
+      ]
+    },
+    {
+      "file": "embed_p0324_i001_x0.png",
+      "page": 324,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 84,
+      "height": 82,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        88.0,
+        143.0,
+        172.0,
+        225.0
+      ],
+      "clip_bbox": [
+        60.03,
+        131.0,
+        221.9,
+        245.86
+      ]
+    },
+    {
+      "file": "embed_p0324_i002_x0.png",
+      "page": 324,
+      "index_on_page": 2,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 3,
+      "width": 44,
+      "height": 91,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        152.0,
+        311.0,
+        196.0,
+        402.0
+      ],
+      "clip_bbox": [
+        140.0,
+        299.0,
+        208.0,
+        414.0
+      ]
+    },
+    {
+      "file": "embed_p0324_i003_x0.png",
+      "page": 324,
+      "index_on_page": 3,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 104,
+      "height": 105,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        108.0,
+        476.0,
+        212.0,
+        581.0
+      ],
+      "clip_bbox": [
+        60.02,
+        458.14,
+        223.53,
+        582.99
+      ]
+    },
+    {
+      "file": "embed_p0325_i001_x3335.png",
+      "page": 325,
+      "index_on_page": 1,
+      "xref": 3335,
+      "xrefs": [
+        3335,
+        3339,
+        3347,
+        3351,
+        3355,
+        3359,
+        3363,
+        3367,
+        3371,
+        3375,
+        3379,
+        3382,
+        3385,
+        3388,
+        3391,
+        3395,
+        3399,
+        3403,
+        3407,
+        3411,
+        3415,
+        3419,
+        3423,
+        3427,
+        3431,
+        3435,
+        3439,
+        3443,
+        3447,
+        3451,
+        3455,
+        3459,
+        3463,
+        3467,
+        3471,
+        3475,
+        3479,
+        3482,
+        3486,
+        3490,
+        3494,
+        3498,
+        3501,
+        3504,
+        3508,
+        3511,
+        3515,
+        3518,
+        3521,
+        3525,
+        3529,
+        3533,
+        3536,
+        3540,
+        3543,
+        3546,
+        3549,
+        3552,
+        3555,
+        3558,
+        3561,
+        3563,
+        3566,
+        3569,
+        3571,
+        3574,
+        3577,
+        3580,
+        3584,
+        3587,
+        3590,
+        3592,
+        3596,
+        3600,
+        3604,
+        3607,
+        3610,
+        3613,
+        3615,
+        3618,
+        3621,
+        3624,
+        3627,
+        3630,
+        3633,
+        3635,
+        3639,
+        3642,
+        3645,
+        3649,
+        3652,
+        3655,
+        3658,
+        3662,
+        3666,
+        3670,
+        3674,
+        3678,
+        3681,
+        3685,
+        3689,
+        3692,
+        3696,
+        3699,
+        3703,
+        3706,
+        3710,
+        3714,
+        3718,
+        3722,
+        3725,
+        3729,
+        3732,
+        3736,
+        3740,
+        3744,
+        3748,
+        3752,
+        3756,
+        3760,
+        3763,
+        3767,
+        3771,
+        3775,
+        3778,
+        3781,
+        3784,
+        3788,
+        3792,
+        3795,
+        3799,
+        3802,
+        3806,
+        3809,
+        3812,
+        3816,
+        3820,
+        3823,
+        3826,
+        3830,
+        3833,
+        3836,
+        3841,
+        3844,
+        3847,
+        3851,
+        3855,
+        3859,
+        3863,
+        3867,
+        3871,
+        3875,
+        3878,
+        3882,
+        3928
+      ],
+      "tile_count": 181,
+      "width": 602,
+      "height": 685,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        44.81,
+        78.73,
+        189.43,
+        253.35
+      ],
+      "clip_bbox": [
+        32.81,
+        66.73,
+        194.75,
+        265.35
+      ]
+    },
+    {
+      "file": "embed_p0325_i002_x3332.png",
+      "page": 325,
+      "index_on_page": 2,
+      "xref": 3332,
+      "xrefs": [
+        3332
+      ],
+      "tile_count": 1,
+      "width": 335,
+      "height": 145,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        205.62,
+        135.36,
+        540.66,
+        280.56
+      ],
+      "clip_bbox": [
+        204.97,
+        126.82,
+        552.66,
+        292.56
+      ]
+    },
+    {
+      "file": "embed_p0353_i001_x0.png",
+      "page": 353,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 105,
+      "height": 85,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        72.0,
+        140.0,
+        180.0,
+        225.0
+      ],
+      "clip_bbox": [
+        60.0,
+        121.52,
+        251.99,
+        236.99
+      ]
+    },
+    {
+      "file": "embed_p0354_i001_x3972.png",
+      "page": 354,
+      "index_on_page": 1,
+      "xref": 3972,
+      "xrefs": [
+        3972
+      ],
+      "tile_count": 1,
+      "width": 131,
+      "height": 184,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        79.86,
+        305.14,
+        211.22,
+        488.71
+      ],
+      "clip_bbox": [
+        80.3,
+        295.1,
+        223.22,
+        500.71
+      ]
+    },
+    {
+      "file": "embed_p0363_i001_x3985.png",
+      "page": 363,
+      "index_on_page": 1,
+      "xref": 3985,
+      "xrefs": [
+        3985,
+        3987,
+        3989,
+        3991
+      ],
+      "tile_count": 5,
+      "width": 105,
+      "height": 68,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        313.5,
+        89.84,
+        526.65,
+        157.47
+      ],
+      "clip_bbox": [
+        301.5,
+        76.29,
+        538.65,
+        166.09
+      ]
+    },
+    {
+      "file": "embed_p0372_i001_x4035.png",
+      "page": 372,
+      "index_on_page": 1,
+      "xref": 4035,
+      "xrefs": [
+        4035,
+        4038
+      ],
+      "tile_count": 3,
+      "width": 299,
+      "height": 141,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        72.0,
+        162.85,
+        216.0,
+        249.15
+      ],
+      "clip_bbox": [
+        60.0,
+        150.85,
+        228.0,
+        246.55
+      ]
+    },
+    {
+      "file": "embed_p0372_i002_x4047.png",
+      "page": 372,
+      "index_on_page": 2,
+      "xref": 4047,
+      "xrefs": [
+        4047,
+        4050
+      ],
+      "tile_count": 3,
+      "width": 299,
+      "height": 119,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        72.0,
+        361.96,
+        216.0,
+        437.7
+      ],
+      "clip_bbox": [
+        60.0,
+        349.96,
+        223.52,
+        443.98
+      ]
+    },
+    {
+      "file": "embed_p0373_i001_x4067.png",
+      "page": 373,
+      "index_on_page": 1,
+      "xref": 4067,
+      "xrefs": [
+        4067
+      ],
+      "tile_count": 4,
+      "width": 278,
+      "height": 85,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        36.0,
+        64.0,
+        103.0,
+        157.0
+      ],
+      "clip_bbox": [
+        24.0,
+        52.0,
+        122.42,
+        164.76
+      ]
+    },
+    {
+      "file": "embed_p0373_i002_x0.png",
+      "page": 373,
+      "index_on_page": 2,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 55,
+      "height": 83,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        109.0,
+        207.0,
+        164.0,
+        299.0
+      ],
+      "clip_bbox": [
+        24.02,
+        182.3,
+        183.68,
+        319.76
+      ]
+    },
+    {
+      "file": "embed_p0375_i001_x4091.png",
+      "page": 375,
+      "index_on_page": 1,
+      "xref": 4091,
+      "xrefs": [
+        4091,
+        4094
+      ],
+      "tile_count": 3,
+      "width": 108,
+      "height": 392,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        35.77,
+        64.69,
+        127.6,
+        253.0
+      ],
+      "clip_bbox": [
+        23.77,
+        52.69,
+        139.6,
+        259.06
+      ]
+    },
+    {
+      "file": "embed_p0378_i001_x4139.png",
+      "page": 378,
+      "index_on_page": 1,
+      "xref": 4139,
+      "xrefs": [
+        4139,
+        4141,
+        4143
+      ],
+      "tile_count": 4,
+      "width": 145,
+      "height": 82,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        119.7,
+        361.29,
+        264.33,
+        457.67
+      ],
+      "clip_bbox": [
+        107.7,
+        349.29,
+        276.33,
+        469.67
+      ]
+    },
+    {
+      "file": "embed_p0378_i002_x4117.png",
+      "page": 378,
+      "index_on_page": 2,
+      "xref": 4117,
+      "xrefs": [
+        4117,
+        4121,
+        4124,
+        4128,
+        4132
+      ],
+      "tile_count": 10,
+      "width": 201,
+      "height": 377,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        390.0,
+        446.0,
+        452.0,
+        545.03
+      ],
+      "clip_bbox": [
+        347.5,
+        434.0,
+        484.22,
+        557.03
+      ]
+    },
+    {
+      "file": "embed_p0378_i003_x0.png",
+      "page": 378,
+      "index_on_page": 3,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 1,
+      "width": 68,
+      "height": 90,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        483.0,
+        454.0,
+        551.0,
+        544.0
+      ],
+      "clip_bbox": [
+        444.16,
+        441.77,
+        564.56,
+        556.0
+      ]
+    },
+    {
+      "file": "embed_p0379_i001_x0.png",
+      "page": 379,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 1,
+      "width": 91,
+      "height": 121,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        375.0,
+        97.0,
+        466.0,
+        218.0
+      ],
+      "clip_bbox": [
+        307.68,
+        85.63,
+        518.56,
+        229.72
+      ]
+    },
+    {
+      "file": "embed_p0379_i002_x4168.png",
+      "page": 379,
+      "index_on_page": 2,
+      "xref": 4168,
+      "xrefs": [
+        4168,
+        4171,
+        4174
+      ],
+      "tile_count": 4,
+      "width": 266,
+      "height": 153,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        356.27,
+        448.36,
+        483.86,
+        547.15
+      ],
+      "clip_bbox": [
+        344.27,
+        437.1,
+        495.86,
+        558.31
+      ]
+    },
+    {
+      "file": "embed_p0379_i003_x4147.png",
+      "page": 379,
+      "index_on_page": 3,
+      "xref": 4147,
+      "xrefs": [
+        4147
+      ],
+      "tile_count": 4,
+      "width": 184,
+      "height": 153,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        64.27,
+        498.05,
+        247.78,
+        651.43
+      ],
+      "clip_bbox": [
+        52.27,
+        492.72,
+        259.78,
+        660.19
+      ]
+    },
+    {
+      "file": "embed_p0379_i004_x0.png",
+      "page": 379,
+      "index_on_page": 4,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 50,
+      "height": 41,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        444.0,
+        622.0,
+        494.0,
+        672.0
+      ],
+      "clip_bbox": [
+        414.76,
+        610.0,
+        506.0,
+        684.0
+      ]
+    },
+    {
+      "file": "embed_p0381_i001_x0.png",
+      "page": 381,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 19,
+      "width": 104,
+      "height": 67,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        368.0,
+        445.0,
+        472.0,
+        512.0
+      ],
+      "clip_bbox": [
+        356.0,
+        436.88,
+        484.0,
+        520.04
+      ]
+    },
+    {
+      "file": "embed_p0382_i001_x0.png",
+      "page": 382,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 100,
+      "height": 66,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        407.0,
+        147.0,
+        507.0,
+        213.0
+      ],
+      "clip_bbox": [
+        384.67,
+        121.77,
+        526.29,
+        225.0
+      ]
+    },
+    {
+      "file": "embed_p0382_i002_x0.png",
+      "page": 382,
+      "index_on_page": 2,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 1,
+      "width": 118,
+      "height": 61,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        395.0,
+        289.0,
+        513.0,
+        350.0
+      ],
+      "clip_bbox": [
+        383.0,
+        277.0,
+        528.27,
+        382.75
+      ]
+    },
+    {
+      "file": "embed_p0382_i003_x4291.png",
+      "page": 382,
+      "index_on_page": 3,
+      "xref": 4291,
+      "xrefs": [
+        4291
+      ],
+      "tile_count": 1,
+      "width": 422,
+      "height": 246,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        90.77,
+        412.66,
+        293.28,
+        530.55
+      ],
+      "clip_bbox": [
+        78.77,
+        392.17,
+        305.28,
+        518.74
+      ]
+    },
+    {
+      "file": "embed_p0382_i004_x0.png",
+      "page": 382,
+      "index_on_page": 4,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 23,
+      "width": 137,
+      "height": 70,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        388.0,
+        458.0,
+        525.0,
+        558.0
+      ],
+      "clip_bbox": [
+        376.0,
+        446.0,
+        537.0,
+        570.0
+      ]
+    },
+    {
+      "file": "embed_p0382_i005_x4295.png",
+      "page": 382,
+      "index_on_page": 5,
+      "xref": 4295,
+      "xrefs": [
+        4295
+      ],
+      "tile_count": 5,
+      "width": 428,
+      "height": 182,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        89.27,
+        597.0,
+        294.78,
+        712.68
+      ],
+      "clip_bbox": [
+        77.27,
+        573.0,
+        306.78,
+        720.05
+      ]
+    },
+    {
+      "file": "embed_p0383_i001_x0.png",
+      "page": 383,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 5,
+      "width": 203,
+      "height": 70,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        303.0,
+        101.0,
+        528.0,
+        202.0
+      ],
+      "clip_bbox": [
+        291.0,
+        85.84,
+        546.05,
+        225.88
+      ]
+    },
+    {
+      "file": "embed_p0384_i001_x4337.png",
+      "page": 384,
+      "index_on_page": 1,
+      "xref": 4337,
+      "xrefs": [
+        4337,
+        4339,
+        4341
+      ],
+      "tile_count": 5,
+      "width": 228,
+      "height": 125,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        77.77,
+        88.09,
+        306.28,
+        214.2
+      ],
+      "clip_bbox": [
+        71.22,
+        76.09,
+        318.28,
+        218.39
+      ]
+    },
+    {
+      "file": "embed_p0384_i002_x4361.png",
+      "page": 384,
+      "index_on_page": 2,
+      "xref": 4361,
+      "xrefs": [
+        4361,
+        4363,
+        4373
+      ],
+      "tile_count": 4,
+      "width": 260,
+      "height": 292,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        90.79,
+        337.18,
+        153.22,
+        417.0
+      ],
+      "clip_bbox": [
+        78.79,
+        327.67,
+        172.68,
+        429.96
+      ]
+    },
+    {
+      "file": "embed_p0384_i003_x0.png",
+      "page": 384,
+      "index_on_page": 3,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 9,
+      "width": 27,
+      "height": 27,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        83.0,
+        438.0,
+        164.0,
+        519.0
+      ],
+      "clip_bbox": [
+        71.0,
+        426.0,
+        176.0,
+        519.11
+      ]
+    },
+    {
+      "file": "embed_p0384_i004_x0.png",
+      "page": 384,
+      "index_on_page": 4,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 14,
+      "width": 30,
+      "height": 30,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        83.0,
+        551.0,
+        203.0,
+        626.0
+      ],
+      "clip_bbox": [
+        71.0,
+        539.0,
+        215.0,
+        624.67
+      ]
+    },
+    {
+      "file": "embed_p0385_i001_x4376.png",
+      "page": 385,
+      "index_on_page": 1,
+      "xref": 4376,
+      "xrefs": [
+        4376
+      ],
+      "tile_count": 1,
+      "width": 129,
+      "height": 100,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        47.72,
+        347.69,
+        176.98,
+        447.67
+      ],
+      "clip_bbox": [
+        35.72,
+        337.87,
+        187.63,
+        459.67
+      ]
+    },
+    {
+      "file": "embed_p0398_i001_x4412.png",
+      "page": 398,
+      "index_on_page": 1,
+      "xref": 4412,
+      "xrefs": [
+        4412,
+        4414,
+        4418,
+        4420,
+        4424,
+        4427,
+        4433
+      ],
+      "tile_count": 15,
+      "width": 120,
+      "height": 80,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        397.61,
+        236.0,
+        518.0,
+        316.85
+      ],
+      "clip_bbox": [
+        385.61,
+        227.83,
+        530.0,
+        322.64
+      ]
+    },
+    {
+      "file": "embed_p0402_i001_x0.png",
+      "page": 402,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 88,
+      "height": 84,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        376.0,
+        580.0,
+        464.0,
+        664.0
+      ],
+      "clip_bbox": [
+        345.52,
+        568.0,
+        476.0,
+        684.75
+      ]
+    },
+    {
+      "file": "embed_p0402_i002_x0.png",
+      "page": 402,
+      "index_on_page": 2,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 2,
+      "width": 85,
+      "height": 84,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        477.0,
+        580.0,
+        562.0,
+        664.0
+      ],
+      "clip_bbox": [
+        465.0,
+        568.0,
+        574.0,
+        676.0
+      ]
+    },
+    {
+      "file": "embed_p0403_i001_x4475.png",
+      "page": 403,
+      "index_on_page": 1,
+      "xref": 4475,
+      "xrefs": [
+        4475,
+        4477,
+        4481,
+        4485,
+        4489,
+        4493,
+        4497,
+        4502,
+        4505,
+        4523,
+        4526
+      ],
+      "tile_count": 21,
+      "width": 559,
+      "height": 164,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        333.85,
+        542.89,
+        506.31,
+        639.4
+      ],
+      "clip_bbox": [
+        321.85,
+        530.89,
+        518.31,
+        651.4
+      ]
+    },
+    {
+      "file": "embed_p0405_i001_x0.png",
+      "page": 405,
+      "index_on_page": 1,
+      "xref": 0,
+      "xrefs": [],
+      "tile_count": 4,
+      "width": 61,
+      "height": 41,
+      "ext": "png",
+      "mode": "render",
+      "bbox": [
+        44.0,
+        403.0,
+        139.0,
+        487.0
+      ],
+      "clip_bbox": [
+        30.59,
+        364.03,
+        153.07,
+        492.73
+      ]
+    }
+  ]
+}

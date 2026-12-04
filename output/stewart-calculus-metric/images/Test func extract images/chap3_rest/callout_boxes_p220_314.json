@@ -1,0 +1,282 @@
+[
+  {
+    "page": 220,
+    "bbox": [
+      225.4,
+      615.15,
+      575.65,
+      672.65
+    ],
+    "text_preview": "The Product Rule If f and t are both differentiable, then d dx f fsxdtsxdg −fsxd d dx ftsxdg 1 tsxd d dx f fsxdg"
+  },
+  {
+    "page": 222,
+    "bbox": [
+      225.4,
+      548.23,
+      575.65,
+      620.48
+    ],
+    "text_preview": "The Quotient Rule If f and t are differentiable, then d dx F fsxd tsxdG − tsxd d dx f fsxdg 2 fsxd d dx ftsxdg ftsxdg 2"
+  },
+  {
+    "page": 224,
+    "bbox": [
+      225.4,
+      90.23,
+      575.65,
+      205.48
+    ],
+    "text_preview": "Table of Differentiation Formulas d dx scd −0 d dx sx nd −nx n21 d dx se xd −e x scf d9 −cf 9 s f 1 td9 −f9 1 t9 s f 2 td9 −f9 2 t9 s ftd9 −ft9 1 tf9 S f tD 9 −tf9 2 ft9 t2"
+  },
+  {
+    "page": 227,
+    "bbox": [
+      211.08,
+      130.39,
+      515.03,
+      272.36
+    ],
+    "text_preview": "x 0 2π x 0 π 2 π π 2 π ƒ y sin x y fª(x y= )"
+  },
+  {
+    "page": 229,
+    "bbox": [
+      189.4,
+      103.23,
+      539.65,
+      219.48
+    ],
+    "text_preview": "Derivatives of Trigonometric Functions d dx ssin xd −cos x d dx scsc xd −2csc x cot x d dx scos xd −2sin x d dx ssec xd −sec x tan x d dx stan xd −sec2x d dx scot xd −2csc2x"
+  },
+  {
+    "page": 235,
+    "bbox": [
+      189.4,
+      190.51,
+      539.65,
+      312.26
+    ],
+    "text_preview": "The Chain Rule If t is differentiable at x and f is differentiable at tsxd, then the composite function F −f 8 t defined by Fsxd −fstsxdd is differentiable at x and F9 is given by the product 1 F9sxd "
+  },
+  {
+    "page": 237,
+    "bbox": [
+      189.4,
+      300.23,
+      539.65,
+      404.48
+    ],
+    "text_preview": "4 The Power Rule Combined with the Chain Rule If n is any real number and u −tsxd is differentiable, then d dx su nd −nu n21 du dx Alternatively, d dx ftsxdg n −n ftsxdg n21 t9sxd"
+  },
+  {
+    "page": 255,
+    "bbox": [
+      189.4,
+      417.23,
+      539.65,
+      496.98
+    ],
+    "text_preview": "Steps in Logarithmic Differentiation 1. \u0007Take natural logarithms of both sides of an equation y −fsxd and use the Laws of Logarithms to expand the expression. 2. Differentiate implicitly with respect "
+  },
+  {
+    "page": 257,
+    "bbox": [
+      301.77,
+      607.75,
+      427.27,
+      648.1
+    ],
+    "text_preview": "d dx ssin21xd − 1 s1 2 x 2"
+  },
+  {
+    "page": 258,
+    "bbox": [
+      225.4,
+      259.23,
+      575.65,
+      381.48
+    ],
+    "text_preview": "Derivatives of Inverse Trigonometric Functions \u0003 d dx ssin21xd − 1 s1 2 x 2 d dx scsc21xd −2 1 xsx 2 2 1 d dx scos21xd −2 1 s1 2 x 2 d dx ssec21xd − 1 xsx 2 2 1 d dx stan21xd − 1 1 1 x 2 d dx scot21xd"
+  },
+  {
+    "page": 262,
+    "bbox": [
+      324.62,
+      502.9,
+      490.29,
+      562.82
+    ],
+    "text_preview": "√ s a"
+  },
+  {
+    "page": 266,
+    "bbox": [
+      300.87,
+      109.13,
+      516.87,
+      247.13
+    ],
+    "text_preview": ""
+  },
+  {
+    "page": 270,
+    "bbox": [
+      131.82,
+      382.24,
+      293.29,
+      433.53
+    ],
+    "text_preview": "t 1 0 1"
+  },
+  {
+    "page": 270,
+    "bbox": [
+      136.82,
+      382.08,
+      298.29,
+      433.37
+    ],
+    "text_preview": "t 1 0 1"
+  },
+  {
+    "page": 275,
+    "bbox": [
+      189.4,
+      91.23,
+      539.65,
+      140.58
+    ],
+    "text_preview": "2 Theorem The only solutions of the differential equation dyydt −ky are the exponential functions ystd −ys0de kt"
+  },
+  {
+    "page": 276,
+    "bbox": [
+      334.39,
+      197.58,
+      511.01,
+      252.67
+    ],
+    "text_preview": "P=2560e0.017185t"
+  },
+  {
+    "page": 289,
+    "bbox": [
+      295.27,
+      442.92,
+      431.77,
+      475.42
+    ],
+    "text_preview": "Lsxd −fsad 1 f9sadsx 2 ad"
+  },
+  {
+    "page": 289,
+    "bbox": [
+      295.27,
+      507.92,
+      431.77,
+      540.42
+    ],
+    "text_preview": "fsxd < fsad 1 f9sadsx 2 ad"
+  },
+  {
+    "page": 289,
+    "bbox": [
+      36.18,
+      363.99,
+      164.63,
+      429.7
+    ],
+    "text_preview": "{a, f(a)} y=L(x)"
+  },
+  {
+    "page": 290,
+    "bbox": [
+      72.11,
+      186.69,
+      206.61,
+      220.81
+    ],
+    "text_preview": "(1, 2) y= + x 4 7 4 y= x+3 œ„„„„"
+  },
+  {
+    "page": 292,
+    "bbox": [
+      318.98,
+      191.97,
+      457.59,
+      317.72
+    ],
+    "text_preview": "R Î x P Q dx=Îx x+Îx S"
+  },
+  {
+    "page": 296,
+    "bbox": [
+      225.4,
+      553.15,
+      575.65,
+      671.4
+    ],
+    "text_preview": "sinh x −e x 2 e2x 2 csch x − 1 sinh x cosh x −e x 1 e2x 2 sech x − 1 cosh x tanh x −sinh x cosh x coth x −cosh x sinh x Definition of the Hyperbolic Functions"
+  },
+  {
+    "page": 297,
+    "bbox": [
+      400.62,
+      146.84,
+      532.62,
+      191.84
+    ],
+    "text_preview": "0"
+  },
+  {
+    "page": 297,
+    "bbox": [
+      189.4,
+      572.94,
+      539.65,
+      671.19
+    ],
+    "text_preview": "Hyperbolic Identities sinhs2xd −2sinh x coshs2xd −cosh x cosh2x 2 sinh2x −1 1 2 tanh2x −sech2x sinhsx 1 yd −sinh x cosh y 1 cosh x sinh y coshsx 1 yd −cosh x cosh y 1 sinh x sinh y"
+  },
+  {
+    "page": 298,
+    "bbox": [
+      225.4,
+      551.65,
+      575.65,
+      672.9
+    ],
+    "text_preview": "1 Derivatives of Hyperbolic Functions d dx ssinh xd −cosh x d dx scsch xd −2csch x coth x d dx scosh xd −sinh x d dx ssech xd −2sech x tanh x d dx stanh xd −sech2x d dx scoth xd −2csch2x"
+  },
+  {
+    "page": 299,
+    "bbox": [
+      257.52,
+      259.53,
+      469.52,
+      321.6
+    ],
+    "text_preview": "y −sinh21x &? sinh y −x y −cosh21x &? cosh y −x and y > 0 y −tanh21x &? tanh y −x"
+  },
+  {
+    "page": 299,
+    "bbox": [
+      189.4,
+      574.38,
+      539.65,
+      656.13
+    ],
+    "text_preview": "3 sinh21x −ln(x 1 sx 2 1 1) x [ R 4 cosh21x −ln(x 1 sx 2 2 1) x > 1 5 tanh21x −1 2 lnS 1 1 x 1 2 xD 21 , x , 1"
+  },
+  {
+    "page": 300,
+    "bbox": [
+      225.4,
+      386.87,
+      575.65,
+      505.12
+    ],
+    "text_preview": "6 Derivatives of Inverse Hyperbolic Functions d dx ssinh21xd − 1 s1 1 x 2 d dx scsch21xd −2 1 |x| sx 2 1 1 d dx scosh21xd − 1 sx 2 2 1 d dx ssech21xd −2 1 x s1 2 x 2 d dx stanh21xd − 1 1 2 x 2 d dx sc"
+  }
+]

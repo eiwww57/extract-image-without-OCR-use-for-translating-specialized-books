@@ -1,0 +1,21 @@
+{
+  "6": {
+    "page": 301,
+    "method": "B",
+    "matrix": [
+      [
+        "1",
+        "d"
+      ],
+      [
+        "1 2 ssin xd2 dx",
+        ""
+      ],
+      [
+        "cos x",
+        ""
+      ]
+    ],
+    "markdown": "| 1 | d |\n| :--- | :--- |\n| 1 2 ssin xd2 dx |  |\n| cos x |  |"
+  }
+}

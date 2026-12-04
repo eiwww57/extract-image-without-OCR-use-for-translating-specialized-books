@@ -1,0 +1,540 @@
+{
+  "count": 41,
+  "figures": {
+    "vec_p0197_i001": "vec_p0197_i001.png",
+    "vec_p0197_i002": "vec_p0197_i002.png",
+    "vec_p0197_i003": "vec_p0197_i003.png",
+    "vec_p0197_i004": "vec_p0197_i004.png",
+    "vec_p0197_i005": "vec_p0197_i005.png",
+    "vec_p0197_i006": "vec_p0197_i006.png",
+    "vec_p0197_i007": "vec_p0197_i007.png",
+    "vec_p0197_i008": "vec_p0197_i008.png",
+    "vec_p0197_i009": "vec_p0197_i009.png",
+    "vec_p0197_i010": "vec_p0197_i010.png",
+    "vec_p0197_i011": "vec_p0197_i011.png",
+    "vec_p0197_i012": "vec_p0197_i012.png",
+    "vec_p0197_i013": "vec_p0197_i013.png",
+    "vec_p0197_i014": "vec_p0197_i014.png",
+    "vec_p0197_i015": "vec_p0197_i015.png",
+    "vec_p0197_i016": "vec_p0197_i016.png",
+    "vec_p0197_i017": "vec_p0197_i017.png",
+    "vec_p0197_i018": "vec_p0197_i018.png",
+    "vec_p0198_i001": "vec_p0198_i001.png",
+    "vec_p0198_i002": "vec_p0198_i002.png",
+    "vec_p0199_i001": "vec_p0199_i001.png",
+    "vec_p0199_i002": "vec_p0199_i002.png",
+    "vec_p0199_i003": "vec_p0199_i003.png",
+    "vec_p0199_i004": "vec_p0199_i004.png",
+    "vec_p0199_i005": "vec_p0199_i005.png",
+    "vec_p0199_i006": "vec_p0199_i006.png",
+    "vec_p0199_i007": "vec_p0199_i007.png",
+    "vec_p0199_i008": "vec_p0199_i008.png",
+    "vec_p0200_i001": "vec_p0200_i001.png",
+    "vec_p0200_i002": "vec_p0200_i002.png",
+    "vec_p0200_i003": "vec_p0200_i003.png",
+    "vec_p0200_i004": "vec_p0200_i004.png",
+    "vec_p0203_i001": "vec_p0203_i001.png",
+    "vec_p0204_i001": "vec_p0204_i001.png",
+    "vec_p0204_i002": "vec_p0204_i002.png",
+    "vec_p0204_i003": "vec_p0204_i003.png",
+    "vec_p0204_i004": "vec_p0204_i004.png",
+    "vec_p0204_i005": "vec_p0204_i005.png",
+    "vec_p0205_i001": "vec_p0205_i001.png",
+    "vec_p0207_i001": "vec_p0207_i001.png",
+    "vec_p0207_i002": "vec_p0207_i002.png"
+  },
+  "details": {
+    "vec_p0197_i001": {
+      "file": "vec_p0197_i001.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        422.72,
+        48.84,
+        558.52,
+        156.68
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i002": {
+      "file": "vec_p0197_i002.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        288.08,
+        51.25,
+        422.72,
+        153.81
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i003": {
+      "file": "vec_p0197_i003.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        29.11,
+        86.73,
+        162.36,
+        171.65
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i004": {
+      "file": "vec_p0197_i004.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        163.6,
+        86.73,
+        282.36,
+        171.65
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i005": {
+      "file": "vec_p0197_i005.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        287.73,
+        153.81,
+        453.73,
+        245.58
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i006": {
+      "file": "vec_p0197_i006.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        280.02,
+        156.68,
+        560.02,
+        252.51
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i007": {
+      "file": "vec_p0197_i007.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        163.45,
+        171.65,
+        279.48,
+        250.8
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i008": {
+      "file": "vec_p0197_i008.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        29.11,
+        171.65,
+        162.36,
+        250.57
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i009": {
+      "file": "vec_p0197_i009.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        29.11,
+        250.57,
+        161.97,
+        339.2
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i010": {
+      "file": "vec_p0197_i010.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        163.26,
+        250.8,
+        281.81,
+        339.2
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i011": {
+      "file": "vec_p0197_i011.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        325.42,
+        300.3,
+        514.62,
+        407.16
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i012": {
+      "file": "vec_p0197_i012.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        164.1,
+        339.2,
+        298.02,
+        442.23
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i013": {
+      "file": "vec_p0197_i013.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        29.11,
+        339.2,
+        162.63,
+        427.31
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i014": {
+      "file": "vec_p0197_i014.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        323.78,
+        464.79,
+        540.84,
+        592.57
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i015": {
+      "file": "vec_p0197_i015.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        16.02,
+        478.28,
+        158.27,
+        572.05
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i016": {
+      "file": "vec_p0197_i016.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        158.27,
+        478.28,
+        323.78,
+        567.01
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i017": {
+      "file": "vec_p0197_i017.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        158.55,
+        567.01,
+        298.02,
+        670.08
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0197_i018": {
+      "file": "vec_p0197_i018.png",
+      "page": 197,
+      "caption_bbox": null,
+      "clip_bbox": [
+        16.02,
+        572.05,
+        158.55,
+        666.78
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0198_i001": {
+      "file": "vec_p0198_i001.png",
+      "page": 198,
+      "caption_bbox": null,
+      "clip_bbox": [
+        64.02,
+        75.13,
+        313.24,
+        199.94
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0198_i002": {
+      "file": "vec_p0198_i002.png",
+      "page": 198,
+      "caption_bbox": null,
+      "clip_bbox": [
+        94.02,
+        269.65,
+        308.01,
+        384.74
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i001": {
+      "file": "vec_p0199_i001.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        290.4,
+        46.0,
+        422.28,
+        164.05
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i002": {
+      "file": "vec_p0199_i002.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        422.28,
+        46.06,
+        553.94,
+        146.48
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i003": {
+      "file": "vec_p0199_i003.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        27.77,
+        89.27,
+        290.4,
+        141.99
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i004": {
+      "file": "vec_p0199_i004.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        276.14,
+        292.76,
+        468.9,
+        405.61
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i005": {
+      "file": "vec_p0199_i005.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        280.02,
+        405.61,
+        473.0,
+        517.07
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i006": {
+      "file": "vec_p0199_i006.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        324.35,
+        557.09,
+        515.05,
+        684.55
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i007": {
+      "file": "vec_p0199_i007.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        16.02,
+        594.24,
+        160.94,
+        683.2
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0199_i008": {
+      "file": "vec_p0199_i008.png",
+      "page": 199,
+      "caption_bbox": null,
+      "clip_bbox": [
+        160.94,
+        583.19,
+        292.83,
+        697.76
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0200_i001": {
+      "file": "vec_p0200_i001.png",
+      "page": 200,
+      "caption_bbox": null,
+      "clip_bbox": [
+        122.83,
+        86.73,
+        277.42,
+        230.29
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0200_i002": {
+      "file": "vec_p0200_i002.png",
+      "page": 200,
+      "caption_bbox": null,
+      "clip_bbox": [
+        322.02,
+        109.37,
+        550.87,
+        228.4
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0200_i003": {
+      "file": "vec_p0200_i003.png",
+      "page": 200,
+      "caption_bbox": null,
+      "clip_bbox": [
+        103.02,
+        278.28,
+        290.85,
+        400.24
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0200_i004": {
+      "file": "vec_p0200_i004.png",
+      "page": 200,
+      "caption_bbox": null,
+      "clip_bbox": [
+        52.27,
+        447.28,
+        299.69,
+        563.09
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0203_i001": {
+      "file": "vec_p0203_i001.png",
+      "page": 203,
+      "caption_bbox": null,
+      "clip_bbox": [
+        16.02,
+        91.64,
+        298.02,
+        220.33
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0204_i001": {
+      "file": "vec_p0204_i001.png",
+      "page": 204,
+      "caption_bbox": null,
+      "clip_bbox": [
+        322.02,
+        49.29,
+        470.56,
+        159.69
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0204_i002": {
+      "file": "vec_p0204_i002.png",
+      "page": 204,
+      "caption_bbox": null,
+      "clip_bbox": [
+        345.59,
+        426.99,
+        563.91,
+        535.83
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0204_i003": {
+      "file": "vec_p0204_i003.png",
+      "page": 204,
+      "caption_bbox": null,
+      "clip_bbox": [
+        364.97,
+        564.83,
+        552.38,
+        679.73
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0204_i004": {
+      "file": "vec_p0204_i004.png",
+      "page": 204,
+      "caption_bbox": null,
+      "clip_bbox": [
+        206.51,
+        599.73,
+        338.16,
+        689.14
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0204_i005": {
+      "file": "vec_p0204_i005.png",
+      "page": 204,
+      "caption_bbox": null,
+      "clip_bbox": [
+        64.02,
+        599.73,
+        206.51,
+        689.5
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0205_i001": {
+      "file": "vec_p0205_i001.png",
+      "page": 205,
+      "caption_bbox": null,
+      "clip_bbox": [
+        291.47,
+        179.84,
+        547.74,
+        344.09
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0207_i001": {
+      "file": "vec_p0207_i001.png",
+      "page": 207,
+      "caption_bbox": null,
+      "clip_bbox": [
+        16.02,
+        48.7,
+        187.02,
+        221.9
+      ],
+      "probe": "unlabeled_vector"
+    },
+    "vec_p0207_i002": {
+      "file": "vec_p0207_i002.png",
+      "page": 207,
+      "caption_bbox": null,
+      "clip_bbox": [
+        16.12,
+        331.69,
+        187.02,
+        485.52
+      ],
+      "probe": "unlabeled_vector"
+    }
+  }
+}

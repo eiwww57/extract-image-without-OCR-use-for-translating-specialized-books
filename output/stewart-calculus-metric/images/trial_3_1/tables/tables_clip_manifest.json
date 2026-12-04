@@ -1,0 +1,31 @@
+{
+  "count": 2,
+  "tables": {
+    "tbl_p0215_i001": "tbl_p0215_i001.png",
+    "tbl_p0218_i001": "tbl_p0218_i001.png"
+  },
+  "details": {
+    "tbl_p0215_i001": {
+      "file": "tbl_p0215_i001.png",
+      "page": 215,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        36.24,
+        66.27,
+        177.31,
+        170.93
+      ]
+    },
+    "tbl_p0218_i001": {
+      "file": "tbl_p0218_i001.png",
+      "page": 218,
+      "method": "find_tables_unlabeled",
+      "bbox": [
+        95.32,
+        197.02,
+        312.76,
+        234.52
+      ]
+    }
+  }
+}

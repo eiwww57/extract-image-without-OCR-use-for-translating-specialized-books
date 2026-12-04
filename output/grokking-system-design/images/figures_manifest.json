@@ -1,0 +1,2339 @@
+{
+  "count": 111,
+  "figures": {
+    "embed_p0009_i001_x76": "embed_p0009_i001_x76.png",
+    "embed_p0010_i001_x82": "embed_p0010_i001_x82.png",
+    "embed_p0014_i001_x109": "embed_p0014_i001_x109.png",
+    "embed_p0017_i001_x119": "embed_p0017_i001_x119.png",
+    "embed_p0018_i001_x125": "embed_p0018_i001_x125.png",
+    "embed_p0019_i001_x129": "embed_p0019_i001_x129.png",
+    "embed_p0019_i002_x132": "embed_p0019_i002_x132.png",
+    "embed_p0019_i003_x130": "embed_p0019_i003_x130.png",
+    "embed_p0020_i001_x137": "embed_p0020_i001_x137.png",
+    "embed_p0020_i002_x135": "embed_p0020_i002_x135.png",
+    "embed_p0020_i003_x136": "embed_p0020_i003_x136.png",
+    "embed_p0021_i001_x140": "embed_p0021_i001_x140.png",
+    "embed_p0022_i001_x144": "embed_p0022_i001_x144.png",
+    "embed_p0024_i001_x157": "embed_p0024_i001_x157.png",
+    "embed_p0024_i002_x158": "embed_p0024_i002_x158.png",
+    "embed_p0025_i001_x162": "embed_p0025_i001_x162.png",
+    "embed_p0025_i002_x163": "embed_p0025_i002_x163.png",
+    "embed_p0025_i003_x164": "embed_p0025_i003_x164.png",
+    "embed_p0025_i004_x165": "embed_p0025_i004_x165.png",
+    "embed_p0026_i001_x168": "embed_p0026_i001_x168.png",
+    "embed_p0026_i002_x169": "embed_p0026_i002_x169.png",
+    "embed_p0026_i003_x170": "embed_p0026_i003_x170.png",
+    "embed_p0027_i001_x173": "embed_p0027_i001_x173.png",
+    "embed_p0027_i002_x174": "embed_p0027_i002_x174.png",
+    "embed_p0028_i001_x177": "embed_p0028_i001_x177.png",
+    "embed_p0034_i001_x196": "embed_p0034_i001_x196.png",
+    "embed_p0034_i002_x195": "embed_p0034_i002_x195.png",
+    "embed_p0036_i001_x202": "embed_p0036_i001_x202.png",
+    "embed_p0040_i001_x213": "embed_p0040_i001_x213.png",
+    "embed_p0040_i002_x214": "embed_p0040_i002_x214.png",
+    "embed_p0042_i001_x221": "embed_p0042_i001_x221.png",
+    "embed_p0043_i001_x224": "embed_p0043_i001_x224.png",
+    "embed_p0045_i001_x229": "embed_p0045_i001_x229.png",
+    "embed_p0050_i001_x248": "embed_p0050_i001_x248.png",
+    "embed_p0051_i001_x251": "embed_p0051_i001_x251.png",
+    "embed_p0053_i001_x256": "embed_p0053_i001_x256.png",
+    "embed_p0055_i001_x261": "embed_p0055_i001_x261.png",
+    "embed_p0056_i001_x265": "embed_p0056_i001_x265.png",
+    "embed_p0061_i001_x277": "embed_p0061_i001_x277.png",
+    "embed_p0062_i001_x282": "embed_p0062_i001_x282.png",
+    "embed_p0062_i002_x280": "embed_p0062_i002_x280.png",
+    "embed_p0063_i001_x285": "embed_p0063_i001_x285.png",
+    "embed_p0063_i002_x286": "embed_p0063_i002_x286.png",
+    "embed_p0063_i003_x287": "embed_p0063_i003_x287.png",
+    "embed_p0064_i001_x290": "embed_p0064_i001_x290.png",
+    "embed_p0064_i002_x291": "embed_p0064_i002_x291.png",
+    "embed_p0064_i003_x292": "embed_p0064_i003_x292.png",
+    "embed_p0069_i001_x305": "embed_p0069_i001_x305.png",
+    "embed_p0075_i001_x319": "embed_p0075_i001_x319.png",
+    "embed_p0075_i002_x320": "embed_p0075_i002_x320.png",
+    "embed_p0077_i001_x326": "embed_p0077_i001_x326.png",
+    "embed_p0079_i001_x331": "embed_p0079_i001_x331.png",
+    "embed_p0083_i001_x343": "embed_p0083_i001_x343.png",
+    "embed_p0085_i001_x350": "embed_p0085_i001_x350.png",
+    "embed_p0087_i001_x356": "embed_p0087_i001_x356.png",
+    "embed_p0093_i001_x373": "embed_p0093_i001_x373.png",
+    "embed_p0093_i002_x374": "embed_p0093_i002_x374.png",
+    "embed_p0096_i001_x383": "embed_p0096_i001_x383.png",
+    "embed_p0103_i001_x400": "embed_p0103_i001_x400.png",
+    "embed_p0103_i002_x399": "embed_p0103_i002_x399.png",
+    "embed_p0105_i001_x420": "embed_p0105_i001_x420.png",
+    "embed_p0106_i001_x423": "embed_p0106_i001_x423.png",
+    "embed_p0106_i002_x424": "embed_p0106_i002_x424.png",
+    "embed_p0107_i001_x428": "embed_p0107_i001_x428.png",
+    "embed_p0108_i001_x432": "embed_p0108_i001_x432.png",
+    "embed_p0110_i001_x438": "embed_p0110_i001_x438.png",
+    "embed_p0114_i001_x451": "embed_p0114_i001_x451.png",
+    "embed_p0117_i001_x461": "embed_p0117_i001_x461.png",
+    "embed_p0122_i001_x474": "embed_p0122_i001_x474.png",
+    "embed_p0123_i001_x477": "embed_p0123_i001_x477.png",
+    "embed_p0130_i001_x507": "embed_p0130_i001_x507.png",
+    "embed_p0132_i001_x512": "embed_p0132_i001_x512.png",
+    "embed_p0133_i001_x515": "embed_p0133_i001_x515.png",
+    "embed_p0133_i002_x516": "embed_p0133_i002_x516.png",
+    "embed_p0138_i001_x531": "embed_p0138_i001_x531.png",
+    "embed_p0140_i001_x536": "embed_p0140_i001_x536.png",
+    "embed_p0140_i002_x537": "embed_p0140_i002_x537.png",
+    "embed_p0141_i001_x540": "embed_p0141_i001_x540.png",
+    "embed_p0142_i001_x543": "embed_p0142_i001_x543.png",
+    "embed_p0145_i001_x551": "embed_p0145_i001_x551.png",
+    "embed_p0152_i001_x568": "embed_p0152_i001_x568.png",
+    "embed_p0156_i001_x577": "embed_p0156_i001_x577.png",
+    "embed_p0159_i001_x585": "embed_p0159_i001_x585.png",
+    "embed_p0159_i002_x586": "embed_p0159_i002_x586.png",
+    "embed_p0161_i001_x591": "embed_p0161_i001_x591.png",
+    "embed_p0161_i002_x592": "embed_p0161_i002_x592.png",
+    "embed_p0162_i001_x596": "embed_p0162_i001_x596.png",
+    "embed_p0162_i002_x597": "embed_p0162_i002_x597.png",
+    "embed_p0162_i003_x598": "embed_p0162_i003_x598.png",
+    "embed_p0163_i001_x601": "embed_p0163_i001_x601.png",
+    "embed_p0163_i002_x602": "embed_p0163_i002_x602.png",
+    "embed_p0164_i001_x606": "embed_p0164_i001_x606.png",
+    "embed_p0165_i001_x610": "embed_p0165_i001_x610.png",
+    "embed_p0170_i001_x624": "embed_p0170_i001_x624.png",
+    "embed_p0173_i001_x633": "embed_p0173_i001_x633.png",
+    "embed_p0173_i002_x634": "embed_p0173_i002_x634.png",
+    "embed_p0175_i001_x639": "embed_p0175_i001_x639.png",
+    "embed_p0182_i001_x657": "embed_p0182_i001_x657.png",
+    "embed_p0183_i001_x661": "embed_p0183_i001_x661.png",
+    "embed_p0184_i001_x665": "embed_p0184_i001_x665.png",
+    "embed_p0189_i001_x678": "embed_p0189_i001_x678.png",
+    "embed_p0191_i001_x683": "embed_p0191_i001_x683.png",
+    "embed_p0191_i002_x684": "embed_p0191_i002_x684.png",
+    "embed_p0191_i003_x685": "embed_p0191_i003_x685.png",
+    "embed_p0192_i001_x688": "embed_p0192_i001_x688.png",
+    "embed_p0192_i002_x689": "embed_p0192_i002_x689.png",
+    "embed_p0193_i001_x692": "embed_p0193_i001_x692.png",
+    "embed_p0194_i001_x695": "embed_p0194_i001_x695.png",
+    "embed_p0195_i001_x698": "embed_p0195_i001_x698.png",
+    "embed_p0195_i002_x699": "embed_p0195_i002_x699.png",
+    "embed_p0196_i001_x703": "embed_p0196_i001_x703.png"
+  },
+  "layout": "embedded-fallback",
+  "details": {
+    "embed_p0009_i001_x76": {
+      "file": "embed_p0009_i001_x76.png",
+      "page": 9,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        210.72,
+        562.0,
+        286.57
+      ],
+      "bbox": [
+        72.0,
+        214.72,
+        558.0,
+        282.57
+      ],
+      "xref": 76,
+      "probe": "embedded_fallback",
+      "section": "00_System_Design_Interviews_A_step_by_step_guide"
+    },
+    "embed_p0010_i001_x82": {
+      "file": "embed_p0010_i001_x82.png",
+      "page": 10,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        374.2,
+        562.55,
+        593.85
+      ],
+      "bbox": [
+        72.0,
+        378.2,
+        558.55,
+        589.85
+      ],
+      "xref": 82,
+      "probe": "embedded_fallback",
+      "section": "00_System_Design_Interviews_A_step_by_step_guide"
+    },
+    "embed_p0014_i001_x109": {
+      "file": "embed_p0014_i001_x109.png",
+      "page": 14,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        195.21,
+        562.0,
+        356.71
+      ],
+      "bbox": [
+        72.0,
+        199.21,
+        558.0,
+        352.71
+      ],
+      "xref": 109,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0017_i001_x119": {
+      "file": "embed_p0017_i001_x119.png",
+      "page": 17,
+      "caption_bbox": null,
+      "clip_bbox": [
+        146.75,
+        172.79,
+        482.5,
+        310.54
+      ],
+      "bbox": [
+        150.75,
+        176.79,
+        478.5,
+        306.54
+      ],
+      "xref": 119,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0018_i001_x125": {
+      "file": "embed_p0018_i001_x125.png",
+      "page": 18,
+      "caption_bbox": null,
+      "clip_bbox": [
+        149.0,
+        570.42,
+        482.42,
+        746.3
+      ],
+      "bbox": [
+        153.0,
+        568.49,
+        478.42,
+        727.44
+      ],
+      "xref": 125,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0019_i001_x129": {
+      "file": "embed_p0019_i001_x129.png",
+      "page": 19,
+      "caption_bbox": null,
+      "clip_bbox": [
+        61.3,
+        19.25,
+        562.0,
+        252.05
+      ],
+      "bbox": [
+        65.3,
+        23.25,
+        558.0,
+        248.05
+      ],
+      "xref": 129,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0019_i002_x132": {
+      "file": "embed_p0019_i002_x132.png",
+      "page": 19,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        275.61,
+        558.25,
+        481.86
+      ],
+      "bbox": [
+        72.0,
+        279.61,
+        554.25,
+        477.86
+      ],
+      "xref": 132,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0019_i003_x130": {
+      "file": "embed_p0019_i003_x130.png",
+      "page": 19,
+      "caption_bbox": null,
+      "clip_bbox": [
+        73.25,
+        483.52,
+        558.2,
+        710.22
+      ],
+      "bbox": [
+        77.25,
+        487.52,
+        554.2,
+        706.22
+      ],
+      "xref": 130,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0020_i001_x137": {
+      "file": "embed_p0020_i001_x137.png",
+      "page": 20,
+      "caption_bbox": null,
+      "clip_bbox": [
+        101.38,
+        32.0,
+        528.61,
+        231.2
+      ],
+      "bbox": [
+        105.38,
+        36.0,
+        524.61,
+        227.2
+      ],
+      "xref": 137,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0020_i002_x135": {
+      "file": "embed_p0020_i002_x135.png",
+      "page": 20,
+      "caption_bbox": null,
+      "clip_bbox": [
+        105.5,
+        247.21,
+        521.25,
+        440.46
+      ],
+      "bbox": [
+        109.5,
+        251.21,
+        517.25,
+        436.46
+      ],
+      "xref": 135,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0020_i003_x136": {
+      "file": "embed_p0020_i003_x136.png",
+      "page": 20,
+      "caption_bbox": null,
+      "clip_bbox": [
+        88.0,
+        475.27,
+        521.2,
+        682.0
+      ],
+      "bbox": [
+        92.0,
+        479.27,
+        517.2,
+        678.0
+      ],
+      "xref": 136,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0021_i001_x140": {
+      "file": "embed_p0021_i001_x140.png",
+      "page": 21,
+      "caption_bbox": null,
+      "clip_bbox": [
+        82.95,
+        45.5,
+        544.69,
+        264.45
+      ],
+      "bbox": [
+        86.95,
+        49.5,
+        540.69,
+        260.45
+      ],
+      "xref": 140,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0022_i001_x144": {
+      "file": "embed_p0022_i001_x144.png",
+      "page": 22,
+      "caption_bbox": null,
+      "clip_bbox": [
+        97.25,
+        542.21,
+        507.16,
+        746.3
+      ],
+      "bbox": [
+        101.25,
+        546.21,
+        503.16,
+        722.81
+      ],
+      "xref": 144,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0024_i001_x157": {
+      "file": "embed_p0024_i001_x157.png",
+      "page": 24,
+      "caption_bbox": null,
+      "clip_bbox": [
+        65.75,
+        336.65,
+        559.75,
+        584.5
+      ],
+      "bbox": [
+        69.75,
+        340.65,
+        555.75,
+        580.5
+      ],
+      "xref": 157,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0024_i002_x158": {
+      "file": "embed_p0024_i002_x158.png",
+      "page": 24,
+      "caption_bbox": null,
+      "clip_bbox": [
+        106.25,
+        613.64,
+        384.18,
+        687.79
+      ],
+      "bbox": [
+        110.25,
+        617.64,
+        380.18,
+        683.79
+      ],
+      "xref": 158,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0025_i001_x162": {
+      "file": "embed_p0025_i001_x162.png",
+      "page": 25,
+      "caption_bbox": null,
+      "clip_bbox": [
+        106.25,
+        42.65,
+        561.75,
+        116.9
+      ],
+      "bbox": [
+        110.25,
+        46.65,
+        557.75,
+        112.9
+      ],
+      "xref": 162,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0025_i002_x163": {
+      "file": "embed_p0025_i002_x163.png",
+      "page": 25,
+      "caption_bbox": null,
+      "clip_bbox": [
+        104.0,
+        149.93,
+        559.61,
+        221.48
+      ],
+      "bbox": [
+        108.0,
+        153.93,
+        555.61,
+        217.48
+      ],
+      "xref": 163,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0025_i003_x164": {
+      "file": "embed_p0025_i003_x164.png",
+      "page": 25,
+      "caption_bbox": null,
+      "clip_bbox": [
+        132.5,
+        304.14,
+        488.42,
+        496.84
+      ],
+      "bbox": [
+        136.5,
+        308.14,
+        484.42,
+        492.84
+      ],
+      "xref": 164,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0025_i004_x165": {
+      "file": "embed_p0025_i004_x165.png",
+      "page": 25,
+      "caption_bbox": null,
+      "clip_bbox": [
+        127.25,
+        503.61,
+        495.99,
+        703.41
+      ],
+      "bbox": [
+        131.25,
+        507.61,
+        491.99,
+        699.41
+      ],
+      "xref": 165,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0026_i001_x168": {
+      "file": "embed_p0026_i001_x168.png",
+      "page": 26,
+      "caption_bbox": null,
+      "clip_bbox": [
+        113.75,
+        48.45,
+        534.95,
+        258.29
+      ],
+      "bbox": [
+        117.75,
+        52.45,
+        530.95,
+        254.29
+      ],
+      "xref": 168,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0026_i002_x169": {
+      "file": "embed_p0026_i002_x169.png",
+      "page": 26,
+      "caption_bbox": null,
+      "clip_bbox": [
+        107.05,
+        289.9,
+        534.2,
+        501.74
+      ],
+      "bbox": [
+        111.05,
+        293.9,
+        530.2,
+        497.74
+      ],
+      "xref": 169,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0026_i003_x170": {
+      "file": "embed_p0026_i003_x170.png",
+      "page": 26,
+      "caption_bbox": null,
+      "clip_bbox": [
+        98.0,
+        504.41,
+        534.11,
+        746.3
+      ],
+      "bbox": [
+        102.0,
+        508.41,
+        530.11,
+        724.36
+      ],
+      "xref": 170,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0027_i001_x173": {
+      "file": "embed_p0027_i001_x173.png",
+      "page": 27,
+      "caption_bbox": null,
+      "clip_bbox": [
+        72.5,
+        38.9,
+        537.9,
+        267.34
+      ],
+      "bbox": [
+        76.5,
+        42.9,
+        533.9,
+        263.34
+      ],
+      "xref": 173,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0027_i002_x174": {
+      "file": "embed_p0027_i002_x174.png",
+      "page": 27,
+      "caption_bbox": null,
+      "clip_bbox": [
+        80.75,
+        279.4,
+        543.92,
+        514.75
+      ],
+      "bbox": [
+        84.75,
+        283.4,
+        539.92,
+        510.75
+      ],
+      "xref": 174,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0028_i001_x177": {
+      "file": "embed_p0028_i001_x177.png",
+      "page": 28,
+      "caption_bbox": null,
+      "clip_bbox": [
+        107.0,
+        514.62,
+        535.55,
+        706.72
+      ],
+      "bbox": [
+        111.0,
+        507.63,
+        531.55,
+        702.72
+      ],
+      "xref": 177,
+      "probe": "embedded_fallback",
+      "section": "01_Designing_a_URL_Shortening_service_like_TinyURL"
+    },
+    "embed_p0034_i001_x196": {
+      "file": "embed_p0034_i001_x196.png",
+      "page": 34,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        32.0,
+        563.53,
+        194.58
+      ],
+      "bbox": [
+        111.0,
+        36.0,
+        494.9,
+        181.1
+      ],
+      "xref": 196,
+      "probe": "embedded_fallback",
+      "section": "02_Designing_Pastebin"
+    },
+    "embed_p0034_i002_x195": {
+      "file": "embed_p0034_i002_x195.png",
+      "page": 34,
+      "caption_bbox": null,
+      "clip_bbox": [
+        107.0,
+        451.27,
+        524.65,
+        709.0
+      ],
+      "bbox": [
+        111.0,
+        455.27,
+        520.65,
+        705.0
+      ],
+      "xref": 195,
+      "probe": "embedded_fallback",
+      "section": "02_Designing_Pastebin"
+    },
+    "embed_p0036_i001_x202": {
+      "file": "embed_p0036_i001_x202.png",
+      "page": 36,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        355.93,
+        562.0,
+        652.03
+      ],
+      "bbox": [
+        72.0,
+        359.93,
+        558.0,
+        648.03
+      ],
+      "xref": 202,
+      "probe": "embedded_fallback",
+      "section": "02_Designing_Pastebin"
+    },
+    "embed_p0040_i001_x213": {
+      "file": "embed_p0040_i001_x213.png",
+      "page": 40,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        32.0,
+        562.0,
+        260.3
+      ],
+      "bbox": [
+        72.0,
+        36.0,
+        558.0,
+        256.3
+      ],
+      "xref": 213,
+      "probe": "embedded_fallback",
+      "section": "03_Designing_Instagram"
+    },
+    "embed_p0040_i002_x214": {
+      "file": "embed_p0040_i002_x214.png",
+      "page": 40,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        442.56,
+        562.0,
+        625.36
+      ],
+      "bbox": [
+        72.0,
+        446.56,
+        558.0,
+        621.36
+      ],
+      "xref": 214,
+      "probe": "embedded_fallback",
+      "section": "03_Designing_Instagram"
+    },
+    "embed_p0042_i001_x221": {
+      "file": "embed_p0042_i001_x221.png",
+      "page": 42,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        489.85,
+        562.0,
+        746.3
+      ],
+      "bbox": [
+        72.0,
+        493.85,
+        558.0,
+        728.3
+      ],
+      "xref": 221,
+      "probe": "embedded_fallback",
+      "section": "03_Designing_Instagram"
+    },
+    "embed_p0043_i001_x224": {
+      "file": "embed_p0043_i001_x224.png",
+      "page": 43,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        421.12,
+        562.0,
+        656.57
+      ],
+      "bbox": [
+        72.0,
+        425.12,
+        558.0,
+        652.57
+      ],
+      "xref": 224,
+      "probe": "embedded_fallback",
+      "section": "03_Designing_Instagram"
+    },
+    "embed_p0045_i001_x229": {
+      "file": "embed_p0045_i001_x229.png",
+      "page": 45,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        112.25,
+        562.0,
+        210.15
+      ],
+      "bbox": [
+        72.0,
+        116.25,
+        558.0,
+        206.15
+      ],
+      "xref": 229,
+      "probe": "embedded_fallback",
+      "section": "03_Designing_Instagram"
+    },
+    "embed_p0050_i001_x248": {
+      "file": "embed_p0050_i001_x248.png",
+      "page": 50,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        293.41,
+        562.0,
+        453.01
+      ],
+      "bbox": [
+        72.0,
+        297.41,
+        558.0,
+        449.01
+      ],
+      "xref": 248,
+      "probe": "embedded_fallback",
+      "section": "04_Designing_Dropbox"
+    },
+    "embed_p0051_i001_x251": {
+      "file": "embed_p0051_i001_x251.png",
+      "page": 51,
+      "caption_bbox": null,
+      "clip_bbox": [
+        120.5,
+        157.92,
+        499.74,
+        386.87
+      ],
+      "bbox": [
+        124.5,
+        161.92,
+        495.74,
+        382.87
+      ],
+      "xref": 251,
+      "probe": "embedded_fallback",
+      "section": "04_Designing_Dropbox"
+    },
+    "embed_p0053_i001_x256": {
+      "file": "embed_p0053_i001_x256.png",
+      "page": 53,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        255.45,
+        563.53,
+        492.37
+      ],
+      "bbox": [
+        162.38,
+        259.45,
+        467.57,
+        480.65
+      ],
+      "xref": 256,
+      "probe": "embedded_fallback",
+      "section": "04_Designing_Dropbox"
+    },
+    "embed_p0055_i001_x261": {
+      "file": "embed_p0055_i001_x261.png",
+      "page": 55,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        560.45,
+        563.53,
+        746.3
+      ],
+      "bbox": [
+        151.13,
+        564.45,
+        478.83,
+        728.1
+      ],
+      "xref": 261,
+      "probe": "embedded_fallback",
+      "section": "04_Designing_Dropbox"
+    },
+    "embed_p0056_i001_x265": {
+      "file": "embed_p0056_i001_x265.png",
+      "page": 56,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        129.3,
+        563.53,
+        378.81
+      ],
+      "bbox": [
+        72.0,
+        133.3,
+        554.25,
+        362.7
+      ],
+      "xref": 265,
+      "probe": "embedded_fallback",
+      "section": "04_Designing_Dropbox"
+    },
+    "embed_p0061_i001_x277": {
+      "file": "embed_p0061_i001_x277.png",
+      "page": 61,
+      "caption_bbox": null,
+      "clip_bbox": [
+        185.75,
+        453.95,
+        444.25,
+        670.45
+      ],
+      "bbox": [
+        189.75,
+        457.95,
+        440.25,
+        666.45
+      ],
+      "xref": 277,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0062_i001_x282": {
+      "file": "embed_p0062_i001_x282.png",
+      "page": 62,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        209.72,
+        501.97,
+        438.67
+      ],
+      "bbox": [
+        72.0,
+        213.72,
+        497.97,
+        434.67
+      ],
+      "xref": 282,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0062_i002_x280": {
+      "file": "embed_p0062_i002_x280.png",
+      "page": 62,
+      "caption_bbox": null,
+      "clip_bbox": [
+        84.58,
+        579.78,
+        563.53,
+        746.3
+      ],
+      "bbox": [
+        173.25,
+        588.3,
+        461.22,
+        731.55
+      ],
+      "xref": 280,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0063_i001_x285": {
+      "file": "embed_p0063_i001_x285.png",
+      "page": 63,
+      "caption_bbox": null,
+      "clip_bbox": [
+        71.75,
+        50.7,
+        532.75,
+        261.2
+      ],
+      "bbox": [
+        75.75,
+        54.7,
+        528.75,
+        257.2
+      ],
+      "xref": 285,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0063_i002_x286": {
+      "file": "embed_p0063_i002_x286.png",
+      "page": 63,
+      "caption_bbox": null,
+      "clip_bbox": [
+        71.75,
+        273.46,
+        536.5,
+        485.46
+      ],
+      "bbox": [
+        75.75,
+        277.46,
+        532.5,
+        481.46
+      ],
+      "xref": 286,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0063_i003_x287": {
+      "file": "embed_p0063_i003_x287.png",
+      "page": 63,
+      "caption_bbox": null,
+      "clip_bbox": [
+        71.75,
+        502.21,
+        529.75,
+        712.71
+      ],
+      "bbox": [
+        75.75,
+        506.21,
+        525.75,
+        708.71
+      ],
+      "xref": 287,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0064_i001_x290": {
+      "file": "embed_p0064_i001_x290.png",
+      "page": 64,
+      "caption_bbox": null,
+      "clip_bbox": [
+        95.0,
+        41.7,
+        552.25,
+        254.45
+      ],
+      "bbox": [
+        99.0,
+        45.7,
+        548.25,
+        250.45
+      ],
+      "xref": 290,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0064_i002_x291": {
+      "file": "embed_p0064_i002_x291.png",
+      "page": 64,
+      "caption_bbox": null,
+      "clip_bbox": [
+        91.25,
+        272.71,
+        547.0,
+        477.21
+      ],
+      "bbox": [
+        95.25,
+        276.71,
+        543.0,
+        473.21
+      ],
+      "xref": 291,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0064_i003_x292": {
+      "file": "embed_p0064_i003_x292.png",
+      "page": 64,
+      "caption_bbox": null,
+      "clip_bbox": [
+        91.25,
+        493.21,
+        552.25,
+        702.96
+      ],
+      "bbox": [
+        95.25,
+        497.21,
+        548.25,
+        698.96
+      ],
+      "xref": 292,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0069_i001_x305": {
+      "file": "embed_p0069_i001_x305.png",
+      "page": 69,
+      "caption_bbox": null,
+      "clip_bbox": [
+        101.75,
+        32.2,
+        541.71,
+        321.95
+      ],
+      "bbox": [
+        105.75,
+        36.2,
+        537.71,
+        317.95
+      ],
+      "xref": 305,
+      "probe": "embedded_fallback",
+      "section": "05_Designing_Facebook_Messenger"
+    },
+    "embed_p0075_i001_x319": {
+      "file": "embed_p0075_i001_x319.png",
+      "page": 75,
+      "caption_bbox": null,
+      "clip_bbox": [
+        80.0,
+        69.11,
+        518.44,
+        317.82
+      ],
+      "bbox": [
+        84.0,
+        64.72,
+        514.44,
+        313.82
+      ],
+      "xref": 319,
+      "probe": "embedded_fallback",
+      "section": "06_Designing_Twitter"
+    },
+    "embed_p0075_i002_x320": {
+      "file": "embed_p0075_i002_x320.png",
+      "page": 75,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        528.07,
+        562.0,
+        685.02
+      ],
+      "bbox": [
+        72.0,
+        532.07,
+        558.0,
+        681.02
+      ],
+      "xref": 320,
+      "probe": "embedded_fallback",
+      "section": "06_Designing_Twitter"
+    },
+    "embed_p0077_i001_x326": {
+      "file": "embed_p0077_i001_x326.png",
+      "page": 77,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        456.27,
+        562.0,
+        536.12
+      ],
+      "bbox": [
+        72.0,
+        460.27,
+        558.0,
+        532.12
+      ],
+      "xref": 326,
+      "probe": "embedded_fallback",
+      "section": "06_Designing_Twitter"
+    },
+    "embed_p0079_i001_x331": {
+      "file": "embed_p0079_i001_x331.png",
+      "page": 79,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        250.93,
+        563.53,
+        522.59
+      ],
+      "bbox": [
+        72.0,
+        251.84,
+        558.0,
+        516.49
+      ],
+      "xref": 331,
+      "probe": "embedded_fallback",
+      "section": "06_Designing_Twitter"
+    },
+    "embed_p0083_i001_x343": {
+      "file": "embed_p0083_i001_x343.png",
+      "page": 83,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        595.92,
+        562.0,
+        634.82
+      ],
+      "bbox": [
+        72.0,
+        599.92,
+        558.0,
+        630.82
+      ],
+      "xref": 343,
+      "probe": "embedded_fallback",
+      "section": "07_Designing_Youtube_or_Netflix"
+    },
+    "embed_p0085_i001_x350": {
+      "file": "embed_p0085_i001_x350.png",
+      "page": 85,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        408.69,
+        562.0,
+        606.59
+      ],
+      "bbox": [
+        72.0,
+        412.69,
+        558.0,
+        602.59
+      ],
+      "xref": 350,
+      "probe": "embedded_fallback",
+      "section": "07_Designing_Youtube_or_Netflix"
+    },
+    "embed_p0087_i001_x356": {
+      "file": "embed_p0087_i001_x356.png",
+      "page": 87,
+      "caption_bbox": null,
+      "clip_bbox": [
+        112.25,
+        499.59,
+        517.69,
+        746.3
+      ],
+      "bbox": [
+        116.25,
+        503.59,
+        513.69,
+        724.84
+      ],
+      "xref": 356,
+      "probe": "embedded_fallback",
+      "section": "07_Designing_Youtube_or_Netflix"
+    },
+    "embed_p0093_i001_x373": {
+      "file": "embed_p0093_i001_x373.png",
+      "page": 93,
+      "caption_bbox": null,
+      "clip_bbox": [
+        212.75,
+        104.45,
+        402.23,
+        338.9
+      ],
+      "bbox": [
+        216.75,
+        108.45,
+        398.23,
+        334.9
+      ],
+      "xref": 373,
+      "probe": "embedded_fallback",
+      "section": "08_Designing_Typeahead_Suggestion"
+    },
+    "embed_p0093_i002_x374": {
+      "file": "embed_p0093_i002_x374.png",
+      "page": 93,
+      "caption_bbox": null,
+      "clip_bbox": [
+        248.75,
+        437.3,
+        377.75,
+        591.51
+      ],
+      "bbox": [
+        252.75,
+        441.3,
+        373.75,
+        587.51
+      ],
+      "xref": 374,
+      "probe": "embedded_fallback",
+      "section": "08_Designing_Typeahead_Suggestion"
+    },
+    "embed_p0096_i001_x383": {
+      "file": "embed_p0096_i001_x383.png",
+      "page": 96,
+      "caption_bbox": null,
+      "clip_bbox": [
+        221.7,
+        138.78,
+        404.7,
+        320.0
+      ],
+      "bbox": [
+        225.7,
+        142.78,
+        400.7,
+        316.0
+      ],
+      "xref": 383,
+      "probe": "embedded_fallback",
+      "section": "08_Designing_Typeahead_Suggestion"
+    },
+    "embed_p0103_i001_x400": {
+      "file": "embed_p0103_i001_x400.png",
+      "page": 103,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        32.0,
+        562.0,
+        178.0
+      ],
+      "bbox": [
+        72.0,
+        36.0,
+        558.0,
+        174.0
+      ],
+      "xref": 400,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0103_i002_x399": {
+      "file": "embed_p0103_i002_x399.png",
+      "page": 103,
+      "caption_bbox": null,
+      "clip_bbox": [
+        131.75,
+        408.16,
+        479.48,
+        685.64
+      ],
+      "bbox": [
+        135.75,
+        403.44,
+        475.48,
+        681.64
+      ],
+      "xref": 399,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0105_i001_x420": {
+      "file": "embed_p0105_i001_x420.png",
+      "page": 105,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        32.0,
+        563.53,
+        647.64
+      ],
+      "bbox": [
+        81.75,
+        82.09,
+        523.49,
+        643.64
+      ],
+      "xref": 420,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0106_i001_x423": {
+      "file": "embed_p0106_i001_x423.png",
+      "page": 106,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        196.4,
+        562.0,
+        335.25
+      ],
+      "bbox": [
+        72.0,
+        200.4,
+        558.0,
+        331.25
+      ],
+      "xref": 423,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0106_i002_x424": {
+      "file": "embed_p0106_i002_x424.png",
+      "page": 106,
+      "caption_bbox": null,
+      "clip_bbox": [
+        104.0,
+        458.53,
+        598.0,
+        529.23
+      ],
+      "bbox": [
+        108.0,
+        462.53,
+        594.0,
+        525.23
+      ],
+      "xref": 424,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0107_i001_x428": {
+      "file": "embed_p0107_i001_x428.png",
+      "page": 107,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        540.51,
+        563.53,
+        618.14
+      ],
+      "bbox": [
+        72.0,
+        544.51,
+        558.0,
+        599.56
+      ],
+      "xref": 428,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0108_i001_x432": {
+      "file": "embed_p0108_i001_x432.png",
+      "page": 108,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        107.02,
+        563.53,
+        702.86
+      ],
+      "bbox": [
+        72.0,
+        137.73,
+        558.0,
+        698.03
+      ],
+      "xref": 432,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0110_i001_x438": {
+      "file": "embed_p0110_i001_x438.png",
+      "page": 110,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        54.49,
+        562.0,
+        629.74
+      ],
+      "bbox": [
+        72.0,
+        58.49,
+        558.0,
+        625.74
+      ],
+      "xref": 438,
+      "probe": "embedded_fallback",
+      "section": "09_Designing_an_API_Rate_Limiter"
+    },
+    "embed_p0114_i001_x451": {
+      "file": "embed_p0114_i001_x451.png",
+      "page": 114,
+      "caption_bbox": null,
+      "clip_bbox": [
+        79.2,
+        496.23,
+        533.38,
+        708.73
+      ],
+      "bbox": [
+        83.2,
+        500.23,
+        529.38,
+        704.73
+      ],
+      "xref": 451,
+      "probe": "embedded_fallback",
+      "section": "10_Designing_Twitter_Search"
+    },
+    "embed_p0117_i001_x461": {
+      "file": "embed_p0117_i001_x461.png",
+      "page": 117,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        32.0,
+        562.0,
+        235.9
+      ],
+      "bbox": [
+        72.0,
+        36.0,
+        558.0,
+        231.9
+      ],
+      "xref": 461,
+      "probe": "embedded_fallback",
+      "section": "10_Designing_Twitter_Search"
+    },
+    "embed_p0122_i001_x474": {
+      "file": "embed_p0122_i001_x474.png",
+      "page": 122,
+      "caption_bbox": null,
+      "clip_bbox": [
+        117.5,
+        215.88,
+        512.4,
+        401.83
+      ],
+      "bbox": [
+        121.5,
+        219.88,
+        508.4,
+        397.83
+      ],
+      "xref": 474,
+      "probe": "embedded_fallback",
+      "section": "11_Designing_a_Web_Crawler"
+    },
+    "embed_p0123_i001_x477": {
+      "file": "embed_p0123_i001_x477.png",
+      "page": 123,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        305.81,
+        545.5,
+        579.81
+      ],
+      "bbox": [
+        72.0,
+        309.81,
+        541.5,
+        575.81
+      ],
+      "xref": 477,
+      "probe": "embedded_fallback",
+      "section": "11_Designing_a_Web_Crawler"
+    },
+    "embed_p0130_i001_x507": {
+      "file": "embed_p0130_i001_x507.png",
+      "page": 130,
+      "caption_bbox": null,
+      "clip_bbox": [
+        91.62,
+        394.89,
+        538.35,
+        746.3
+      ],
+      "bbox": [
+        95.62,
+        398.89,
+        534.35,
+        723.29
+      ],
+      "xref": 507,
+      "probe": "embedded_fallback",
+      "section": "12_Designing_Facebooks_Newsfeed"
+    },
+    "embed_p0132_i001_x512": {
+      "file": "embed_p0132_i001_x512.png",
+      "page": 132,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        246.05,
+        562.0,
+        512.6
+      ],
+      "bbox": [
+        72.0,
+        250.05,
+        558.0,
+        508.6
+      ],
+      "xref": 512,
+      "probe": "embedded_fallback",
+      "section": "12_Designing_Facebooks_Newsfeed"
+    },
+    "embed_p0133_i001_x515": {
+      "file": "embed_p0133_i001_x515.png",
+      "page": 133,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        32.0,
+        562.0,
+        151.3
+      ],
+      "bbox": [
+        72.0,
+        36.0,
+        558.0,
+        147.3
+      ],
+      "xref": 515,
+      "probe": "embedded_fallback",
+      "section": "12_Designing_Facebooks_Newsfeed"
+    },
+    "embed_p0133_i002_x516": {
+      "file": "embed_p0133_i002_x516.png",
+      "page": 133,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        583.32,
+        562.0,
+        646.07
+      ],
+      "bbox": [
+        72.0,
+        587.32,
+        558.0,
+        642.07
+      ],
+      "xref": 516,
+      "probe": "embedded_fallback",
+      "section": "12_Designing_Facebooks_Newsfeed"
+    },
+    "embed_p0138_i001_x531": {
+      "file": "embed_p0138_i001_x531.png",
+      "page": 138,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        652.1,
+        562.0,
+        691.3
+      ],
+      "bbox": [
+        72.0,
+        656.1,
+        558.0,
+        687.3
+      ],
+      "xref": 531,
+      "probe": "embedded_fallback",
+      "section": "13_Designing_Yelp_or_Nearby_Friends"
+    },
+    "embed_p0140_i001_x536": {
+      "file": "embed_p0140_i001_x536.png",
+      "page": 140,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        77.97,
+        562.0,
+        117.17
+      ],
+      "bbox": [
+        72.0,
+        81.97,
+        558.0,
+        113.17
+      ],
+      "xref": 536,
+      "probe": "embedded_fallback",
+      "section": "13_Designing_Yelp_or_Nearby_Friends"
+    },
+    "embed_p0140_i002_x537": {
+      "file": "embed_p0140_i002_x537.png",
+      "page": 140,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        434.94,
+        562.0,
+        746.3
+      ],
+      "bbox": [
+        72.0,
+        438.94,
+        558.0,
+        722.39
+      ],
+      "xref": 537,
+      "probe": "embedded_fallback",
+      "section": "13_Designing_Yelp_or_Nearby_Friends"
+    },
+    "embed_p0141_i001_x540": {
+      "file": "embed_p0141_i001_x540.png",
+      "page": 141,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        264.66,
+        562.0,
+        317.66
+      ],
+      "bbox": [
+        72.0,
+        268.66,
+        558.0,
+        313.66
+      ],
+      "xref": 540,
+      "probe": "embedded_fallback",
+      "section": "13_Designing_Yelp_or_Nearby_Friends"
+    },
+    "embed_p0142_i001_x543": {
+      "file": "embed_p0142_i001_x543.png",
+      "page": 142,
+      "caption_bbox": null,
+      "clip_bbox": [
+        115.25,
+        312.93,
+        514.0,
+        594.68
+      ],
+      "bbox": [
+        119.25,
+        316.93,
+        510.0,
+        590.68
+      ],
+      "xref": 543,
+      "probe": "embedded_fallback",
+      "section": "13_Designing_Yelp_or_Nearby_Friends"
+    },
+    "embed_p0145_i001_x551": {
+      "file": "embed_p0145_i001_x551.png",
+      "page": 145,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        140.93,
+        562.0,
+        292.13
+      ],
+      "bbox": [
+        72.0,
+        144.93,
+        558.0,
+        288.13
+      ],
+      "xref": 551,
+      "probe": "embedded_fallback",
+      "section": "13_Designing_Yelp_or_Nearby_Friends"
+    },
+    "embed_p0152_i001_x568": {
+      "file": "embed_p0152_i001_x568.png",
+      "page": 152,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        32.0,
+        563.53,
+        237.32
+      ],
+      "bbox": [
+        72.0,
+        62.77,
+        558.0,
+        233.32
+      ],
+      "xref": 568,
+      "probe": "embedded_fallback",
+      "section": "14_Designing_Uber_backend"
+    },
+    "embed_p0156_i001_x577": {
+      "file": "embed_p0156_i001_x577.png",
+      "page": 156,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        130.78,
+        563.53,
+        172.74
+      ],
+      "bbox": [
+        72.0,
+        136.76,
+        558.0,
+        166.01
+      ],
+      "xref": 577,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0159_i001_x585": {
+      "file": "embed_p0159_i001_x585.png",
+      "page": 159,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        32.0,
+        562.0,
+        342.95
+      ],
+      "bbox": [
+        72.0,
+        36.0,
+        558.0,
+        338.95
+      ],
+      "xref": 585,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0159_i002_x586": {
+      "file": "embed_p0159_i002_x586.png",
+      "page": 159,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        464.2,
+        567.2,
+        702.45
+      ],
+      "bbox": [
+        72.0,
+        468.2,
+        563.2,
+        698.45
+      ],
+      "xref": 586,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0161_i001_x591": {
+      "file": "embed_p0161_i001_x591.png",
+      "page": 161,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        32.0,
+        563.53,
+        281.95
+      ],
+      "bbox": [
+        105.0,
+        44.25,
+        518.16,
+        277.95
+      ],
+      "xref": 591,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0161_i002_x592": {
+      "file": "embed_p0161_i002_x592.png",
+      "page": 161,
+      "caption_bbox": null,
+      "clip_bbox": [
+        102.9,
+        286.35,
+        527.4,
+        746.3
+      ],
+      "bbox": [
+        106.9,
+        290.35,
+        523.4,
+        728.25
+      ],
+      "xref": 592,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0162_i001_x596": {
+      "file": "embed_p0162_i001_x596.png",
+      "page": 162,
+      "caption_bbox": null,
+      "clip_bbox": [
+        124.25,
+        43.35,
+        520.75,
+        265.9
+      ],
+      "bbox": [
+        128.25,
+        47.35,
+        516.75,
+        261.9
+      ],
+      "xref": 596,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0162_i002_x597": {
+      "file": "embed_p0162_i002_x597.png",
+      "page": 162,
+      "caption_bbox": null,
+      "clip_bbox": [
+        124.25,
+        272.11,
+        520.68,
+        498.86
+      ],
+      "bbox": [
+        128.25,
+        276.11,
+        516.68,
+        494.86
+      ],
+      "xref": 597,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0162_i003_x598": {
+      "file": "embed_p0162_i003_x598.png",
+      "page": 162,
+      "caption_bbox": null,
+      "clip_bbox": [
+        117.5,
+        504.31,
+        525.18,
+        746.3
+      ],
+      "bbox": [
+        121.5,
+        508.31,
+        521.18,
+        731.71
+      ],
+      "xref": 598,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0163_i001_x601": {
+      "file": "embed_p0163_i001_x601.png",
+      "page": 163,
+      "caption_bbox": null,
+      "clip_bbox": [
+        117.45,
+        40.35,
+        525.2,
+        272.05
+      ],
+      "bbox": [
+        121.45,
+        44.35,
+        521.2,
+        268.05
+      ],
+      "xref": 601,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0163_i002_x602": {
+      "file": "embed_p0163_i002_x602.png",
+      "page": 163,
+      "caption_bbox": null,
+      "clip_bbox": [
+        120.5,
+        271.36,
+        527.42,
+        504.06
+      ],
+      "bbox": [
+        124.5,
+        275.36,
+        523.42,
+        500.06
+      ],
+      "xref": 602,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0164_i001_x606": {
+      "file": "embed_p0164_i001_x606.png",
+      "page": 164,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        359.92,
+        563.53,
+        445.51
+      ],
+      "bbox": [
+        165.0,
+        389.76,
+        465.0,
+        441.51
+      ],
+      "xref": 606,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0165_i001_x610": {
+      "file": "embed_p0165_i001_x610.png",
+      "page": 165,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        292.54,
+        562.0,
+        476.99
+      ],
+      "bbox": [
+        72.0,
+        296.54,
+        558.0,
+        472.99
+      ],
+      "xref": 610,
+      "probe": "embedded_fallback",
+      "section": "15_Design_Ticketmaster_New"
+    },
+    "embed_p0170_i001_x624": {
+      "file": "embed_p0170_i001_x624.png",
+      "page": 170,
+      "caption_bbox": null,
+      "clip_bbox": [
+        165.13,
+        335.1,
+        464.81,
+        538.8
+      ],
+      "bbox": [
+        169.13,
+        339.1,
+        460.81,
+        534.8
+      ],
+      "xref": 624,
+      "probe": "embedded_fallback",
+      "section": "17_Key_Characteristics_of_Distributed_Systems"
+    },
+    "embed_p0173_i001_x633": {
+      "file": "embed_p0173_i001_x633.png",
+      "page": 173,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        286.72,
+        563.53,
+        449.83
+      ],
+      "bbox": [
+        161.25,
+        285.43,
+        457.45,
+        445.83
+      ],
+      "xref": 633,
+      "probe": "embedded_fallback",
+      "section": "18_Load_Balancing"
+    },
+    "embed_p0173_i002_x634": {
+      "file": "embed_p0173_i002_x634.png",
+      "page": 173,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        578.36,
+        562.0,
+        679.06
+      ],
+      "bbox": [
+        72.0,
+        582.36,
+        558.0,
+        675.06
+      ],
+      "xref": 634,
+      "probe": "embedded_fallback",
+      "section": "18_Load_Balancing"
+    },
+    "embed_p0175_i001_x639": {
+      "file": "embed_p0175_i001_x639.png",
+      "page": 175,
+      "caption_bbox": null,
+      "clip_bbox": [
+        66.58,
+        392.92,
+        563.53,
+        594.2
+      ],
+      "bbox": [
+        147.0,
+        422.75,
+        482.98,
+        590.2
+      ],
+      "xref": 639,
+      "probe": "embedded_fallback",
+      "section": "18_Load_Balancing"
+    },
+    "embed_p0182_i001_x657": {
+      "file": "embed_p0182_i001_x657.png",
+      "page": 182,
+      "caption_bbox": null,
+      "clip_bbox": [
+        68.0,
+        32.0,
+        562.0,
+        175.1
+      ],
+      "bbox": [
+        72.0,
+        36.0,
+        558.0,
+        171.1
+      ],
+      "xref": 657,
+      "probe": "embedded_fallback",
+      "section": "21_Indexes"
+    },
+    "embed_p0183_i001_x661": {
+      "file": "embed_p0183_i001_x661.png",
+      "page": 183,
+      "caption_bbox": null,
+      "clip_bbox": [
+        131.0,
+        259.08,
+        498.25,
+        413.33
+      ],
+      "bbox": [
+        135.0,
+        263.08,
+        494.25,
+        409.33
+      ],
+      "xref": 661,
+      "probe": "embedded_fallback",
+      "section": "22_Proxies"
+    },
+    "embed_p0184_i001_x665": {
+      "file": "embed_p0184_i001_x665.png",
+      "page": 184,
+      "caption_bbox": null,
+      "clip_bbox": [
+        172.25,
+        439.64,
+        457.75,
+        686.14
+      ],
+      "bbox": [
+        176.25,
+        443.64,
+        453.75,
+        682.14
+      ],
+      "xref": 665,
+      "probe": "embedded_fallback",
+      "section": "23_Redundancy_and_Replication"
+    },
+    "embed_p0189_i001_x678": {
+      "file": "embed_p0189_i001_x678.png",
+      "page": 189,
+      "caption_bbox": null,
+      "clip_bbox": [
+        154.25,
+        77.97,
+        475.75,
+        376.22
+      ],
+      "bbox": [
+        158.25,
+        81.97,
+        471.75,
+        372.22
+      ],
+      "xref": 678,
+      "probe": "embedded_fallback",
+      "section": "26_Consistent_Hashing"
+    },
+    "embed_p0191_i001_x683": {
+      "file": "embed_p0191_i001_x683.png",
+      "page": 191,
+      "caption_bbox": null,
+      "clip_bbox": [
+        216.5,
+        113.95,
+        413.47,
+        301.55
+      ],
+      "bbox": [
+        220.5,
+        117.95,
+        409.47,
+        297.55
+      ],
+      "xref": 683,
+      "probe": "embedded_fallback",
+      "section": "26_Consistent_Hashing"
+    },
+    "embed_p0191_i002_x684": {
+      "file": "embed_p0191_i002_x684.png",
+      "page": 191,
+      "caption_bbox": null,
+      "clip_bbox": [
+        214.62,
+        325.5,
+        425.32,
+        525.93
+      ],
+      "bbox": [
+        218.62,
+        329.5,
+        421.32,
+        521.93
+      ],
+      "xref": 684,
+      "probe": "embedded_fallback",
+      "section": "26_Consistent_Hashing"
+    },
+    "embed_p0191_i003_x685": {
+      "file": "embed_p0191_i003_x685.png",
+      "page": 191,
+      "caption_bbox": null,
+      "clip_bbox": [
+        219.44,
+        527.01,
+        415.54,
+        718.0
+      ],
+      "bbox": [
+        223.44,
+        531.01,
+        411.54,
+        714.0
+      ],
+      "xref": 685,
+      "probe": "embedded_fallback",
+      "section": "26_Consistent_Hashing"
+    },
+    "embed_p0192_i001_x688": {
+      "file": "embed_p0192_i001_x688.png",
+      "page": 192,
+      "caption_bbox": null,
+      "clip_bbox": [
+        209.85,
+        32.0,
+        430.09,
+        241.25
+      ],
+      "bbox": [
+        213.85,
+        36.0,
+        426.09,
+        237.25
+      ],
+      "xref": 688,
+      "probe": "embedded_fallback",
+      "section": "26_Consistent_Hashing"
+    },
+    "embed_p0192_i002_x689": {
+      "file": "embed_p0192_i002_x689.png",
+      "page": 192,
+      "caption_bbox": null,
+      "clip_bbox": [
+        207.13,
+        242.31,
+        422.86,
+        447.46
+      ],
+      "bbox": [
+        211.13,
+        246.31,
+        418.86,
+        443.46
+      ],
+      "xref": 689,
+      "probe": "embedded_fallback",
+      "section": "26_Consistent_Hashing"
+    },
+    "embed_p0193_i001_x692": {
+      "file": "embed_p0193_i001_x692.png",
+      "page": 193,
+      "caption_bbox": null,
+      "clip_bbox": [
+        138.5,
+        283.79,
+        527.5,
+        444.79
+      ],
+      "bbox": [
+        142.5,
+        287.79,
+        523.5,
+        440.79
+      ],
+      "xref": 692,
+      "probe": "embedded_fallback",
+      "section": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events"
+    },
+    "embed_p0194_i001_x695": {
+      "file": "embed_p0194_i001_x695.png",
+      "page": 194,
+      "caption_bbox": null,
+      "clip_bbox": [
+        113.0,
+        77.97,
+        516.25,
+        286.22
+      ],
+      "bbox": [
+        117.0,
+        81.97,
+        512.25,
+        282.22
+      ],
+      "xref": 695,
+      "probe": "embedded_fallback",
+      "section": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events"
+    },
+    "embed_p0195_i001_x698": {
+      "file": "embed_p0195_i001_x698.png",
+      "page": 195,
+      "caption_bbox": null,
+      "clip_bbox": [
+        114.5,
+        79.97,
+        514.75,
+        294.97
+      ],
+      "bbox": [
+        118.5,
+        83.97,
+        510.75,
+        290.97
+      ],
+      "xref": 698,
+      "probe": "embedded_fallback",
+      "section": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events"
+    },
+    "embed_p0195_i002_x699": {
+      "file": "embed_p0195_i002_x699.png",
+      "page": 195,
+      "caption_bbox": null,
+      "clip_bbox": [
+        165.88,
+        553.21,
+        500.1,
+        746.3
+      ],
+      "bbox": [
+        169.88,
+        557.21,
+        496.1,
+        722.81
+      ],
+      "xref": 699,
+      "probe": "embedded_fallback",
+      "section": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events"
+    },
+    "embed_p0196_i001_x703": {
+      "file": "embed_p0196_i001_x703.png",
+      "page": 196,
+      "caption_bbox": null,
+      "clip_bbox": [
+        132.5,
+        277.67,
+        532.75,
+        480.67
+      ],
+      "bbox": [
+        136.5,
+        281.67,
+        528.75,
+        476.67
+      ],
+      "xref": 703,
+      "probe": "embedded_fallback",
+      "section": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events"
+    }
+  }
+}

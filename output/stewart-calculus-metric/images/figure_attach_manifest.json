@@ -1,9 +1,13 @@
 {
   "01_Preface": {
-    "error": "no_toc_match",
+    "pages": [
+      15,
+      28
+    ],
     "needed": [
       "1"
-    ]
+    ],
+    "attached": {}
   },
   "07_A_Preview_of_Calculus": {
     "pages": [
@@ -329,6 +333,230 @@
       "13": "fig_13.png",
       "14": "fig_14.png",
       "15": "fig_15.png"
+    }
+  },
+  "17_23_Calculating_Limits_Using_the_Limit_Laws": {
+    "pages": [
+      129,
+      141
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png"
+    }
+  },
+  "18_24_The_Precise_Definition_of_a_Limit": {
+    "pages": [
+      140,
+      151
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png",
+      "9": "fig_9.png",
+      "10": "fig_10.png",
+      "11": "fig_11.png"
+    }
+  },
+  "19_25_Continuity": {
+    "pages": [
+      150,
+      163
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png",
+      "9": "fig_9.png",
+      "10": "fig_10.png",
+      "11": "fig_11.png"
+    }
+  },
+  "20_26_Limits_at_Infinity_Horizontal_Asymptotes": {
+    "pages": [
+      162,
+      176
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png",
+      "9": "fig_9.png",
+      "10": "fig_10.png",
+      "11": "fig_11.png",
+      "12": "fig_12.png",
+      "13": "fig_13.png",
+      "14": "fig_14.png",
+      "15": "fig_15.png",
+      "16": "fig_16.png",
+      "17": "fig_17.png",
+      "18": "fig_18.png",
+      "19": "fig_19.png"
+    }
+  },
+  "21_27_Derivatives_and_Rates_of_Change": {
+    "pages": [
+      175,
+      189
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png",
+      "9": "fig_9.png"
+    }
+  },
+  "22_28_The_Derivative_as_a_Function": {
+    "pages": [
+      188,
+      202
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png",
+      "9": "fig_9.png",
+      "10": "fig_10.png"
+    }
+  },
+  "24_31_Derivatives_of_Polynomials_and_Exponential_Fu": {
+    "pages": [
+      209,
+      221
+    ],
+    "needed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "attached": {
+      "1": "fig_1.png",
+      "2": "fig_2.png",
+      "3": "fig_3.png",
+      "4": "fig_4.png",
+      "5": "fig_5.png",
+      "6": "fig_6.png",
+      "7": "fig_7.png",
+      "8": "fig_8.png",
+      "9": "fig_9.png"
     }
   }
 }

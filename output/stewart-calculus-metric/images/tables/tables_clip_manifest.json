@@ -1,0 +1,31 @@
+{
+  "count": 4,
+  "tables": {
+    "1": "table_1.png",
+    "2": "table_2.png",
+    "3": "table_3.png",
+    "4": "table_4.png"
+  },
+  "details": {
+    "1": {
+      "file": "table_1.png",
+      "page": 43,
+      "method": "find_tables"
+    },
+    "2": {
+      "file": "table_2.png",
+      "page": 46,
+      "method": "find_tables"
+    },
+    "3": {
+      "file": "table_3.png",
+      "page": 46,
+      "method": "find_tables"
+    },
+    "4": {
+      "file": "table_4.png",
+      "page": 48,
+      "method": "find_tables"
+    }
+  }
+}

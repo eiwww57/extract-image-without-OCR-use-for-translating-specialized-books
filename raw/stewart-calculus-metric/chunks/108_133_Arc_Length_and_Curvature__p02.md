@@ -1,47 +1,71 @@
 # 13.3 Arc Length and Curvature
 
-SECTION 13.3 Arc Length and Curvature 15 Theorem The torsion of the curve given by the vector function r is std −f r9std 3 r0stdg r09std |r9std 3 r0std| In Exercises 68–70 you are asked to use Theorem 15 to compute the torsion of a curve. 13.3 Exercises 1–2 (a) Use Equation 2 to compute the length of the given line segment. (b) Compute the length using the distance formula and compare to your answer from part (a). 1. rstd −k3 2 t, 2t, 4t 1 1l, 1 < t < 3 2. rstd −st 1 2d i 2 t j 1 s3t 2 5d k, 21 < t < 2 3–8 Find the length of the curve. 3. rstd −kt, 3 cos t, 3 sin t l, 25 < t < 5 4. rstd −k2t, t 2, 1 3t 3l, 0 < t < 1 5. rstd −s2 t i 1 e t j 1 e2t k, 0 < t < 1 6. rstd −cos t i 1 sin t j 1 ln cos t k, 0 < t < y4 7. rstd − i 1 t 2 j 1 t 3 k, 0 < t < 1 8. rstd −t 2 i 1 9t j 1 4t 3y2 k, 1 < t < 4 9–11 Find the length of the curve correct to four decimal places. (Use a calculator or computer to approximate the integral.) 9. rstd −k t 2, t 3, t 4 l, 0 < t < 2 10. rstd −kt, e2t, te2t l, 1 < t < 3 11. rstd −kcos t, 2t, sin 2 tl, from s1, 0, 0d to s1, 4, 0d 12. Graph the curve with parametric equations x −sin t, y −sin 2t, z −sin 3t. Find the total length of this curve, correct to four decimal places. 13. Let C be the curve of intersection of the parabolic cylinder x 2 −2y and the surface 3z −xy. Find the exact length of C from the origin to the point s6, 18, 36d. 14. Find, correct to four decimal places, the length of the curve of intersection of the cylinder 4x 2 1 y 2 −4 and the plane x 1 y 1 z −2. 15–16 (a) Find the arc length function for the curve measured from the point P in the direction of increasing t and then reparam­e­ trize the curve with respect to arc length starting from P. (b) Find the point 4 units along the curve (in the direction of increasing t) from P. 15. rstd −s5 2 td i 1 s4t 2 3d j 1 3t k, Ps4, 1, 3d 16. rstd −e t sin t i 1 e t cos t j 1 s2 e t k, P(0, 1, s2 ) 17. Suppose you start at the point s0, 0, 3d and move 5 units along the curve x −3 sin t, y −4t, z −3 cos t in the positive direction. Where are you now? 18. Reparametrize the curve rstd −S t 2 1 1 2 1D i 1 2t t 2 1 1 j with respect to arc length measured from the point (1, 0) in the direction of increasing t. Express the reparametrization in its simplest form. What can you conclude about the curve? 19–24 (a) Find the unit tangent and unit normal vectors Tstd and Nstd. (b) Use Formula 9 to find the curvature. 19. rstd −kt 2, sin t 2 t cos t, cos t 1 t sin tl, t . 0 20. rstd −k5 sin t, t, 5 cos tl 21. rstd −k t, t 2, 4 22. rstd −kt, t, 1 2t 2l 23. rstd −kt, 1 2t 2, t 2l 24. rstd −k s2 t, e t, e2t l 25–27 Use Theorem 10 to find the curvature. 25. rstd −t 3 j 1 t 2 k 26. rstd −t i 1 t 2 j 1 e t k 27. rstd −s6 t 2 i 1 2t j 1 2t 3 k
+19–24 (a) Find the unit tangent and unit normal vectors Tstd and Nstd. (b) Use Formula 9 to find the curvature. 19. rstd −kt 2, sin t 2 t cos t, cos t 1 t sin tl, t . 0 20. rstd −k5 sin t, t, 5 cos tl 21. rstd −k t, t 2, 4 l 22. rstd −kt, t, 1 2t 2l 23. rstd −kt, 1 2t 2, t 2l 24. rstd −k s2 t, e t, e2t l
 
-# CHAPTER 13    Vector Functions
+25–27 Use Theorem 10 to find the curvature. 25. rstd −t 3 j 1 t 2 k 26. rstd −t i 1 t 2 j 1 e t k 27. rstd −s6 t 2 i 1 2t j 1 2t 3 k
 
-28. Find the curvature of rstd −kt 2, ln t, t ln t l at the point s1, 0, 0d. 29. Find the curvature of rstd −k t, t 2, t 3 l at the point (1, 1, 1). 30. Graph the curve with parametric equations x −cos t, y −sin t, z −sin 5t and find the curvature at the point s1, 0, 0d. 31–33 Use Formula 11 to find the curvature. 31. y −x 4 32. y −tan x 33. y −xe x 34–35 At what point does the curve have maximum curvature? What happens to the curvature as x l ` ? 34. y −ln x 35. y −e x 36. Find an equation of a parabola that has curvature 4 at the origin. 37. (a) Is the curvature of the curve C shown in the figure greater at P or at Q? Explain.
+28. Find the curvature of rstd −kt 2, ln t, t ln t l at the point s1, 0, 0d.
 
-(b) Estimate the curvature at P and at Q by sketching the osculating circles at those points. y P Q 38–39 Use a graphing calculator or computer to graph both the curve and its curvature function sxd on the same screen. Is the graph of  what you would expect? 38. y −x 4 2 2x 2 39. y −x22 40–41 Use a computer algebra system to compute the curvature function std. Then graph the space curve and its curvature function. Comment on how the curvature reflects the shape of the curve. 40. rstd −kt 2 sin t, 1 2 cos t, 4 cossty2dl, 0 < t < 8
+29. Find the curvature of rstd −k t, t 2, t 3 l at the point (1, 1, 1).
 
-41. rstd −ktet, e2t, s2 tl, 25 < t < 5 ; ; 42–43 Two graphs, a and b, are shown. One is a curve y −f sxd and the other is the graph of its curvature function y −sxd. Identify each curve and explain your choices. 42. 43. y a b
+30. Graph the curve with parametric equations x −cos t, y −sin t, z −sin 5t and find the curvature at the point s1, 0, 0d.
 
-y a b 44. (a) Graph the curve rstd −ksin 3t, sin 2t, sin 3t l. At how many points on the curve does it appear that the curvature has a local or absolute maximum?
+31–33 Use Formula 11 to find the curvature. 31. y −x 4 32. y −tan x
 
-(b) Use a computer algebra system to find and graph the curvature function. Does this graph confirm your conclusion from part (a)? 45. The graph of rstd −kt 2 3 2 sin t, 1 2 3 2 cos t, tl is shown in Figure 13.1.13(b). Where do you think the curvature is largest? Use a computer algebra system to find and graph the curvature function. For which values of t is the curvature largest? 46–49 Curvature of Plane Parametric Curves The curvature of a plane parametric curve x −f std, y −tstd is given by  −| x?y?? 2 y?x??| fx? 2 1 y? 2 g3y2 where the dots indicate derivatives with respect to t. 46. Use Theorem 10 to prove the given formula for curvature. 47. Find the curvature of the curve x −t 2, y −t 3. 48. Find the curvature of the curve x −a cos t, y −b sin t. 49. Find the curvature of the curve x −e t cos t, y −e t sin t. 50. Consider the curvature at x −0 for each member of the family of functions f sxd −e cx. For which members is s0d largest? 51–52 Find the vectors T, N, and B at the given point. 51. rstd −k t 2, 2 3t 3, tl, (1, 2 3, 1) 52. rstd −kcos t, sin t, ln cos tl, s1, 0, 0d 53–54 Find equations of the normal plane and osculating plane of the curve at the given point. 53. x −sin 2t, y −2cos 2t, z −4t; s0, 1, 2 54. x −ln t, y −2t, z −t 2; s0, 2, 1d
+33. y −xe x
 
-SECTION 13.3 Arc Length and Curvature 68–70 Use Theorem 15 to find the torsion of the given curve at a general point and at the point corresponding to t −0. 68. rstd − kt, 1 2t 2, 1 3t 3l 69. rstd − ke t, e2t, tl 70. rstd −kcos t, sin t, sin tl 71–72 Frenet-Serret Formulas The following formulas, called the Frenet-Serret formulas, are of fundamental importance in differential geometry: 1. dTyds −N 2. dNyds −2T 1 B 3. dByds −2N (Formula 1 comes from Exercise 63 and Formula 3 is Equation 12.) 71. Use the fact that N −B 3 T to deduce For­mula 2 from Formulas 1 and 3. 72. Use the Frenet-Serret formulas to prove each of the following. (Primes denote derivatives with respect to t. Start as in the proof of Theorem 10.)
+34–35 At what point does the curve have maximum curvature? What happens to the curvature as x l ` ?
 
-(a) r0 −s0T 1 ss9d2 N
+34. y −ln x 35. y −e x
 
-(b) r9 3 r0 −ss9d3 B
+36. Find an equation of a parabola that has curvature 4 at the origin.
 
-(c) r- −f s- 2 2ss9d3 g T 1 f 3s9s0 1 9ss9d2 g N 1 ss9d3 B
+37. (a) Is the curvature of the curve C shown in the figure greater at P or at Q? Explain. (b) Estimate the curvature at P and at Q by sketching the osculating circles at those points.
 
-(d)  −s r9 3 r0 d r- | r9 3 r0 | 73. Show that the circular helix rstd −ka cos t, a sin t, bt l, where a and b are positive constants, has constant curvature and constant torsion. (Use Theorem 15.) 74. Find the curvature and torsion of the curve x −sinh t, y −cosh t, z −t at the point s0, 1, 0d. 75. Evolute of a Curve The evolute of a smooth curve C is the curve generated by the centers of curvature of C.
+1
 
-(a) Explain why the evolute of a curve given by r is restd −rstd 1 std Nstd std ± 0
+0 | 1 | x y P
 
-(b) Find the evolute of the helix in Example 6.
+Q C
 
-(c) Find the evolute of the parabola in Example 5. 76. Planar Curves A space curve C given by rstd −kxstd, ystd, zstdl is called planar if it lies in a plane.
+38–39 Use a graphing calculator or computer to graph both the curve and its curvature function sxd on the same screen. Is the graph of  what you would expect? 38. y −x 4 2 2x 2 39. y −x22
 
-(a) Show that C is planar if and only if there exist scalars a, b, c, and d, not all zero, such that axstd 1 bystd 1 czstd −d for all t .
+40–41 Use a computer algebra system to compute the curvature function std. Then graph the space curve and its curvature function. Comment on how the curvature reflects the shape of the curve. 40. rstd −kt 2 sin t, 1 2 cos t, 4 cossty2dl, 0 < t < 8 41. rstd −ktet, e2t, s2 tl, 25 < t < 5 ;
 
-(b) Show that if C is planar, then the binormal vector B is normal to the plane containing C.
+; 42–43 Two graphs, a and b, are shown. One is a curve y −f sxd and the other is the graph of its curvature function y −sxd. Identify each curve and explain your choices. 42. 43.
 
-(c) Show that if C is a planar curve then the torsion of C is zero for all t .
+y
 
-(d) Show that the curve rstd −kt, 2t, t 2l is planar and find an equation of the plane that contains the curve. Use this equation to find the binormal vector B. 55. Find equations of the osculating circles of the ellipse 9x 2 1 4y 2 −36 at the points s2, 0d and s0, 3d. Use a graphing calculator or computer to graph the ellipse and both osculating circles on the same screen. 56. Find equations of the osculating circles of the parabola y −1 2 x 2 at the points s0, 0d and (1, 1 2). Graph both oscu­ lating circles and the parabola on the same screen. 57. At what point on the curve x −t 3, y −3t, z −t 4 is the normal plane parallel to the plane 6x 1 6y 2 8z −1? 58. Is there a point on the curve in Exercise 57 where the oscu­lating plane is parallel to the plane x 1 y 1 z −1? [Note: You will need a computer algebra system for differentiating, for simplifying, and for computing a cross product.] 59. Find equations of the normal and osculating planes of the curve of intersection of the parabolic cylinders x −y 2 and z −x 2 at the point s1, 1, 1d. 60. Show that the osculating plane at every point on the curve
+x a b y
 
-rstd −kt 1 2, 1 2 t, 1 2t 2l is the same plane. What can you conclude about the curve? 61. Show that at every point on the curve rstd −ke t cos t, e t sin t, e tl
+x a b
 
-the angle between the unit tangent vector and the z-axis is the same. Then show that the same result holds true for the unit normal and binormal vectors. 62. The Rectifying Plane The rectifying plane of a curve at a point is the plane that contains the vectors T and B at that point. Find the rectifying plane of the curve rstd −sin t i 1 cos t j 1 tan t k at the point (s2 y2, s2 y2, 1). 63. Show that the curvature  is related to the tangent and normal vectors by the equation dT ds −N 64. Show that the curvature of a plane curve is  −| dyds|, where  is the angle between T and i; that is,  is the angle of inclination of the tangent line. (This shows that the definition of curvature is consistent with the definition for plane curves given in Exercises 10.2.79 – 83.) 65. (a) Show that dByds is perpendicular to B.
+44. (a) Graph the curve rstd −ksin 3t, sin 2t, sin 3t l. At how many points on the curve does it appear that the curvature has a local or absolute maximum? (b) Use a computer algebra system to find and graph the curvature function. Does this graph confirm your conclusion from part (a)? 45. The graph of rstd −kt 2 3 2 sin t, 1 2 3 2 cos t, tl is shown in Figure 13.1.13(b). Where do you think the curvature is largest? Use a computer algebra system to find and graph the curvature function. For which values of t is the curvature largest?
 
-(b) Show that dByds is perpendicular to T.
+46–49 Curvature of Plane Parametric Curves The curvature of a plane parametric curve x −f std, y −tstd is given by  −| x?y?? 2 y?x??| fx? 2 1 y? 2 g3y2
 
-(c) Deduce from parts (a) and (b) that dByds is parallel to N. 66–67 Use Formula 14 to find the torsion at the given value of t. 66. rstd −ksin t, 3t, cos tl, t − y2 67. rstd − k1 2t 2, 2t, tl, t −1 ; ;
+where the dots indicate derivatives with respect to t. 46. Use Theorem 10 to prove the given formula for curvature. 47. Find the curvature of the curve x −t 2, y −t 3. 48. Find the curvature of the curve x −a cos t, y −b sin t. 49. Find the curvature of the curve x −e t cos t, y −e t sin t.
+
+50. Consider the curvature at x −0 for each member of the family of functions f sxd −e cx. For which members is s0d largest?
+
+51–52 Find the vectors T, N, and B at the given point. 51. rstd −k t 2, 2 | 3t 3, tl, (1, 2 | 3, 1) 52. rstd −kcos t, sin t, ln cos tl, s1, 0, 0d
+
+53–54 Find equations of the normal plane and osculating plane of the curve at the given point. 53. x −sin 2t, y −2cos 2t, z −4t; s0, 1, 2 d 54. x −ln t, y −2t, z −t 2; s0, 2, 1d
+
+68–70 Use Theorem 15 to find the torsion of the given curve at a general point and at the point corresponding to t −0. 68. rstd − kt, 1 | 2t 2, 1 | 3t 3l 69. rstd − ke t, e2t, tl 70. rstd −kcos t, sin t, sin tl
+
+71–72 Frenet-Serret Formulas The following formulas, called the Frenet-Serret formulas, are of fundamental importance in differential geometry: 1. dTyds −N 2. dNyds −2T 1 B 3. dByds −2N (Formula 1 comes from Exercise 63 and Formula 3 is Equation 12.) 71. Use the fact that N −B 3 T to deduce For­mula 2 from Formulas 1 and 3. 72. Use the Frenet-Serret formulas to prove each of the following. (Primes denote derivatives with respect to t. Start as in the proof of Theorem 10.) (a) r0 −s0T 1 ss9d2 N (b) r9 3 r0 −ss9d3 B (c) r- −f s- 2 2ss9d3 g T 1 f 3s9s0 1 9ss9d2 g N 1 ss9d3 B (d)  −s r9 3 r0 d r- | r9 3 r0 | 2
+
+73. Show that the circular helix rstd −ka cos t, a sin t, bt l, where a and b are positive constants, has constant curvature and constant torsion. (Use Theorem 15.) 74. Find the curvature and torsion of the curve x −sinh t, y −cosh t, z −t at the point s0, 1, 0d. 75. Evolute of a Curve The evolute of a smooth curve C is the curve generated by the centers of curvature of C. (a) Explain why the evolute of a curve given by r is
+
+restd −rstd 1 1 std Nstd std ± 0
+
+(b) Find the evolute of the helix in Example 6. (c) Find the evolute of the parabola in Example 5. 76. Planar Curves A space curve C given by rstd −kxstd, ystd, zstdl is called planar if it lies in a plane. (a) Show that C is planar if and only if there exist scalars a, b, c, and d, not all zero, such that axstd 1 bystd 1 czstd −d for all t . (b) Show that if C is planar, then the binormal vector B is normal to the plane containing C. (c) Show that if C is a planar curve then the torsion of C is zero for all t . (d) Show that the curve rstd −kt, 2t, t 2l is planar and find an equation of the plane that contains the curve. Use this equation to find the binormal vector B. 55. Find equations of the osculating circles of the ellipse 9x 2 1 4y 2 −36 at the points s2, 0d and s0, 3d. Use a graphing calculator or computer to graph the ellipse and both osculating circles on the same screen. 56. Find equations of the osculating circles of the parabola y −1 2 x 2 at the points s0, 0d and (1, 1 2). Graph both oscu­ lating circles and the parabola on the same screen. 57. At what point on the curve x −t 3, y −3t, z −t 4 is the normal plane parallel to the plane 6x 1 6y 2 8z −1? 58. Is there a point on the curve in Exercise 57 where the oscu­lating plane is parallel to the plane x 1 y 1 z −1? [Note: You will need a computer algebra system for differentiating, for simplifying, and for computing a cross product.] 59. Find equations of the normal and osculating planes of the curve of intersection of the parabolic cylinders x −y 2 and z −x 2 at the point s1, 1, 1d. 60. Show that the osculating plane at every point on the curve rstd −kt 1 2, 1 2 t, 1 2t 2l is the same plane. What can you conclude about the curve?
+
+61. Show that at every point on the curve rstd −ke t cos t, e t sin t, e tl the angle between the unit tangent vector and the z-axis is the same. Then show that the same result holds true for the unit normal and binormal vectors.
+
+62. The Rectifying Plane The rectifying plane of a curve at a point is the plane that contains the vectors T and B at that point. Find the rectifying plane of the curve rstd −sin t i 1 cos t j 1 tan t k at the point (s2 y2, s2 y2, 1). 63. Show that the curvature  is related to the tangent and normal vectors by the equation
+
+dT ds −N 64. Show that the curvature of a plane curve is  −| dyds|, where  is the angle between T and i; that is,  is the angle of inclination of the tangent line. (This shows that the definition of curvature is consistent with the definition for plane curves given in Exercises 10.2.79 – 83.) 65. (a) Show that dByds is perpendicular to B. (b) Show that dByds is perpendicular to T. (c) Deduce from parts (a) and (b) that dByds is parallel to N. 66–67 Use Formula 14 to find the torsion at the given value of t. 66. rstd −ksin t, 3t, cos tl, t − y2 67. rstd − k1 2t 2, 2t, tl, t −1 ;
+
+;

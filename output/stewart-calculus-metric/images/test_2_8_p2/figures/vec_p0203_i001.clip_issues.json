@@ -1,0 +1,17 @@
+{
+  "image": "vec_p0203_i001.png",
+  "action": "A_trim",
+  "top_trim": 63,
+  "bottom_trim": null,
+  "left_trim": null,
+  "right_trim": 511,
+  "resolved": true,
+  "crop_box_xyxy": [
+    0,
+    63,
+    511,
+    343
+  ],
+  "reason": "clipped_body_prose_edge",
+  "resolution": "A_trim"
+}

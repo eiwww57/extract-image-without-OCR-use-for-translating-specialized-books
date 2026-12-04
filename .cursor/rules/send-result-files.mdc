@@ -1,0 +1,21 @@
+---
+description: Khi xong việc với ảnh hoặc .md phải gửi path file trong chat
+alwaysApply: true
+---
+
+# Gửi file kết quả (ảnh / Markdown)
+
+Khi hoàn tất tác vụ mà đã **tạo, sửa, crop, copy, hoặc cập nhật** file ảnh hoặc `.md`:
+
+- Trong chat (và báo cáo coordinator nếu có) **luôn ghi rõ đường dẫn file** để mở trực tiếp.
+- Không chỉ viết “đã xong” / “OK” mà thiếu path.
+- Ảnh: `.png`, `.jpg`, `.webp`, v.v. (crop hình, gắn figure, review PNG).
+- Markdown: bản dịch, ghi chú `docs/agent-notes/`, plan, manifest `.md`.
+- Nhiều file: liệt kê từng path (hoặc nhóm rõ ràng); ưu tiên path tuyệt đối hoặc path repo mở được trong editor.
+
+```
+✅ Xong fig_22: output/stewart-calculus-metric/images/.../fig_22.png
+✅ Plan: docs/agent-notes/fig22-crop-root-cause-plan.md
+
+❌ Đã crop xong.
+```

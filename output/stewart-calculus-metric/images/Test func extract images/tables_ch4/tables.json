@@ -1,0 +1,21 @@
+{
+  "2": {
+    "page": 393,
+    "method": "A",
+    "matrix": [
+      [
+        "Function",
+        "Particular antiderivative",
+        "Function",
+        "Particular antiderivative"
+      ],
+      [
+        "cf sxd f sxd 1 tsxd x n sn ± 21d 1 x e x b x cos x",
+        "cFsxd Fsxd 1 Gsxd x n11 n 1 1 ln | x| e x b x ln b sin x",
+        "sin x sec2x sec x tan x 1 s1 2 x 2 1 1 1 x 2 cosh x sinh x",
+        "2cos x tan x sec x sin21x tan21x sinh x cosh x"
+      ]
+    ],
+    "markdown": "| Function | Particular antiderivative | Function | Particular antiderivative |\n| :--- | :--- | :--- | :--- |\n| cf sxd f sxd 1 tsxd x n sn ± 21d 1 x e x b x cos x | cFsxd Fsxd 1 Gsxd x n11 n 1 1 ln | x| e x b x ln b sin x | sin x sec2x sec x tan x 1 s1 2 x 2 1 1 1 x 2 cosh x sinh x | 2cos x tan x sec x sin21x tan21x sinh x cosh x |"
+  }
+}

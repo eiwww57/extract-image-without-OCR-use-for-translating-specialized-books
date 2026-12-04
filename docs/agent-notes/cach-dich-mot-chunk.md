@@ -36,6 +36,7 @@ Gọi các script con bằng `subprocess`, không chứa lý nội dung sách tr
 | 1c* | `caption_clip_figure_extractor.py` | (`book_pipeline figures` hoặc `postprocess --pdf`) Cắt hình theo caption FIGURE gần artwork (ưu tiên vector clip) → PNG trong `output/<book>/images/`. Sau render: gọi `vector_bbox_crop.py` (vector X/Y ẩn — chiếu mực lên trục, không vẽ lên ảnh) để trim lề. |
 | 1c2* | `vector_bbox_crop.py` | Trim PNG theo bbox mực (Pillow). Dùng sau caption-clip / `remap_chunk_figures`. CLI: `python vector_bbox_crop.py output/<book>/images/<chapter>`. |
 | 1d* | `words_cluster_table_extractor.py` | (`book_pipeline tables`) Trích bảng gần `Table N` → JSON (`tables.json`). **Không** tự chèn bảng Markdown vào chunk; Agent dùng làm nguồn khi dựng lại bảng. |
+| 1d2* | `caption_clip_table_extractor.py` | (`book_pipeline table-images` hoặc `postprocess --pdf`) Cắt PNG bảng theo caption TABLE/Table/Bảng (grid dưới caption; `find_tables` → drawings → words) → `output/<book>/images/tables/`. Cùng polish `vector_bbox_crop` như hình. |
 
 ### Nhánh EPUB
 
@@ -91,7 +92,7 @@ book_pipeline.py glossary raw/.../chunks/<chunk>.md --domain <domain>
 #### Xử lý **bảng**
 
 - Raw: dòng số dính chữ hoặc dump từ PDF.
-- Có thể đối chiếu `words_cluster_table_extractor` → `tables.json` (nếu đã chạy).
+- Có thể đối chiếu `words_cluster_table_extractor` → `tables.json` và/hoặc PNG từ `book_pipeline table-images` → `images/tables/` (nếu đã chạy).
 - Bản dịch: bảng Markdown:
 
 ```markdown
@@ -145,6 +146,7 @@ book_pipeline.py postprocess --book <book> [--pdf <file.pdf>]
 | `pdf_figure_extractor.py` | Prepare PDF generic | Không | Ảnh + chèn MD |
 | `caption_clip_figure_extractor.py` | Figures / postprocess | Không | Ảnh caption-clip |
 | `words_cluster_table_extractor.py` | Tables | Không | Bảng → JSON hỗ trợ Agent |
+| `caption_clip_table_extractor.py` | Table-images / postprocess | Không | PNG bảng caption-clip → `images/tables/` |
 | `split_raw_chunks.py` | Split | Không | Chunk + manifest |
 | `glossary_matcher.py` | Trước mỗi chunk | Không | Thuật ngữ rút gọn |
 | *(Agent)* | Dịch | **Có** | Viết `output/.../chunks/` |

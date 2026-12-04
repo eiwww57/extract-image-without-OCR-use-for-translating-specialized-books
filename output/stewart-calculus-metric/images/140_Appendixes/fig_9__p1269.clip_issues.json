@@ -1,0 +1,17 @@
+{
+  "image": "fig_9__p1269.png",
+  "action": "A_trim",
+  "top_trim": null,
+  "bottom_trim": null,
+  "left_trim": 270,
+  "right_trim": null,
+  "resolved": true,
+  "crop_box_xyxy": [
+    270,
+    0,
+    678,
+    390
+  ],
+  "reason": "clipped_body_prose_edge",
+  "resolution": "A_trim"
+}

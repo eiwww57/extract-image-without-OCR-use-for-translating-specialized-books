@@ -1,0 +1,175 @@
+{
+  "book": "grokking-system-design",
+  "max_chars": 20000,
+  "chunk_count": 28,
+  "chunks": [
+    {
+      "source": "00_System_Design_Interviews_A_step_by_step_guide.md",
+      "part": 1,
+      "chunk_file": "00_System_Design_Interviews_A_step_by_step_guide__p01.md",
+      "chars": 6772
+    },
+    {
+      "source": "01_Designing_a_URL_Shortening_service_like_TinyURL.md",
+      "part": 1,
+      "chunk_file": "01_Designing_a_URL_Shortening_service_like_TinyURL__p01.md",
+      "chars": 19288
+    },
+    {
+      "source": "02_Designing_Pastebin.md",
+      "part": 1,
+      "chunk_file": "02_Designing_Pastebin__p01.md",
+      "chars": 10518
+    },
+    {
+      "source": "03_Designing_Instagram.md",
+      "part": 1,
+      "chunk_file": "03_Designing_Instagram__p01.md",
+      "chars": 16937
+    },
+    {
+      "source": "04_Designing_Dropbox.md",
+      "part": 1,
+      "chunk_file": "04_Designing_Dropbox__p01.md",
+      "chars": 21733
+    },
+    {
+      "source": "05_Designing_Facebook_Messenger.md",
+      "part": 1,
+      "chunk_file": "05_Designing_Facebook_Messenger__p01.md",
+      "chars": 17169
+    },
+    {
+      "source": "06_Designing_Twitter.md",
+      "part": 1,
+      "chunk_file": "06_Designing_Twitter__p01.md",
+      "chars": 17062
+    },
+    {
+      "source": "07_Designing_Youtube_or_Netflix.md",
+      "part": 1,
+      "chunk_file": "07_Designing_Youtube_or_Netflix__p01.md",
+      "chars": 16494
+    },
+    {
+      "source": "08_Designing_Typeahead_Suggestion.md",
+      "part": 1,
+      "chunk_file": "08_Designing_Typeahead_Suggestion__p01.md",
+      "chars": 16055
+    },
+    {
+      "source": "09_Designing_an_API_Rate_Limiter.md",
+      "part": 1,
+      "chunk_file": "09_Designing_an_API_Rate_Limiter__p01.md",
+      "chars": 17655
+    },
+    {
+      "source": "10_Designing_Twitter_Search.md",
+      "part": 1,
+      "chunk_file": "10_Designing_Twitter_Search__p01.md",
+      "chars": 10362
+    },
+    {
+      "source": "11_Designing_a_Web_Crawler.md",
+      "part": 1,
+      "chunk_file": "11_Designing_a_Web_Crawler__p01.md",
+      "chars": 17742
+    },
+    {
+      "source": "12_Designing_Facebooks_Newsfeed.md",
+      "part": 1,
+      "chunk_file": "12_Designing_Facebooks_Newsfeed__p01.md",
+      "chars": 15534
+    },
+    {
+      "source": "13_Designing_Yelp_or_Nearby_Friends.md",
+      "part": 1,
+      "chunk_file": "13_Designing_Yelp_or_Nearby_Friends__p01.md",
+      "chars": 19321
+    },
+    {
+      "source": "14_Designing_Uber_backend.md",
+      "part": 1,
+      "chunk_file": "14_Designing_Uber_backend__p01.md",
+      "chars": 10752
+    },
+    {
+      "source": "15_Design_Ticketmaster_New.md",
+      "part": 1,
+      "chunk_file": "15_Design_Ticketmaster_New__p01.md",
+      "chars": 15497
+    },
+    {
+      "source": "16_Additional_Resources.md",
+      "part": 1,
+      "chunk_file": "16_Additional_Resources__p01.md",
+      "chars": 1553
+    },
+    {
+      "source": "17_Key_Characteristics_of_Distributed_Systems.md",
+      "part": 1,
+      "chunk_file": "17_Key_Characteristics_of_Distributed_Systems__p01.md",
+      "chars": 8296
+    },
+    {
+      "source": "18_Load_Balancing.md",
+      "part": 1,
+      "chunk_file": "18_Load_Balancing__p01.md",
+      "chars": 5276
+    },
+    {
+      "source": "19_Caching.md",
+      "part": 1,
+      "chunk_file": "19_Caching__p01.md",
+      "chars": 4580
+    },
+    {
+      "source": "20_Sharding_or_Data_Partitioning.md",
+      "part": 1,
+      "chunk_file": "20_Sharding_or_Data_Partitioning__p01.md",
+      "chars": 7183
+    },
+    {
+      "source": "21_Indexes.md",
+      "part": 1,
+      "chunk_file": "21_Indexes__p01.md",
+      "chars": 4141
+    },
+    {
+      "source": "22_Proxies.md",
+      "part": 1,
+      "chunk_file": "22_Proxies__p01.md",
+      "chars": 1582
+    },
+    {
+      "source": "23_Redundancy_and_Replication.md",
+      "part": 1,
+      "chunk_file": "23_Redundancy_and_Replication__p01.md",
+      "chars": 1223
+    },
+    {
+      "source": "24_SQL_vs_NoSQL.md",
+      "part": 1,
+      "chunk_file": "24_SQL_vs_NoSQL__p01.md",
+      "chars": 6293
+    },
+    {
+      "source": "25_CAP_Theorem.md",
+      "part": 1,
+      "chunk_file": "25_CAP_Theorem__p01.md",
+      "chars": 2277
+    },
+    {
+      "source": "26_Consistent_Hashing.md",
+      "part": 1,
+      "chunk_file": "26_Consistent_Hashing__p01.md",
+      "chars": 4325
+    },
+    {
+      "source": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events.md",
+      "part": 1,
+      "chunk_file": "27_Long_Polling_vs_WebSockets_vs_Server_Sent_Events__p01.md",
+      "chars": 4536
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+---
+description: Sync cloud→local không copy thư mục Preview-only (*-figures, docs/review)
+alwaysApply: true
+---
+
+# Không sync Preview-only vào local
+
+Khi copy/merge từ Agent Store, `sync-to-local/`, packaging folder, hoặc cloud → repo local:
+
+- **Không** copy thư mục sibling Preview-only: `chunks/*-figures/` (ví dụ `09_11-figures/`, `19_25-figures/`).
+- **Không** copy `docs/review/` (và nội dung dưới đó) — Preview-only trên cloud/store.
+- Markdown local phải trỏ ảnh qua `images/` (ví dụ `../images/<chapter>/fig_N.png`), không dùng path tương đối vào `*-figures/`.
+- Thư mục `*-figures` chỉ dành cho Preview trên cloud/Agent Store; không đưa vào working tree local khi sync.
+- **Không** ghi đè `README.md` / `README.*` ở root (xem thêm rule `no-overwrite-readme`).
+
+```text
+# ❌ BAD — kéo cả Preview sibling vào local
+Copy-Item sync-to-local\output\...\chunks\09_11-figures .\output\...\chunks\ -Recurse -Force
+Copy-Item sync-to-local\docs\review .\docs\review -Recurse -Force
+
+# ❌ BAD — MD local trỏ vào *-figures
+![...](09_11-figures/fig_1.png)
+
+# ✅ GOOD — bỏ qua Preview-only; MD dùng images/
+# skip: chunks/*-figures/, docs/review/
+![...](../images/09_11_Four_Ways_to_Represent_a_Function/fig_1.png)
+```
