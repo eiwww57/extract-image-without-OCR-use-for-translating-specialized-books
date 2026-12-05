@@ -1,7 +1,5 @@
 # 1.4 Độ trễ, mất mát và thông lượng trong mạng chuyển mạch gói tin
 
-## 1.4 Độ trễ, mất mát và thông lượng trong mạng chuyển mạch gói tin
-
 Ở Mục 1.1 ta đã nói rằng Internet có thể được xem như một hạ tầng cung cấp dịch vụ cho các ứng dụng phân tán chạy trên các hệ thống đầu cuối. Lý tưởng, ta muốn các dịch vụ Internet có thể chuyển bao nhiêu dữ liệu tùy ý giữa hai hệ thống đầu cuối bất kỳ, tức thì, không mất dữ liệu. Than ôi, đó là mục tiêu cao cả, không đạt được trong thực tế. Thay vào đó, mạng máy tính nhất thiết giới hạn **thông lượng (throughput)** (lượng dữ liệu mỗi giây có thể được chuyển) giữa các hệ thống đầu cuối, đưa vào độ trễ giữa các hệ thống đầu cuối, và thực sự có thể làm mất gói tin. Một mặt, đáng tiếc là các định luật vật lý của thực tại đưa vào độ trễ và mất mát cũng như giới hạn thông lượng. Mặt khác, vì mạng máy tính có những vấn đề này, có nhiều vấn đề hấp dẫn xoay quanh cách xử lý chúng — đủ để lấp đầy một khóa học về mạng máy tính và thúc đẩy hàng nghìn luận án tiến sĩ! Trong mục này, ta sẽ bắt đầu xét và lượng hóa độ trễ, mất mát và thông lượng trong mạng máy tính.
 
 ### 1.4.1 Tổng quan về độ trễ trong mạng chuyển mạch gói tin

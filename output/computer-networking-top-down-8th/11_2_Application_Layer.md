@@ -1,4 +1,4 @@
-# 2. Tầng ứng dụng
+# <a id="chuong-2-tang-ung-dung"></a>2. Tầng ứng dụng
 
 Các ứng dụng mạng là lý do tồn tại của một mạng máy tính — nếu ta không thể nghĩ ra bất kỳ ứng dụng hữu ích nào, sẽ chẳng cần hạ tầng mạng và các giao thức hỗ trợ chúng. Từ khi Internet ra đời, nhiều ứng dụng hữu ích và giải trí đã thực sự được tạo ra. Các ứng dụng này đã là động lực đằng sau thành công của Internet, thúc đẩy người dân ở nhà, trường học, chính phủ và doanh nghiệp biến Internet thành một phần không thể thiếu trong hoạt động hằng ngày của họ.
 

@@ -1,4 +1,4 @@
-# Chỉ mục
+# <a id="chi-muc"></a>Chỉ mục
 
 Mục chỉ mục giữ số trang bản gốc. Thuật ngữ chính kèm tiếng Việt; tên riêng và từ chưa có trong từ điển chương giữ nguyên.
 

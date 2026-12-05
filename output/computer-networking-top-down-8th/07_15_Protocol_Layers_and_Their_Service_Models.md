@@ -1,7 +1,5 @@
 # 1.5 Các tầng giao thức và mô hình dịch vụ của chúng
 
-## 1.5 Các tầng giao thức và mô hình dịch vụ của chúng
-
 Từ các thảo luận cho tới đây, có thể thấy rõ Internet là một hệ thống cực kỳ phức tạp. Ta đã thấy có rất nhiều mảnh ghép trong Internet: vô số ứng dụng và giao thức, nhiều kiểu hệ thống đầu cuối, các bộ chuyển mạch gói tin, và nhiều loại phương tiện tầng liên kết. Trước mức độ phức tạp khổng lồ này, liệu còn hy vọng nào để tổ chức một kiến trúc mạng, hoặc ít nhất là tổ chức cách ta bàn về kiến trúc mạng? May mắn thay, câu trả lời cho cả hai câu hỏi đều là có.
 
 ### 1.5.1 Kiến trúc phân tầng

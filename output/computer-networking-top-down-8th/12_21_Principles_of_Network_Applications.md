@@ -1,10 +1,8 @@
-# 2.1 Nguyên lý của các ứng dụng mạng
-
 Trong chương này, ta nghiên cứu các khía cạnh khái niệm và triển khai của ứng dụng mạng. Ta bắt đầu bằng việc định nghĩa các khái niệm then chốt của tầng ứng dụng, gồm các dịch vụ mạng mà ứng dụng yêu cầu, máy khách và máy chủ, tiến trình, và giao diện tầng vận chuyển. Ta xét chi tiết vài ứng dụng mạng, gồm Web, thư điện tử, DNS, phân phối tệp ngang hàng (peer-to-peer — P2P), và phát video trực tuyến. Sau đó ta bàn việc phát triển ứng dụng mạng, trên cả TCP lẫn UDP. Cụ thể, ta nghiên cứu giao diện socket và đi qua một số ứng dụng máy khách–máy chủ đơn giản bằng Python. Ta cũng cung cấp vài bài tập lập trình socket vui và thú vị ở cuối chương.
 
 Tầng ứng dụng là nơi đặc biệt tốt để bắt đầu nghiên cứu giao thức. Đây là địa bàn quen thuộc. Ta đã quen với nhiều ứng dụng dựa vào các giao thức mà ta sẽ nghiên cứu. Nó sẽ cho ta cảm nhận tốt về bản chất của giao thức và sẽ giới thiệu nhiều vấn đề tương tự mà ta sẽ gặp lại khi nghiên cứu các giao thức tầng vận chuyển, tầng mạng và tầng liên kết.
 
-## 2.1 Nguyên lý của các ứng dụng mạng
+# 2.1 Nguyên lý của các ứng dụng mạng
 
 Giả sử bạn có ý tưởng cho một ứng dụng mạng mới. Có lẽ ứng dụng này sẽ là một dịch vụ lớn lao cho nhân loại, hoặc sẽ làm hài lòng giáo sư của bạn, hoặc sẽ mang lại cho bạn sự giàu có lớn, hoặc đơn giản sẽ vui khi phát triển. Dù động lực là gì, giờ hãy xét cách bạn biến ý tưởng thành một ứng dụng mạng thực tế.
 

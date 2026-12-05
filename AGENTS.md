@@ -14,4 +14,4 @@
 - **Đầu vào (`raw/`):** Chứa các file chương gốc (`.md`, `.xhtml`, `.txt`). Không chỉnh sửa trực tiếp file gốc trong `raw/` trừ khi cần tách/chuẩn hóa định dạng đầu vào.
 - **Đầu ra (`output/`):** Lưu các chương đã dịch hoàn chỉnh và file tổng hợp.
 - **Kỹ năng chuyên biệt:** Khi dịch chương mới hoặc trích xuất thuật ngữ, kích hoạt skill `translate-nonfiction` tại `.agents/skills/translate-nonfiction/SKILL.md`.
-- **Bàn giao sau khi dịch:** Khi dịch hoàn tất một phần/chương, luôn gửi liên kết các tệp `.md` đầu ra lên cho người dùng và hỏi xem có muốn tiếp tục dịch phần tiếp theo không.
+- **Bàn giao sau khi dịch:** Khi dịch hoàn tất một phần/chương, luôn gửi liên kết các tệp `.md` đầu ra lên cho người dùng và hỏi xem có muốn tiếp tục dịch phần tiếp theo không. Khi đã dịch và dán ảnh xong toàn bộ sách, hỏi người dùng có muốn chạy skill `markdown-toc-anchors` (tùy theo ngôn ngữ của sách) để gắn liên kết mục lục và thẻ neo chuẩn EPUB không.
