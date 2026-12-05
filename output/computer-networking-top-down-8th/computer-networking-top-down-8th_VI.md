@@ -12,30 +12,28 @@ Viện Bách khoa Đại học New York
 
 # Mục lục tóm tắt
 
-- [Chương 1. Mạng máy tính và Internet](#1-mang-may-tinh-va-internet)
-- [Chương 2. Tầng ứng dụng](#2-tang-ung-dung)
-- [Chương 3. Tầng vận chuyển](#3-tang-van-chuyen)
-- [Chương 4. Tầng mạng: Mặt phẳng dữ liệu](#4-tang-mang-mat-phang-du-lieu)
-- [Chương 5. Tầng mạng: Mặt phẳng điều khiển](#5-tang-mang-mat-phang-dieu-khien)
-- [Chương 6. Tầng liên kết và mạng LAN](#6-tang-lien-ket-va-mang-cuc-bo)
-- [Chương 7. Mạng vô tuyến và di động](#7-mang-vo-tuyen-va-di-dong)
-- [Chương 8. An ninh trong mạng máy tính](#8-an-ninh-trong-mang-may-tinh)
+- [Chương 1. Mạng máy tính và Internet](#chuong-1-mang-may-tinh-va-internet)
+- [Chương 2. Tầng ứng dụng](#chuong-2-tang-ung-dung)
+- [Chương 3. Tầng vận chuyển](#chuong-3-tang-van-chuyen)
+- [Chương 4. Tầng mạng: Mặt phẳng dữ liệu](#chuong-4-tang-mang-mat-phang-du-lieu)
+- [Chương 5. Tầng mạng: Mặt phẳng điều khiển](#chuong-5-tang-mang-mat-phang-dieu-khien)
+- [Chương 6. Tầng liên kết và mạng LAN](#chuong-6-tang-lien-ket-va-mang-lan)
+- [Chương 7. Mạng vô tuyến và di động](#chuong-7-mang-vo-tuyen-va-di-dong)
+- [Chương 8. An ninh trong mạng máy tính](#chuong-8-an-ninh-trong-mang-may-tinh)
 - [Tài liệu tham khảo](#tai-lieu-tham-khao)
 - [Chỉ mục](#chi-muc)
 
 ---
 
-# <a id="1-mang-may-tinh-va-internet"></a>1. Mạng máy tính và Internet
+# <a id="chuong-1-mang-may-tinh-va-internet"></a>1. Mạng máy tính và Internet
 
 Internet ngày nay có thể nói là hệ thống kỹ thuật lớn nhất mà loài người từng tạo ra, với hàng trăm triệu máy tính, đường truyền (communication link) và bộ chuyển mạch được nối với nhau; với hàng tỉ người dùng kết nối qua máy tính xách tay, máy tính bảng và điện thoại thông minh; cùng một loạt “đồ vật” mới gắn Internet, gồm máy chơi game, hệ thống giám sát, đồng hồ, kính mắt, bộ điều nhiệt và ô tô. Internet lớn đến thế, thành phần và cách dùng lại đa dạng đến thế, liệu còn hy vọng hiểu được nó vận hành ra sao? Có những nguyên lý chỉ đường và một cấu trúc làm nền để hiểu một hệ thống khổng lồ, phức tạp đến kinh ngạc như vậy hay không? Và nếu có, liệu tìm hiểu mạng máy tính có thể vừa thú vị vừa vui hay không? May thay, câu trả lời cho mọi câu hỏi ấy là một tiếng **CÓ** dứt khoát! Mục tiêu của chúng tôi trong cuốn sách này là đưa bạn vào lĩnh vực mạng máy tính đang biến đổi từng ngày, với những nguyên lý và cái nhìn thực tiễn cần để hiểu không chỉ mạng của hôm nay mà cả mạng của ngày mai. Chương đầu này trình bày một cái nhìn bao quát về mạng máy tính và Internet. Mục tiêu ở đây là phác một bức tranh rộng và đặt bối cảnh cho phần còn lại của sách, để nhìn thấy cả khu rừng chứ không chỉ từng cái cây. Chúng ta sẽ đi qua nhiều nội dung trong chương mở đầu và bàn nhiều mảnh ghép của một mạng máy tính, mà không đánh mất bức tranh lớn. Phần tổng quan về mạng máy tính trong chương này được sắp như sau. Sau khi giới thiệu một số thuật ngữ và khái niệm cơ bản, trước hết chúng ta xem xét các thành phần phần cứng và phần mềm cơ bản tạo nên một mạng. Chúng ta bắt đầu từ rìa mạng, nhìn vào các hệ thống đầu cuối (end system) và các ứng dụng mạng đang chạy trong mạng. Sau đó chúng ta đi vào lõi mạng máy tính, xem xét các đường truyền
 
 ---
 
-# 1.1 Internet là gì?
-
 và các bộ chuyển mạch vận chuyển dữ liệu, cũng như các mạng truy cập và phương tiện truyền dẫn vật lý nối hệ thống đầu cuối với lõi mạng. Chúng ta sẽ thấy Internet là một mạng của các mạng, và các mạng ấy nối với nhau như thế nào. Sau khi xong phần tổng quan về rìa và lõi của một mạng máy tính, nửa sau chương này nhìn rộng hơn và trừu tượng hơn. Chúng ta sẽ xét độ trễ, mất mát và thông lượng (Throughput) của dữ liệu trong mạng máy tính, đồng thời đưa ra các mô hình định lượng đơn giản cho thông lượng và độ trễ đầu cuối–đầu cuối: những mô hình có tính đến độ trễ truyền, độ trễ lan truyền và độ trễ hàng đợi. Tiếp đó chúng ta giới thiệu một số nguyên lý kiến trúc then chốt của mạng máy tính, cụ thể là phân tầng giao thức (protocol layering) và mô hình dịch vụ. Chúng ta cũng sẽ thấy mạng máy tính dễ bị nhiều kiểu tấn công; chúng ta sẽ điểm qua một số kiểu tấn công ấy và xem xét cách làm cho mạng an toàn hơn. Cuối chương là một lược sử ngắn về mạng máy tính.
 
-## 1.1 Internet là gì?
+# 1.1 Internet là gì?
 
 Trong sách này, chúng tôi lấy Internet công cộng — một mạng máy tính cụ thể — làm phương tiện chính để bàn về mạng máy tính và các giao thức (protocol) của chúng. Nhưng Internet là gì? Có vài cách trả lời câu hỏi này. Thứ nhất, ta có thể mô tả Internet theo từng linh kiện (nuts-and-bolts), tức các thành phần phần cứng và phần mềm cơ bản hợp thành nó. Thứ hai, ta có thể mô tả Internet như một hạ tầng mạng cung cấp dịch vụ cho các ứng dụng phân tán. Hãy bắt đầu với mô tả theo linh kiện, và dùng Hình 1.1 để minh họa.
 
@@ -100,6 +98,8 @@ Có lẽ dễ nhất là hiểu khái niệm giao thức mạng máy tính bằn
 
 Hãy xét phép so sánh thứ hai. Giả sử bạn đang ngồi trong một lớp đại học (chẳng hạn một lớp mạng máy tính!). Giảng viên đang nói đều đều về giao thức và bạn thì rối. Giảng viên dừng lại hỏi: “Có câu hỏi nào không?” (một thông điệp được truyền tới, và được nhận bởi, mọi sinh viên chưa ngủ gật). Bạn giơ tay (truyền một thông điệp ngầm tới giảng viên). Giảng viên đáp lại bằng một nụ cười và nói “Vâng...” (một thông điệp được truyền đi, khuyến khích bạn hỏi — giảng viên thích được hỏi), rồi bạn nêu câu hỏi của mình (tức là truyền thông điệp của bạn tới giảng viên). Giảng viên nghe câu hỏi (nhận thông điệp câu hỏi của bạn) và trả lời (truyền một câu trả lời cho bạn). Một lần nữa, ta thấy việc truyền và nhận thông điệp, cùng một tập hành động quy ước khi các thông điệp ấy được gửi và nhận, nằm ở trung tâm của giao thức hỏi–đáp này.
 
+![Hình 1.2](images/fig_1_2.png)
+
 *Hình 1.2 ♦ Một giao thức của con người và một giao thức mạng máy tính*
 
 Nhãn trên hình: `GET http://www.pearsonhighered.com/cs-resources/`; yêu cầu kết nối TCP (TCP connection request); trả lời kết nối TCP (TCP connection reply); Time; `<file>`; Hi; Got the time?; 2:00.
@@ -110,15 +110,13 @@ Một giao thức mạng giống một giao thức của con người, chỉ kh�
 
 ---
 
-# 1.2 Rìa mạng
-
 khắp nơi trên Internet, và vì thế phần lớn cuốn sách này bàn về giao thức mạng máy tính. Một ví dụ về giao thức mạng mà có lẽ bạn đã quen: chuyện gì xảy ra khi bạn gửi yêu cầu tới một máy chủ Web, tức là khi bạn gõ URL của một trang Web vào trình duyệt. Tình huống này được minh họa ở nửa bên phải của Hình 1.2. Trước hết, máy tính của bạn gửi một thông điệp yêu cầu kết nối tới máy chủ Web và chờ trả lời. Máy chủ Web rồi sẽ nhận thông điệp yêu cầu kết nối và trả về một thông điệp trả lời kết nối. Biết rằng lúc này đã có thể yêu cầu tài liệu Web, máy tính của bạn gửi tên trang Web nó muốn lấy từ máy chủ Web ấy trong một thông điệp GET. Cuối cùng, máy chủ Web trả trang Web (tệp) về máy tính của bạn. Từ các ví dụ về con người và về mạng ở trên, việc trao đổi thông điệp và những hành động khi các thông điệp ấy được gửi và nhận chính là những yếu tố then chốt định nghĩa một giao thức:
 
 > Một giao thức định nghĩa khuôn dạng và thứ tự của các thông điệp được trao đổi giữa hai hay nhiều thực thể đang giao tiếp, cũng như những hành động được thực hiện khi truyền và/hoặc nhận một thông điệp hay khi có một sự kiện khác.
 
 Internet, và mạng máy tính nói chung, dùng giao thức rất nhiều. Các giao thức khác nhau được dùng để hoàn thành các tác vụ truyền thông khác nhau. Khi đọc sách này, bạn sẽ thấy có giao thức đơn giản, thẳng tuột, và cũng có giao thức phức tạp, sâu về mặt trí tuệ. Làm chủ lĩnh vực mạng máy tính tương đương với việc hiểu *cái gì*, *vì sao* và *bằng cách nào* của các giao thức mạng.
 
-## 1.2 Rìa mạng
+# 1.2 Rìa mạng
 
 Ở mục trước, chúng ta đã có một cái nhìn mức cao về Internet và các giao thức mạng. Bây giờ chúng ta đi sâu hơn một chút vào các thành phần của Internet. Mục này bắt đầu từ rìa mạng và nhìn vào những thành phần quen thuộc nhất — máy tính, điện thoại thông minh và các thiết bị khác mà ta dùng hằng ngày. Mục sau, chúng ta rời rìa mạng để vào lõi mạng, và xét chuyển mạch cùng định tuyến (routing) trong mạng máy tính. Nhắc lại từ mục trước: trong thuật ngữ mạng máy tính, máy tính và các thiết bị khác nối với Internet thường được gọi là hệ thống đầu cuối. Chúng được gọi như vậy vì chúng nằm ở rìa Internet, như Hình 1.3 cho thấy. Hệ thống đầu cuối của Internet gồm máy tính để bàn (ví dụ PC để bàn, máy Mac và máy Linux), máy chủ (ví dụ máy chủ Web và máy chủ thư điện tử), và thiết bị di động (ví dụ máy tính xách tay, điện thoại thông minh và máy tính bảng). Hơn nữa, ngày càng nhiều “đồ vật” không truyền thống được gắn vào Internet với tư cách hệ thống đầu cuối (xem hộp Lịch sử tình huống). Hệ thống đầu cuối còn được gọi là host, vì chúng *host* (tức là chạy) các chương trình ứng dụng như trình duyệt Web, chương trình máy chủ Web, chương trình máy khách thư điện tử, hoặc chương trình máy chủ thư điện tử. Trong suốt cuốn sách này, chúng ta dùng hai thuật ngữ host và hệ thống đầu cuối thay cho nhau; nghĩa là host = hệ thống đầu cuối. Đôi khi host còn được chia thành hai loại: **máy khách (client)** và **máy chủ (server)**. Nói nôm na, máy khách thường là máy để bàn, máy tính xách tay, điện thoại thông minh, v.v., còn máy chủ thường là những máy mạnh hơn, dùng để lưu và phân phối trang Web, phát video, chuyển tiếp thư điện tử, v.v. Ngày nay, phần lớn máy chủ mà từ đó ta nhận kết quả tìm kiếm, thư điện tử, trang Web, video và nội dung ứng dụng di động đều nằm trong các trung tâm dữ liệu lớn. Ví dụ, tính đến năm 2020, Google có 19 trung tâm dữ liệu trên bốn châu lục, cộng lại chứa vài triệu máy chủ. Hình 1.3 có hai trung tâm dữ liệu như vậy, và hộp Lịch sử tình huống mô tả trung tâm dữ liệu kỹ hơn.
 
@@ -159,6 +157,8 @@ Cách làm này khiến một đường DSL trông như thể có ba đường r
 Nhãn trên hình: PC tại nhà; điện thoại tại nhà; modem DSL; Internet; mạng điện thoại; bộ tách; đường điện thoại sẵn có: thoại 0–4 kHz; dữ liệu lên 4–50 kHz; dữ liệu xuống 50 kHz–1 MHz; tổng đài; DSLAM.
 
 Trong khi DSL tận dụng hạ tầng điện thoại địa phương sẵn có của telco, truy cập Internet qua cáp tận dụng hạ tầng truyền hình cáp sẵn có của công ty truyền hình cáp. Một hộ gia đình nhận truy cập Internet cáp từ chính công ty đang cung cấp truyền hình cáp cho hộ ấy. Như Hình 1.6 minh họa, sợi quang nối đầu mạng cáp (cable head end) tới các điểm nối mức khu phố, và từ đó cáp đồng trục truyền thống được dùng để tới từng nhà và từng căn hộ. Mỗi điểm nối khu phố thường phục vụ từ 500 đến 5.000 hộ. Vì hệ thống này dùng cả sợi quang lẫn cáp đồng trục, nó thường được gọi là **cáp lai quang–đồng trục (hybrid fiber coax — HFC)**. Truy cập Internet qua cáp cần modem đặc biệt, gọi là **modem cáp (cable modem)**. Giống modem DSL, modem cáp thường là thiết bị ngoài và nối với PC tại nhà qua một cổng Ethernet. (Chúng ta sẽ bàn Ethernet rất chi tiết ở Chương 6.) Tại đầu mạng cáp, **hệ thống kết cuối modem cáp (cable modem termination system — CMTS)** làm chức năng tương tự DSLAM của mạng DSL — chuyển tín hiệu tương tự do modem cáp của nhiều hộ phía dưới gửi lên trở lại thành dạng số. Modem cáp chia mạng HFC thành hai kênh, một kênh xuống và một kênh lên. Như với DSL, truy cập thường bất đối xứng: kênh xuống thường được cấp tốc độ truyền cao hơn kênh lên. Các tiêu chuẩn DOCSIS 2.0 và 3.0 định nghĩa tốc độ bit xuống lần lượt là 40 Mbps và 1,2 Gbps, và tốc độ lên lần lượt là 30 Mbps và 100 Mbps. Cũng như mạng DSL, tốc độ tối đa có thể đạt chưa chắc đạt được trong thực tế, do tốc độ dữ liệu trong hợp đồng thấp hơn hoặc do phương tiện truyền bị suy hao.
+
+![Hình 1.6](images/fig_1_6.png)
 
 *Hình 1.6 ♦ Một mạng truy cập cáp lai quang–đồng trục*
 
@@ -361,8 +361,6 @@ Tóm lại, Internet ngày nay — một mạng của các mạng — rất ph�
 
 # 1.4 Độ trễ, mất mát và thông lượng trong mạng chuyển mạch gói tin
 
-## 1.4 Độ trễ, mất mát và thông lượng trong mạng chuyển mạch gói tin
-
 Ở Mục 1.1 ta đã nói rằng Internet có thể được xem như một hạ tầng cung cấp dịch vụ cho các ứng dụng phân tán chạy trên các hệ thống đầu cuối. Lý tưởng, ta muốn các dịch vụ Internet có thể chuyển bao nhiêu dữ liệu tùy ý giữa hai hệ thống đầu cuối bất kỳ, tức thì, không mất dữ liệu. Than ôi, đó là mục tiêu cao cả, không đạt được trong thực tế. Thay vào đó, mạng máy tính nhất thiết giới hạn **thông lượng (throughput)** (lượng dữ liệu mỗi giây có thể được chuyển) giữa các hệ thống đầu cuối, đưa vào độ trễ giữa các hệ thống đầu cuối, và thực sự có thể làm mất gói tin. Một mặt, đáng tiếc là các định luật vật lý của thực tại đưa vào độ trễ và mất mát cũng như giới hạn thông lượng. Mặt khác, vì mạng máy tính có những vấn đề này, có nhiều vấn đề hấp dẫn xoay quanh cách xử lý chúng — đủ để lấp đầy một khóa học về mạng máy tính và thúc đẩy hàng nghìn luận án tiến sĩ! Trong mục này, ta sẽ bắt đầu xét và lượng hóa độ trễ, mất mát và thông lượng trong mạng máy tính.
 
 ### 1.4.1 Tổng quan về độ trễ trong mạng chuyển mạch gói tin
@@ -511,8 +509,6 @@ Các ví dụ ở Hình 1.19 và Hình 1.20(a) cho thấy thông lượng phụ 
 
 # 1.5 Các tầng giao thức và mô hình dịch vụ của chúng
 
-## 1.5 Các tầng giao thức và mô hình dịch vụ của chúng
-
 Từ các thảo luận cho tới đây, có thể thấy rõ Internet là một hệ thống cực kỳ phức tạp. Ta đã thấy có rất nhiều mảnh ghép trong Internet: vô số ứng dụng và giao thức, nhiều kiểu hệ thống đầu cuối, các bộ chuyển mạch gói tin, và nhiều loại phương tiện tầng liên kết. Trước mức độ phức tạp khổng lồ này, liệu còn hy vọng nào để tổ chức một kiến trúc mạng, hoặc ít nhất là tổ chức cách ta bàn về kiến trúc mạng? May mắn thay, câu trả lời cho cả hai câu hỏi đều là có.
 
 ### 1.5.1 Kiến trúc phân tầng
@@ -585,11 +581,9 @@ Một phép so sánh hữu ích ở đây là gửi bản ghi nhớ nội bộ t
 
 ---
 
-# 1.6 Mạng dưới tấn công
-
 tương tự datagram — nó đóng gói phân đoạn tầng vận chuyển (phong bì nội bộ), vốn đóng gói thông điệp gốc (bản ghi nhớ). Dịch vụ bưu chính giao phong bì bưu chính tới phòng thư của chi nhánh nhận. Tại đó, quá trình mở gói bắt đầu. Phòng thư lấy bản ghi nhớ nội bộ ra và chuyển tiếp nó tới Bob. Cuối cùng, Bob mở phong bì và lấy bản ghi nhớ ra. Quá trình đóng gói có thể phức tạp hơn mô tả ở trên. Ví dụ, một thông điệp lớn có thể được chia thành nhiều phân đoạn tầng vận chuyển (vốn bản thân chúng có thể lại được chia thành nhiều datagram tầng mạng). Ở phía nhận, một phân đoạn như vậy rồi phải được tái dựng từ các datagram thành phần của nó.
 
-## 1.6 Mạng dưới tấn công
+# 1.6 Mạng dưới tấn công
 
 Internet đã trở nên then chốt cho nhiệm vụ của nhiều tổ chức ngày nay, gồm các công ty lớn và nhỏ, đại học, và cơ quan chính phủ. Nhiều cá nhân cũng dựa vào Internet cho nhiều hoạt động nghề nghiệp, xã hội và cá nhân của mình. Hàng tỷ “đồ vật”, gồm thiết bị đeo được và thiết bị gia dụng, hiện đang được nối vào Internet. Nhưng phía sau mọi tiện ích và hứng khởi ấy, có một mặt tối, một mặt nơi những “kẻ xấu” cố gây hỗn loạn trong đời sống hằng ngày của chúng ta bằng cách phá hại các máy tính nối Internet của chúng ta, xâm phạm quyền riêng tư của chúng ta, và làm tê liệt các dịch vụ Internet mà chúng ta phụ thuộc. Lĩnh vực **an ninh mạng (network security)** bàn về cách những kẻ xấu có thể tấn công mạng máy tính và về cách chúng ta — những người sắp trở thành chuyên gia mạng máy tính — có thể bảo vệ mạng trước các cuộc tấn công ấy, hoặc tốt hơn nữa, thiết kế những kiến trúc mới miễn nhiễm với các cuộc tấn công như vậy ngay từ đầu. Với tần suất và sự đa dạng của các cuộc tấn công hiện có cũng như mối đe dọa của các cuộc tấn công mới và hủy diệt hơn trong tương lai, an ninh mạng đã trở thành một chủ đề trung tâm trong lĩnh vực mạng máy tính. Một trong những đặc điểm của cuốn giáo trình này là nó đưa các vấn đề an ninh mạng lên hàng đầu.
 
@@ -633,11 +627,9 @@ Thật ngạc nhiên là dễ dàng (bạn sẽ có kiến thức để làm v�
 
 ---
 
-# 1.7 Lịch sử mạng máy tính và Internet
-
 Để kết thúc mục này, đáng cân nhắc xem vì sao Internet lại trở thành một nơi kém an toàn như vậy ngay từ đầu. Câu trả lời, về bản chất, là Internet ban đầu được thiết kế như vậy, dựa trên mô hình “một nhóm người dùng tin tưởng lẫn nhau gắn vào một mạng trong suốt” [Blumenthal 2001] — một mô hình trong đó (theo định nghĩa) không cần an ninh. Nhiều khía cạnh của kiến trúc Internet ban đầu phản ánh sâu sắc khái niệm tin tưởng lẫn nhau này. Ví dụ, khả năng một người dùng gửi một gói tin tới bất kỳ người dùng nào khác là mặc định chứ không phải một năng lực được yêu cầu/cấp, và danh tính người dùng được lấy theo giá trị khai báo bề mặt, chứ không được xác thực theo mặc định. Nhưng Internet ngày nay chắc chắn không gồm “những người dùng tin tưởng lẫn nhau”. Dù vậy, người dùng ngày nay vẫn cần truyền thông khi họ không nhất thiết tin tưởng lẫn nhau, có thể muốn truyền thông ẩn danh, có thể truyền thông gián tiếp qua bên thứ ba (ví dụ bộ nhớ đệm Web, ta sẽ học ở Chương 2, hoặc các tác nhân hỗ trợ di động, ta sẽ học ở Chương 7), và có thể không tin tưởng phần cứng, phần mềm, thậm chí cả không khí mà qua đó họ truyền thông. Chúng ta hiện có nhiều thách thức liên quan đến an ninh phía trước khi tiến qua cuốn sách này: Ta nên tìm biện pháp phòng thủ trước việc đánh hơi, giả danh điểm cuối, tấn công người đứng giữa (man-in-the-middle), tấn công DDoS, phần mềm độc hại, và hơn nữa. Ta nên nhớ rằng truyền thông giữa những người dùng tin tưởng lẫn nhau là ngoại lệ chứ không phải quy tắc. Chào mừng đến thế giới mạng máy tính hiện đại!
 
-## 1.7 Lịch sử mạng máy tính và Internet
+# 1.7 Lịch sử mạng máy tính và Internet
 
 Các Mục 1.1 đến 1.6 đã trình bày tổng quan về công nghệ mạng máy tính và Internet. Bây giờ bạn nên biết đủ để gây ấn tượng với gia đình và bạn bè! Tuy nhiên, nếu bạn thực sự muốn trở thành ngôi sao tại buổi tiệc cocktail tiếp theo, bạn nên rắc vào câu chuyện của mình những mẩu chuyện thú vị về lịch sử hấp dẫn của Internet [Segaller 1998].
 
@@ -1039,7 +1031,7 @@ Internet và mọi thứ nó cho phép là một vùng biên mới rộng lớn,
 
 ---
 
-# <a id="2-tang-ung-dung"></a>2. Tầng ứng dụng
+# <a id="chuong-2-tang-ung-dung"></a>2. Tầng ứng dụng
 
 Các ứng dụng mạng là lý do tồn tại của một mạng máy tính — nếu ta không thể nghĩ ra bất kỳ ứng dụng hữu ích nào, sẽ chẳng cần hạ tầng mạng và các giao thức hỗ trợ chúng. Từ khi Internet ra đời, nhiều ứng dụng hữu ích và giải trí đã thực sự được tạo ra. Các ứng dụng này đã là động lực đằng sau thành công của Internet, thúc đẩy người dân ở nhà, trường học, chính phủ và doanh nghiệp biến Internet thành một phần không thể thiếu trong hoạt động hằng ngày của họ.
 
@@ -1047,13 +1039,11 @@ Các ứng dụng Internet gồm các ứng dụng dựa trên văn bản cổ �
 
 ---
 
-# 2.1 Nguyên lý của các ứng dụng mạng
-
 Trong chương này, ta nghiên cứu các khía cạnh khái niệm và triển khai của ứng dụng mạng. Ta bắt đầu bằng việc định nghĩa các khái niệm then chốt của tầng ứng dụng, gồm các dịch vụ mạng mà ứng dụng yêu cầu, máy khách và máy chủ, tiến trình, và giao diện tầng vận chuyển. Ta xét chi tiết vài ứng dụng mạng, gồm Web, thư điện tử, DNS, phân phối tệp ngang hàng (peer-to-peer — P2P), và phát video trực tuyến. Sau đó ta bàn việc phát triển ứng dụng mạng, trên cả TCP lẫn UDP. Cụ thể, ta nghiên cứu giao diện socket và đi qua một số ứng dụng máy khách–máy chủ đơn giản bằng Python. Ta cũng cung cấp vài bài tập lập trình socket vui và thú vị ở cuối chương.
 
 Tầng ứng dụng là nơi đặc biệt tốt để bắt đầu nghiên cứu giao thức. Đây là địa bàn quen thuộc. Ta đã quen với nhiều ứng dụng dựa vào các giao thức mà ta sẽ nghiên cứu. Nó sẽ cho ta cảm nhận tốt về bản chất của giao thức và sẽ giới thiệu nhiều vấn đề tương tự mà ta sẽ gặp lại khi nghiên cứu các giao thức tầng vận chuyển, tầng mạng và tầng liên kết.
 
-## 2.1 Nguyên lý của các ứng dụng mạng
+# 2.1 Nguyên lý của các ứng dụng mạng
 
 Giả sử bạn có ý tưởng cho một ứng dụng mạng mới. Có lẽ ứng dụng này sẽ là một dịch vụ lớn lao cho nhân loại, hoặc sẽ làm hài lòng giáo sư của bạn, hoặc sẽ mang lại cho bạn sự giàu có lớn, hoặc đơn giản sẽ vui khi phát triển. Dù động lực là gì, giờ hãy xét cách bạn biến ý tưởng thành một ứng dụng mạng thực tế.
 
@@ -1506,11 +1496,9 @@ Một tính năng HTTP/2 khác là khả năng máy chủ gửi nhiều phản h
 
 ---
 
-# 2.3 Thư điện tử trên Internet
-
 HTTP/3 QUIC, đã bàn ở Chương 3, là giao thức “vận chuyển” mới được triển khai ở tầng ứng dụng trên giao thức UDP tối giản. QUIC có vài tính năng hấp dẫn đối với HTTP, chẳng hạn ghép kênh thông điệp (multiplexing / interleaving), kiểm soát luồng theo từng luồng, và thiết lập kết nối độ trễ thấp. HTTP/3 là giao thức HTTP mới được thiết kế để hoạt động trên QUIC. Tính đến năm 2020, HTTP/3 được mô tả trong các bản nháp Internet và chưa được chuẩn hóa hoàn toàn. Nhiều tính năng HTTP/2 (như ghép kênh thông điệp) đã được QUIC đảm nhận, cho phép thiết kế HTTP/3 đơn giản và tinh gọn hơn.
 
-## 2.3 Thư điện tử trên Internet
+# 2.3 Thư điện tử trên Internet
 
 Thư điện tử (electronic mail) đã tồn tại từ những ngày đầu của Internet. Đó là ứng dụng phổ biến nhất khi Internet còn non trẻ [Segaller 1998], và qua các năm đã trở nên tinh vi và mạnh mẽ hơn. Nó vẫn là một trong những ứng dụng quan trọng và được dùng nhiều nhất của Internet. Giống như thư bưu chính thông thường, thư điện tử là phương tiện truyền thông bất đồng bộ — mọi người gửi và đọc thông điệp khi thuận tiện, không cần phối hợp lịch trình với người khác. So với thư bưu chính, thư điện tử nhanh, dễ phân phối và ít tốn kém. Thư điện tử hiện đại có nhiều tính năng mạnh, gồm thông điệp kèm tệp đính kèm, siêu liên kết, văn bản định dạng HTML và ảnh nhúng. Trong mục này, ta xem xét các giao thức tầng ứng dụng nằm ở trung tâm của thư điện tử Internet. Nhưng trước khi đi sâu thảo luận các giao thức này, hãy có cái nhìn mức cao về hệ thống thư Internet và các thành phần then chốt của nó. Hình 2.14 trình bày cái nhìn mức cao về hệ thống thư Internet. Từ sơ đồ này, ta thấy nó có ba thành phần lớn: tác nhân người dùng (user agent), máy chủ thư (mail server), và Giao thức chuyển thư đơn giản (Simple Mail Transfer Protocol — SMTP). Giờ ta mô tả từng thành phần trong bối cảnh người gửi Alice gửi thông điệp thư điện tử tới người nhận Bob. Tác nhân người dùng cho phép người dùng đọc, trả lời, chuyển tiếp, lưu và soạn thông điệp. Ví dụ tác nhân người dùng cho thư điện tử gồm Microsoft Outlook, Apple Mail, Gmail trên Web, ứng dụng Gmail chạy trên điện thoại thông minh, v.v. Khi Alice soạn xong thông điệp, tác nhân người dùng của cô gửi thông điệp tới máy chủ thư của cô, nơi thông điệp được đặt vào hàng đợi thông điệp đi (outgoing message queue) của máy chủ thư. Khi Bob muốn đọc một thông điệp, tác nhân người dùng của anh lấy thông điệp từ hộp thư (mailbox) của anh trên máy chủ thư.
 
@@ -2446,7 +2434,7 @@ Cha mẹ tôi, tham gia những ngày đầu của máy tính, đã cho tôi ni�
 
 ---
 
-# <a id="3-tang-van-chuyen"></a>3. Tầng vận chuyển (transport layer)
+# <a id="chuong-3-tang-van-chuyen"></a>3. Tầng vận chuyển (transport layer)
 
 Nằm giữa tầng ứng dụng và tầng mạng, tầng vận chuyển là một mảnh ghép trung tâm của kiến trúc mạng phân tầng. Tầng này có vai trò then chốt là cung cấp dịch vụ truyền thông trực tiếp cho các tiến trình tầng ứng dụng chạy trên các máy chủ khác nhau. Cách tiếp cận sư phạm mà chúng tôi áp dụng trong chương này là xen kẽ giữa trao đổi về các nguyên lý tầng vận chuyển và trao đổi về cách các nguyên lý đó được hiện thực hóa trong các giao thức hiện có; như thường lệ, trọng tâm đặc biệt sẽ dành cho các giao thức Internet, cụ thể là các giao thức tầng vận chuyển TCP và UDP. Chúng tôi sẽ bắt đầu bằng việc thảo luận mối quan hệ giữa tầng vận chuyển và tầng mạng. Điều này tạo tiền đề để xem xét chức năng then chốt đầu tiên của tầng vận chuyển — mở rộng dịch vụ chuyển phát của tầng mạng giữa hai hệ thống đầu cuối thành dịch vụ chuyển phát giữa hai tiến trình tầng ứng dụng chạy trên các hệ thống đầu cuối đó. Chúng tôi sẽ minh họa chức năng này trong phần trình bày giao thức tầng vận chuyển không kết nối của Internet, UDP. Sau đó chúng tôi quay lại các nguyên lý và đối mặt với một trong những vấn đề căn bản nhất của mạng máy tính — làm sao hai thực thể có thể thực hiện truyền dữ liệu đáng tin cậy (reliable data transfer) trên một môi trường truyền có thể làm mất và làm hỏng dữ liệu. Qua một loạt các kịch bản ngày càng phức tạp (và thực tế!), chúng tôi sẽ xây dựng dần một tập hợp kỹ thuật mà các giao thức tầng vận chuyển dùng để giải quyết vấn đề này. Tiếp theo chúng tôi sẽ cho thấy các nguyên lý này được hiện thực hóa như thế nào trong TCP, giao thức tầng vận chuyển có kết nối của Internet. Chúng tôi sẽ chuyển sang vấn đề quan trọng căn bản thứ hai trong mạng — điều khiển tốc độ truyền của các thực thể tầng vận chuyển nhằm tránh hoặc phục hồi sau tắc nghẽn trong mạng. Chúng tôi sẽ xem xét nguyên nhân và hậu quả của tắc nghẽn, cũng như các phương pháp kiểm soát tắc nghẽn (congestion control) thông dụng
 
@@ -2482,11 +2470,9 @@ TCP, mặt khác, đưa ra nhiều dịch vụ bổ sung cho các ứng dụng. 
 
 ---
 
-# 3.2 Dồn kênh và phân kênh
-
 trong chương này là xen kẽ giữa các nguyên lý cơ bản và giao thức TCP. Ví dụ, trước tiên ta bàn truyền dữ liệu đáng tin cậy trong bối cảnh tổng quát, rồi bàn TCP cụ thể cung cấp truyền dữ liệu đáng tin cậy như thế nào. Tương tự, ta sẽ trước hết bàn kiểm soát tắc nghẽn trong bối cảnh tổng quát, rồi bàn TCP thực hiện kiểm soát tắc nghẽn ra sao. Nhưng trước khi đi vào những nội dung đó, hãy xem qua dồn kênh và phân kênh ở tầng vận chuyển.
 
-## 3.2 Dồn kênh và phân kênh
+# 3.2 Dồn kênh và phân kênh
 
 Trong mục này, ta bàn dồn kênh và phân kênh (multiplexing and demultiplexing) tầng vận chuyển, tức là mở rộng dịch vụ chuyển phát máy chủ–máy chủ do tầng mạng cung cấp thành dịch vụ chuyển phát tiến trình–tiến trình cho các ứng dụng chạy trên các máy chủ. Để thảo luận cụ thể, ta xét dịch vụ cơ bản này của tầng vận chuyển trong bối cảnh Internet. Tuy nhiên, ta nhấn mạnh rằng dịch vụ dồn kênh/phân kênh là cần thiết cho mọi mạng máy tính. Ở máy chủ đích, tầng vận chuyển nhận các phân đoạn từ tầng mạng ngay bên dưới. Tầng vận chuyển có trách nhiệm đưa dữ liệu trong các phân đoạn này tới đúng tiến trình ứng dụng đang chạy trên máy chủ. Hãy xem một ví dụ. Giả sử bạn đang ngồi trước máy tính, vừa tải các trang Web vừa chạy một phiên FTP và hai phiên Telnet. Vậy bạn có bốn tiến trình ứng dụng mạng đang chạy — hai tiến trình Telnet, một tiến trình FTP và một tiến trình HTTP. Khi tầng vận chuyển trong máy tính của bạn nhận dữ liệu từ tầng mạng bên dưới, nó cần chuyển dữ liệu nhận được tới một trong bốn tiến trình đó. Giờ hãy xem việc này được thực hiện như thế nào. Trước hết nhắc lại từ Mục 2.7 rằng một tiến trình (là một phần của ứng dụng mạng) có thể có một hoặc nhiều socket — những “cửa” mà dữ liệu đi từ mạng vào tiến trình và từ tiến trình ra mạng. Vì vậy, như Hình 3.2 minh họa, tầng vận chuyển ở máy chủ nhận không thực sự chuyển dữ liệu thẳng tới một tiến trình, mà tới một socket trung gian. Vì tại bất kỳ thời điểm nào cũng có thể có nhiều hơn một socket trên máy chủ nhận, mỗi socket có một định danh duy nhất. Định dạng định danh phụ thuộc socket là socket UDP hay socket TCP, như ta sẽ bàn ngay sau đây.
 
@@ -3963,7 +3949,7 @@ Khi tôi còn học sau đại học, Richard Feynman tới thăm và cho buổi
 
 ---
 
-# <a id="4-tang-mang-mat-phang-du-lieu"></a>4. Tầng mạng (network layer): Mặt phẳng dữ liệu (data plane)
+# <a id="chuong-4-tang-mang-mat-phang-du-lieu"></a>4. Tầng mạng (network layer): Mặt phẳng dữ liệu (data plane)
 
 Ở chương trước, chúng ta đã học rằng tầng vận chuyển cung cấp nhiều hình thức truyền thông tiến trình–tiến trình bằng cách dựa vào dịch vụ truyền thông máy chủ–máy chủ (host-to-host) của tầng mạng. Chúng ta cũng đã học rằng tầng vận chuyển làm như vậy mà không hề biết tầng mạng thực sự hiện thực hóa dịch vụ này như thế nào. Vậy có lẽ bạn đang tự hỏi: đằng sau dịch vụ truyền thông máy chủ–máy chủ thực chất là gì, điều gì khiến nó vận hành? Trong chương này và chương sau, chúng tôi sẽ tìm hiểu chính xác tầng mạng có thể cung cấp dịch vụ truyền thông máy chủ–máy chủ của mình như thế nào. Chúng tôi sẽ thấy rằng không giống tầng vận chuyển và tầng ứng dụng, có một mảnh của tầng mạng trong mỗi host và mỗi Router trên mạng. Vì vậy, các giao thức tầng mạng nằm trong số những giao thức khó nhất (và do đó cũng thú vị nhất!) trong ngăn xếp giao thức. Vì tầng mạng có thể nói là tầng phức tạp nhất trong ngăn xếp giao thức, chúng tôi sẽ có rất nhiều nội dung cần đề cập ở đây. Thật vậy, có quá nhiều điều cần trình bày nên chúng tôi dành hai chương cho tầng mạng. Chúng tôi sẽ thấy tầng mạng có thể phân tách thành hai phần tương tác: mặt phẳng dữ liệu (data plane) và mặt phẳng điều khiển (control plane). Trong Chương 4, trước hết chúng tôi trình bày các chức năng mặt phẳng dữ liệu của tầng mạng — các chức năng theo từng Router trong tầng mạng quyết định cách một datagram (tức một gói tin (packet) tầng mạng) đến trên một trong các liên kết vào của Router được chuyển tiếp (forwarding) tới một trong các liên kết ra của Router đó. Chúng tôi sẽ trình bày cả chuyển tiếp IP truyền thống (khi chuyển tiếp dựa trên địa chỉ đích của datagram) và chuyển tiếp tổng quát (khi chuyển tiếp và các chức năng khác có thể được thực hiện bằng các giá trị trong nhiều trường khác nhau của tiêu đề gói tin (header) datagram). Chúng tôi sẽ nghiên cứu chi tiết các giao thức IPv4 và IPv6 cùng địa chỉ hóa. Trong Chương 5, chúng tôi trình bày các chức năng mặt phẳng điều khiển của tầng mạng — logic toàn mạng điều khiển cách một datagram được định tuyến (routing)
 
@@ -4972,7 +4958,7 @@ Hãy nghĩ vượt ngoài giới hạn của các hệ thống hiện có — t�
 
 ---
 
-# <a id="5-tang-mang-mat-phang-dieu-khien"></a>5. Tầng mạng (network layer): Mặt phẳng điều khiển (control plane)
+# <a id="chuong-5-tang-mang-mat-phang-dieu-khien"></a>5. Tầng mạng (network layer): Mặt phẳng điều khiển (control plane)
 
 Trong chương này, chúng tôi sẽ hoàn tất hành trình khám phá tầng mạng bằng cách đề cập tới thành phần mặt phẳng điều khiển (control plane) của tầng mạng — logic toàn mạng điều khiển không chỉ cách một datagram được định tuyến (routing) dọc theo đường đi đầu cuối–đầu cuối (end-to-end) từ host nguồn đến host đích, mà còn cách các thành phần và dịch vụ tầng mạng được cấu hình và quản lý. Ở Mục 5.2, chúng tôi sẽ trình bày các thuật toán định tuyến (routing algorithms) truyền thống để tính các đường đi có chi phí nhỏ nhất trong một đồ thị; những thuật toán này là cơ sở cho hai giao thức định tuyến Internet được triển khai rộng rãi: OSPF và BGP, mà chúng tôi lần lượt trình bày ở Mục 5.3 và 5.4. Như chúng ta sẽ thấy, OSPF là giao thức định tuyến hoạt động trong mạng của một ISP đơn lẻ. BGP là giao thức định tuyến phục vụ việc liên kết tất cả các mạng trên Internet; do đó BGP thường được gọi là “keo dán” giữ cho Internet gắn kết với nhau. Theo truyền thống, các giao thức định tuyến thuộc mặt phẳng điều khiển đã được hiện thực hóa cùng với các chức năng chuyển tiếp (forwarding) thuộc mặt phẳng dữ liệu (data plane), dạng khối monolithic, bên trong một Router. Như chúng ta đã học trong phần mở đầu Chương 4, mạng định nghĩa bằng phần mềm (software-defined networking, SDN) tách bạch rõ ràng mặt phẳng dữ liệu và mặt phẳng điều khiển, bằng cách hiện thực hóa các chức năng mặt phẳng điều khiển thành một dịch vụ “bộ điều khiển” (controller) riêng, tách biệt và từ xa so với các thành phần chuyển tiếp của các Router mà nó điều khiển. Chúng tôi sẽ trình bày các bộ điều khiển SDN ở Mục 5.5. Ở Mục 5.6 và 5.7, chúng tôi sẽ đề cập một số chi tiết thực tế khi quản lý mạng IP: ICMP (Giao thức Thông điệp Điều khiển Internet — Internet Control Message Protocol) và SNMP (Giao thức Quản lý Mạng Đơn giản — Simple Network Management Protocol).
 
@@ -5564,11 +5550,9 @@ Nhãn trên hình: ICMP Type; Code; Description.
 
 ---
 
-# 5.7 Quản trị mạng, SNMP và NETCONF/YANG
-
 máy chủ gửi lại thông điệp ICMP báo cổng không tới được (port unreachable ICMP message) (loại 3, mã 3) về nguồn. Khi máy chủ nguồn nhận thông điệp ICMP cụ thể này, nó biết rằng không cần gửi thêm gói thăm dò (probe packet). (Chương trình Traceroute chuẩn thực tế gửi các bộ ba gói tin với cùng một TTL; vì vậy đầu ra Traceroute cung cấp ba kết quả cho mỗi TTL.) Theo cách này, máy chủ nguồn biết số lượng và danh tính các bộ định tuyến (Router) nằm giữa nó và máy chủ đích, cũng như thời gian vòng (round-trip time) giữa hai máy chủ. Lưu ý rằng chương trình khách Traceroute phải có khả năng yêu cầu hệ điều hành tạo datagram UDP với các giá trị TTL cụ thể, và cũng phải có khả năng được hệ điều hành thông báo khi các thông điệp ICMP đến. Giờ bạn đã hiểu Traceroute hoạt động thế nào, bạn có thể quay lại chơi với nó thêm. Phiên bản ICMP mới đã được định nghĩa cho IPv6 trong RFC 4443. Ngoài việc tổ chức lại các định nghĩa loại và mã ICMP hiện có, ICMPv6 còn bổ sung loại và mã mới cần cho các chức năng IPv6 mới. Chúng gồm loại “Packet Too Big” và mã lỗi “unrecognized IPv6 options”.
 
-## 5.7 Quản trị mạng và SNMP, NETCONF/YANG
+# 5.7 Quản trị mạng và SNMP, NETCONF/YANG
 
 Sau khi đi tới cuối phần học về tầng mạng, chỉ còn tầng liên kết phía trước, chúng ta đã thấy rõ một mạng gồm nhiều thành phần phần cứng và phần mềm phức tạp, tương tác với nhau — từ liên kết, bộ chuyển mạch (Switch), bộ định tuyến, máy chủ và các thiết bị khác tạo nên phần vật lý của mạng, tới vô số giao thức điều khiển và phối hợp các thiết bị này. Khi hàng trăm hoặc hàng nghìn thành phần như vậy được một tổ chức gom lại thành mạng, công việc của quản trị viên mạng (network administrator) để giữ mạng “hoạt động liên tục” chắc chắn là một thách thức. Ở Mục 5.5 chúng ta thấy bộ điều khiển tập trung về mặt logic có thể hỗ trợ quá trình này trong bối cảnh SDN. Nhưng thách thức quản trị mạng (network management) đã tồn tại từ lâu trước SDN, với một tập công cụ và phương pháp quản trị mạng phong phú giúp quản trị viên giám sát, quản lý và điều khiển mạng. Chúng ta sẽ học các công cụ và kỹ thuật này trong mục này, cũng như các công cụ và kỹ thuật mới đồng tiến hóa cùng SDN. Một câu hỏi thường gặp là “Quản trị mạng là gì?” Định nghĩa một câu (dù khá dài, kiểu câu chạy) được chắt lọc tốt về quản trị mạng từ [Saydam 1996] là:
 
@@ -6050,7 +6034,7 @@ Mạng là lĩnh vực liên ngành bản chất. Áp dụng kỹ thuật từ n
 
 ---
 
-# <a id="6-tang-lien-ket-va-mang-cuc-bo"></a>6. Tầng liên kết (link layer) và mạng cục bộ (LAN)
+# <a id="chuong-6-tang-lien-ket-va-mang-lan"></a>6. Tầng liên kết (link layer) và mạng cục bộ (LAN)
 
 Trong hai chương trước, bạn đã học rằng tầng mạng (network layer) cung cấp dịch vụ truyền thông giữa bất kỳ hai host mạng nào. Giữa hai host, các datagram đi qua một chuỗi các liên kết truyền thông, một số có dây và một số không dây, bắt đầu tại host nguồn, đi qua một loạt các bộ chuyển mạch gói tin (packet switch) — gồm Switch và Router — và kết thúc tại host đích. Khi chúng ta tiếp tục đi sâu xuống ngăn xếp giao thức, từ tầng mạng xuống tầng liên kết, bạn hẳn sẽ thắc mắc các gói tin (packet) được gửi qua từng liên kết riêng lẻ — những mắt xích tạo nên đường truyền thông đầu cuối — như thế nào. Các datagram tầng mạng được đóng gói vào các khung dữ liệu (frame) tầng liên kết để truyền trên một liên kết đơn lẻ bằng cách nào? Có phải các giao thức tầng liên kết khác nhau được dùng trên các liên kết khác nhau dọc theo đường truyền thông không? Xung đột truyền trên các liên kết quảng bá (broadcast link) được giải quyết ra sao? Tầng liên kết có cơ chế địa chỉ hay không, và nếu có thì địa chỉ tầng liên kết hoạt động cùng với địa chỉ tầng mạng mà bạn đã học ở Chương 4 như thế nào? Và chính xác thì Switch khác Router ở điểm nào? Tôi sẽ trả lời những câu hỏi này và nhiều câu hỏi quan trọng khác trong chương này. Khi thảo luận về tầng liên kết, bạn sẽ thấy có hai loại kênh tầng liên kết căn bản khác nhau. Loại thứ nhất là các kênh quảng bá (broadcast channel), nối nhiều host trong các mạng cục bộ không dây (wireless LAN), trong các mạng vệ tinh và trong các mạng truy cập cáp đồng trục lai sợi (hybrid fiber-coaxial cable, HFC). Vì nhiều host cùng kết nối vào một kênh truyền thông quảng bá, cần có một giao thức truy cập môi trường (medium access protocol) để điều phối việc truyền khung dữ liệu. Trong một số trường hợp, có thể dùng bộ điều khiển trung tâm để điều phối
 
@@ -7462,7 +7446,7 @@ Tôi học được rất nhiều, tại cả Microsoft và AT&T, từ khách h�
 
 ---
 
-# <a id="7-mang-vo-tuyen-va-di-dong"></a>7. Mạng vô tuyến (wireless) và di động (mobile)
+# <a id="chuong-7-mang-vo-tuyen-va-di-dong"></a>7. Mạng vô tuyến (wireless) và di động (mobile)
 
 Trong thế giới viễn thông, 25 năm qua là những năm vàng của điện thoại tế bào (cellular telephony). Số thuê bao di động tế bào (mobile cellular subscribers) trên toàn cầu tăng từ 34 triệu năm 1993 lên 8,3 tỷ thuê bao năm 2019. Hiện số đăng ký điện thoại di động còn lớn hơn số người trên hành tinh chúng ta. Lợi ích của điện thoại di động thì rõ ràng với tất cả mọi người — truy cập mọi lúc mọi nơi, không bị ràng buộc dây dựa, vào mạng điện thoại toàn cầu qua một thiết bị nhẹ, dễ mang theo. Gần đây hơn, điện thoại thông minh (smartphone), máy tính bảng (tablet) và máy tính xách tay (laptop) đã được kết nối vô tuyến với Internet qua mạng tế bào (cellular) hoặc WiFi. Ngày càng nhiều thiết bị như máy chơi game, bộ điều nhiệt, hệ thống an ninh nhà, đồ gia dụng, đồng hồ, kính mắt, ô tô, hệ thống điều khiển giao thông và hơn thế nữa được kết nối vô tuyến với Internet. Từ góc nhìn mạng máy tính, những thách thức khi kết nối mạng cho các thiết bị vô tuyến và di động này, đặc biệt ở tầng liên kết (link layer) và tầng mạng (network layer), khác biệt đến mức so với mạng máy tính có dây truyền thống đến độ cần có một chương riêng dành cho nghiên cứu mạng vô tuyến và di động (tức chương này) là điều thích hợp. Chúng ta sẽ bắt đầu chương bằng thảo luận về người dùng di động (mobile users), liên kết vô tuyến (wireless links) và các mạng, cùng mối quan hệ của chúng với các mạng lớn hơn (thường có dây) mà chúng kết nối vào. Chúng ta sẽ phân biệt thách thức do bản chất vô tuyến của các liên kết truyền thông trong những mạng như vậy, và thách thức do tính di động (mobility) mà các liên kết vô tuyến này cho phép. Việc phân biệt quan trọng này — giữa vô tuyến và di động — sẽ giúp ta cô lập, nhận diện và nắm vững các khái niệm then chốt trong từng lĩnh vực. Chúng ta sẽ bắt đầu bằng cái nhìn tổng quan về hạ tầng truy cập vô tuyến và thuật ngữ liên quan. Sau đó chúng ta sẽ xem xét đặc tính của liên kết vô tuyến này trong
 
@@ -7586,15 +7570,13 @@ Hãy nhớ phép ví von tiệc cocktail từ Chương 6. Giao thức CDMA tươ
 
 ---
 
-# 7.3 LAN vô tuyến (Wireless LANs)
-
 ![Hình 7.6](images/fig_7_6.png)
 
 *Hình 7.6 ♦ Ví dụ CDMA hai bên gửi*
 
 Bên nhận 1 · Bên gửi · Mã · Bit dữ liệu · Đầu vào nhận được ở khe thời gian 0 · Đầu vào nhận được ở khe thời gian 1 · Kênh, Z<sub>i,m</sub> · Z<sub>i,m</sub> = d<sub>i</sub> · c<sub>m</sub> · (1/M) Σ Z<sub>i,m</sub> · c<sub>m</sub> · d<sub>0</sub> = 1 · d<sub>1</sub> = –1 · |Z<sub>i,m</sub>| = |d<sub>i</sub> · c<sub>m</sub>|
 
-## 7.3 WiFi: LAN vô tuyến 802.11
+# 7.3 WiFi: LAN vô tuyến 802.11
 
 Phổ biến khắp nơi làm việc, gia đình, cơ sở giáo dục, quán cà phê, sân bay và góc phố, LAN vô tuyến (wireless LAN) giờ đây là một trong những công nghệ mạng truy cập quan trọng nhất trên Internet. Mặc dù nhiều công nghệ và chuẩn cho LAN vô tuyến đã được phát triển trong những năm 1990, một lớp chuẩn rõ ràng đã thắng: LAN vô tuyến IEEE 802.11, còn gọi là WiFi. Trong mục này, chúng ta sẽ xem kỹ LAN vô tuyến 802.11, gồm cấu trúc khung dữ liệu, giao thức truy cập môi trường và việc liên mạng các LAN 802.11 với LAN Ethernet có dây. Như tóm tắt trong Bảng 7.1, có một số chuẩn 802.11 [IEEE 802.11 2020]. Các chuẩn 802.11 b, g, n, ac, ax là các thế hệ 802.11 liên tiếp hướng tới mạng vùng cục bộ vô tuyến (wireless local area network, WLAN), thường trong phạm vi dưới 70 m tại văn phòng tại nhà, nơi làm việc hoặc doanh nghiệp. Các chuẩn 802.11 n, ac và ax gần đây được gắn thương hiệu WiFi 4, 5 và 6 — chắc chắn để cạnh tranh với thương hiệu mạng tế bào 4G và 5G. Các chuẩn 802.11 af, ah hoạt động ở khoảng cách xa hơn và hướng tới Internet vạn vật (Internet of Things), mạng cảm biến và ứng dụng đo đếm. Các chuẩn 802.11 b, g, n, ac, ax đều có đặc điểm chung, gồm định dạng khung 802.11 mà chúng ta sẽ học sắp tới, và tương thích ngược (backward compatible), nghĩa là ví dụ thiết bị di động chỉ hỗ trợ 802.11 g vẫn có thể tương tác với trạm gốc 802.11 ac hoặc 802.11 ax mới hơn. Chúng cũng đều dùng cùng giao thức truy cập môi trường, CSMA/CA, mà chúng ta cũng sẽ bàn sắp tới, đồng thời 802.11 ax còn hỗ trợ lập lịch tập trung bởi trạm gốc cho các lần truyền từ thiết bị vô tuyến đã liên kết. Tuy nhiên, như Bảng 7.1 cho thấy, các chuẩn có khác biệt lớn ở tầng vật lý. Thiết bị 802.11 hoạt động trong hai dải tần: 2,4–2,485 GHz (gọi là dải 2,4 GHz) và 5,1–5,8 GHz (dải 5 GHz). Dải 2,4 GHz là băng tần không cần giấy phép, nơi thiết bị 802.11 có thể tranh giành phổ với điện thoại 2,4 GHz và thiết bị gia dụng như lò vi sóng. Ở 5 GHz, LAN 802.11 có khoảng cách truyền ngắn hơn với cùng mức công suất và chịu ảnh hưởng truyền đa đường (multipath propagation) mạnh hơn. Các chuẩn 802.11n, 802.11ac và 802.11ax dùng anten đa vào đa ra (multiple input multiple output, MIMO); tức hai anten trở lên ở phía gửi và hai anten trở lên ở phía nhận, truyền/nhận các tín hiệu khác nhau
 
@@ -8379,7 +8361,7 @@ Trước hết, xây nền tảng học thuật vững, cân bằng với mọi 
 
 ---
 
-# <a id="8-an-ninh-trong-mang-may-tinh"></a>8. An ninh trong mạng máy tính
+# <a id="chuong-8-an-ninh-trong-mang-may-tinh"></a>8. An ninh trong mạng máy tính
 
 Từ xa ở Mục 1.6, chúng ta đã mô tả một số lớp tấn công Internet phổ biến và gây thiệt hại nặng, gồm tấn công phần mềm độc hại (malware), từ chối dịch vụ (denial of service), nghe lén (sniffing), giả mạo nguồn (source masquerading), cùng sửa đổi và xóa thông điệp. Dù kể từ đó ta đã học được rất nhiều về mạng máy tính, ta vẫn chưa xem xét cách bảo vệ mạng khỏi những tấn công ấy. Với kiến thức mới thu được về mạng máy tính và các giao thức Internet, giờ chúng ta sẽ nghiên cứu sâu truyền thông an toàn (secure communication) và, đặc biệt, làm thế nào mạng máy tính có thể được phòng thủ trước những kẻ xấu đáng ghét đó. Hãy giới thiệu Alice và Bob, hai người muốn giao tiếp và muốn làm điều đó một cách “an toàn”. Vì đây là sách về mạng, ta nên lưu ý rằng Alice và Bob có thể là hai bộ định tuyến (Router) muốn trao đổi bảng định tuyến một cách an toàn, một máy khách và máy chủ muốn thiết lập kết nối truyền tải an toàn, hoặc hai ứng dụng thư điện tử muốn trao đổi thư điện tử an toàn — tất cả đều là các nghiên cứu tình huống mà ta sẽ xem xét sau trong chương này. Alice và Bob là nhân vật quen thuộc trong cộng đồng an ninh mạng, có lẽ vì tên của họ thú vị hơn hai thực thể chung chung tên “A” muốn giao tiếp an toàn với thực thể chung chung tên “B”. Tình yêu, truyền thông thời chiến và giao dịch kinh doanh thường được nêu là những nhu cầu con người đối với truyền thông an toàn; ưu tiên mục đầu tiên hơn hai mục sau, chúng tôi vui dùng Alice và Bob làm người gửi và người nhận, và tưởng tượng họ trong kịch bản đầu tiên này. Ta đã nói Alice và Bob muốn giao tiếp và muốn làm vậy một cách “an toàn”, nhưng điều đó chính xác nghĩa là gì? Như ta sẽ thấy, an ninh (security) (giống như tình yêu) có nhiều khía cạnh; tức là an ninh có nhiều mặt. Chắc chắn Alice và Bob muốn nội dung trao đổi của họ được giữ bí mật trước kẻ nghe lén (eavesdropper). Họ có lẽ cũng muốn đảm bảo rằng khi họ
 
