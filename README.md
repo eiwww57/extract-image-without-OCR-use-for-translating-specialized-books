@@ -1,5 +1,5 @@
 [huong_dan_dich_sach_cho_nguoi_clone.md](https://github.com/user-attachments/files/35866611/huong_dan_dich_sach_cho_nguoi_clone.md)
-# translating-specialized-books-to-VI
+ENGLISH instructions in below VIETNAM instruction
 dịch sách chuyên nghành dành cho tiếng việt 
 # Hướng dẫn Dịch sách Chuyên ngành bằng cách Nhắn tin với AI (Không cần gõ Command Line)
 
